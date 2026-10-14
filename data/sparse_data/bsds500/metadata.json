@@ -1,0 +1,40 @@
+{
+  "dataset": "bsds500",
+  "split_counts": {
+    "test": 200,
+    "train": 200,
+    "val": 100
+  },
+  "reference_dtype": "uint8",
+  "sample_index": "index.jsonl",
+  "normalization": "normalization.json",
+  "observed_masks": {
+    "file": "observed_masks.npy",
+    "dtype": "uint8",
+    "shape": [
+      500,
+      45,
+      19301
+    ],
+    "bitorder": "little",
+    "sample_axis": "index.jsonl row order and mask_array_index",
+    "condition_axis": "../conditions.json conditions[index]",
+    "unpacked_unit_count": 154401,
+    "unpacked_order": "C / row-major",
+    "channel_grouped": true,
+    "target_relation": "eligible_valid_mask AND NOT observed_mask",
+    "observation_unit": "one pixel, all three RGB channels together"
+  },
+  "reference_files": "index.jsonl values_file",
+  "reference_shape": "index.jsonl shape",
+  "valid_mask": "all_true",
+  "mask_unpacked_shape": "index.jsonl shape[:2]",
+  "mask_broadcast": "Repeat each pixel observation across all RGB channels",
+  "channels": [
+    "R",
+    "G",
+    "B"
+  ],
+  "source": "https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html",
+  "license": "Publisher research dataset; source page does not specify a blanket image redistribution license"
+}

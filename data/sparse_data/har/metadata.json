@@ -1,0 +1,60 @@
+{
+  "dataset": "har",
+  "split_counts": {
+    "train": 5903,
+    "val": 1449,
+    "test": 2947
+  },
+  "reference_dtype": "float64",
+  "sample_index": "index.jsonl",
+  "normalization": "normalization.json",
+  "observed_masks": {
+    "file": "observed_masks.npy",
+    "dtype": "uint8",
+    "shape": [
+      10299,
+      45,
+      16
+    ],
+    "bitorder": "little",
+    "sample_axis": "index.jsonl row order and mask_array_index",
+    "condition_axis": "../conditions.json conditions[index]",
+    "unpacked_unit_count": 128,
+    "unpacked_order": "C / row-major",
+    "channel_grouped": true,
+    "target_relation": "eligible_valid_mask AND NOT observed_mask",
+    "observation_unit": "one timestamp, all six channels together"
+  },
+  "reference_file": "values.npy",
+  "reference_shape": [
+    10299,
+    128,
+    6
+  ],
+  "reference_selection": "values[array_index] from index.jsonl",
+  "valid_mask": "all_true",
+  "mask_unpacked_shape": [
+    128
+  ],
+  "mask_broadcast": "Repeat each timestamp observation across all six channels",
+  "channels": [
+    "total_acc_x",
+    "total_acc_y",
+    "total_acc_z",
+    "body_gyro_x",
+    "body_gyro_y",
+    "body_gyro_z"
+  ],
+  "sampling_frequency_hz": 50,
+  "window_length": 128,
+  "activity_labels": {
+    "1": "WALKING",
+    "2": "WALKING_UPSTAIRS",
+    "3": "WALKING_DOWNSTAIRS",
+    "4": "SITTING",
+    "5": "STANDING",
+    "6": "LAYING"
+  },
+  "source": "https://archive.ics.uci.edu/dataset/240",
+  "license": "CC BY 4.0"
+}
