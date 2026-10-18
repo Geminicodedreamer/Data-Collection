@@ -1,0 +1,99 @@
+{
+  "dataset": "household_power",
+  "title": "Individual Household Electric Power Consumption",
+  "layout": "continuous",
+  "shape": [
+    2075259,
+    7
+  ],
+  "dtype": "float64",
+  "channels": [
+    "Global_active_power",
+    "Global_reactive_power",
+    "Voltage",
+    "Global_intensity",
+    "Sub_metering_1",
+    "Sub_metering_2",
+    "Sub_metering_3"
+  ],
+  "window_length": 1440,
+  "stride": 1440,
+  "split_counts": {
+    "train": 1001,
+    "val": 142,
+    "test": 278
+  },
+  "total_samples": 1421,
+  "grouped_channels": false,
+  "temporal_masks": true,
+  "observation_unit": "one channel reading at one timestamp",
+  "reference_definition": "Parsed original numeric measurements; no interpolation, smoothing, clipping or resampling",
+  "missing_representation": "NaN for source missing markers or absent timestamps; original finite values retained even when invalid",
+  "source_page": "https://archive.ics.uci.edu/dataset/235",
+  "creator": "Hebrail, G. & Berard, A. (2006)",
+  "doi": "10.24432/C58K54",
+  "license": "CC BY 4.0",
+  "source_receipt": "raw/source.json",
+  "protocol_version": "1.0.0",
+  "quality": {
+    "total_values": 14526813,
+    "valid_values": 14344960,
+    "invalid_values": 181853,
+    "nonfinite_values": 181853,
+    "finite_values_excluded": 0,
+    "outlier_candidates_12iqr": 55602,
+    "candidate_outliers_deleted": 0,
+    "outlier_rule": "12 IQR using training references; if full-training IQR is zero, use nonmodal training values when their IQR is positive; otherwise not applicable"
+  },
+  "domain": "electric_load",
+  "raw_observation_rows": 2075259,
+  "validity": "Missing markers ? and blank become NaN; negative measurements invalid; zero is valid",
+  "units": [
+    "kW",
+    "kW",
+    "V",
+    "A",
+    "Wh",
+    "Wh",
+    "Wh"
+  ],
+  "source_row_mapping": "Processed row i corresponds to source data row i (0-based, header excluded)",
+  "split_ranges": {
+    "train": [
+      0,
+      1451520
+    ],
+    "val": [
+      1451520,
+      1658880
+    ],
+    "test": [
+      1658880,
+      2075259
+    ]
+  },
+  "split_policy": "Chronological approximately 70/10/20; boundaries aligned to complete windows; all groups use identical time bounds",
+  "sampling_interval_seconds": 60,
+  "timestamps": "Source local wall time without timezone conversion; not asserted to be UTC",
+  "minimum_window_valid_fraction": 0.5,
+  "window_tail_rows": {
+    "train": 0,
+    "val": 0,
+    "test": 219
+  },
+  "skipped_windows": 20,
+  "original_source_receipt": "datasets/raw/expansion_v2/household_power.source.json",
+  "consolidated_layout": {
+    "layout_version": "1.0.0",
+    "reference_file": "values.npy",
+    "valid_mask_file": "valid_mask.npy",
+    "sample_index": "index.jsonl",
+    "normalization_file": "normalization.json",
+    "observed_masks_file": "masks/observed_masks.npy",
+    "mask_metadata_file": "masks/metadata.json",
+    "conditions_file": "masks/conditions.json",
+    "unit_counts_file": "masks/unit_counts.npy",
+    "quality_report": "quality/qa_report.json",
+    "source_receipt": "raw/source.json"
+  }
+}

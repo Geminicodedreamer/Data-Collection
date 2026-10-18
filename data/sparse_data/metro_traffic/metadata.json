@@ -1,0 +1,102 @@
+{
+  "dataset": "metro_traffic",
+  "title": "Metro Interstate Traffic Volume",
+  "layout": "continuous",
+  "shape": [
+    52551,
+    5
+  ],
+  "dtype": "float64",
+  "channels": [
+    "temp",
+    "rain_1h",
+    "snow_1h",
+    "clouds_all",
+    "traffic_volume"
+  ],
+  "window_length": 168,
+  "stride": 168,
+  "split_counts": {
+    "train": 164,
+    "val": 32,
+    "test": 62
+  },
+  "total_samples": 258,
+  "grouped_channels": false,
+  "temporal_masks": true,
+  "observation_unit": "one channel reading at one timestamp",
+  "reference_definition": "Parsed original numeric measurements; no interpolation, smoothing, clipping or resampling",
+  "missing_representation": "NaN for source missing markers or absent timestamps; original finite values retained even when invalid",
+  "source_page": "https://archive.ics.uci.edu/dataset/492",
+  "creator": "Hogue, J. (2019)",
+  "doi": "10.24432/C5X60B",
+  "license": "CC BY 4.0",
+  "source_receipt": "raw/source.json",
+  "protocol_version": "1.0.0",
+  "quality": {
+    "total_values": 262755,
+    "valid_values": 202746,
+    "invalid_values": 60009,
+    "nonfinite_values": 59880,
+    "finite_values_excluded": 129,
+    "outlier_candidates_12iqr": 21,
+    "candidate_outliers_deleted": 0,
+    "outlier_rule": "12 IQR using training references; if full-training IQR is zero, use nonmodal training values when their IQR is positive; otherwise not applicable"
+  },
+  "domain": "traffic",
+  "raw_observation_rows": 48204,
+  "unique_source_timestamps": 40575,
+  "inserted_missing_hours": 11976,
+  "duplicate_timestamp_groups": 5445,
+  "conflicting_duplicate_values_excluded": 119,
+  "categorical_fields": "Holiday/weather text retained in raw archive, excluded from numeric reconstruction targets",
+  "duplicate_policy": "Collapse identical numeric readings within each local timestamp. For a conflicting channel, retain its first original value and mark invalid; no averaging. All source row groups recorded.",
+  "validity": "Finite, unambiguous hourly values; temperature Kelvin >0, rain/snow/traffic >=0, clouds in 0..100; no upper-tail filtering",
+  "units": [
+    "K",
+    "mm",
+    "mm",
+    "%",
+    "vehicles/hour"
+  ],
+  "timestamp_note": "Local CST as documented by publisher; repeated wall-clock labels are treated as duplicates; timezone/DST not reconstructed",
+  "source_row_mapping": "source_row_groups.jsonl maps each source timestamp to all original row positions",
+  "split_ranges": {
+    "train": [
+      0,
+      36624
+    ],
+    "val": [
+      36624,
+      42000
+    ],
+    "test": [
+      42000,
+      52551
+    ]
+  },
+  "split_policy": "Chronological approximately 70/10/20; boundaries aligned to complete windows; all groups use identical time bounds",
+  "sampling_interval_seconds": 3600,
+  "timestamps": "Source local wall time without timezone conversion; not asserted to be UTC",
+  "minimum_window_valid_fraction": 0.5,
+  "window_tail_rows": {
+    "train": 0,
+    "val": 0,
+    "test": 135
+  },
+  "skipped_windows": 54,
+  "original_source_receipt": "datasets/raw/expansion_v2/metro_traffic.source.json",
+  "consolidated_layout": {
+    "layout_version": "1.0.0",
+    "reference_file": "values.npy",
+    "valid_mask_file": "valid_mask.npy",
+    "sample_index": "index.jsonl",
+    "normalization_file": "normalization.json",
+    "observed_masks_file": "masks/observed_masks.npy",
+    "mask_metadata_file": "masks/metadata.json",
+    "conditions_file": "masks/conditions.json",
+    "unit_counts_file": "masks/unit_counts.npy",
+    "quality_report": "quality/qa_report.json",
+    "source_receipt": "raw/source.json"
+  }
+}

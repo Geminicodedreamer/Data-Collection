@@ -1,0 +1,184 @@
+{
+  "dataset": "mhealth",
+  "title": "MHEALTH",
+  "layout": "continuous",
+  "shape": [
+    1215745,
+    23
+  ],
+  "dtype": "float64",
+  "channels": [
+    "chest_acc_x",
+    "chest_acc_y",
+    "chest_acc_z",
+    "ecg_1",
+    "ecg_2",
+    "ankle_acc_x",
+    "ankle_acc_y",
+    "ankle_acc_z",
+    "ankle_gyro_x",
+    "ankle_gyro_y",
+    "ankle_gyro_z",
+    "ankle_mag_x",
+    "ankle_mag_y",
+    "ankle_mag_z",
+    "right_arm_acc_x",
+    "right_arm_acc_y",
+    "right_arm_acc_z",
+    "right_arm_gyro_x",
+    "right_arm_gyro_y",
+    "right_arm_gyro_z",
+    "right_arm_mag_x",
+    "right_arm_mag_y",
+    "right_arm_mag_z"
+  ],
+  "window_length": 128,
+  "stride": 128,
+  "split_counts": {
+    "train": 1615,
+    "val": 526,
+    "test": 529
+  },
+  "total_samples": 2670,
+  "grouped_channels": true,
+  "temporal_masks": true,
+  "observation_unit": "one timestamp across all 23 channels",
+  "reference_definition": "Parsed original numeric measurements; no interpolation, smoothing, clipping or resampling",
+  "missing_representation": "NaN for source missing markers or absent timestamps; original finite values retained even when invalid",
+  "source_page": "https://archive.ics.uci.edu/dataset/319",
+  "creator": "Banos, O., Garcia, R., & Saez, A. (2014)",
+  "doi": "10.24432/C5TW22",
+  "license": "CC BY 4.0",
+  "source_receipt": "raw/source.json",
+  "protocol_version": "1.0.0",
+  "quality": {
+    "total_values": 27962135,
+    "valid_values": 27962135,
+    "invalid_values": 0,
+    "nonfinite_values": 0,
+    "finite_values_excluded": 0,
+    "outlier_candidates_12iqr": 120904,
+    "candidate_outliers_deleted": 0,
+    "outlier_rule": "12 IQR using training references; if full-training IQR is zero, use nonmodal training values when their IQR is positive; otherwise not applicable"
+  },
+  "domain": "wearable_sensing",
+  "raw_observation_rows": 1215745,
+  "sampling_frequency_hz": 50,
+  "window_seconds": 2.56,
+  "split_subjects": {
+    "train": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "val": [
+      7,
+      8
+    ],
+    "test": [
+      9,
+      10
+    ]
+  },
+  "subject_ranges": [
+    {
+      "subject_id": 1,
+      "start": 0,
+      "stop": 161280,
+      "split": "train",
+      "member": "MHEALTHDATASET/mHealth_subject1.log"
+    },
+    {
+      "subject_id": 2,
+      "start": 161280,
+      "stop": 291841,
+      "split": "train",
+      "member": "MHEALTHDATASET/mHealth_subject2.log"
+    },
+    {
+      "subject_id": 3,
+      "start": 291841,
+      "stop": 413953,
+      "split": "train",
+      "member": "MHEALTHDATASET/mHealth_subject3.log"
+    },
+    {
+      "subject_id": 4,
+      "start": 413953,
+      "stop": 530689,
+      "split": "train",
+      "member": "MHEALTHDATASET/mHealth_subject4.log"
+    },
+    {
+      "subject_id": 5,
+      "start": 530689,
+      "stop": 650497,
+      "split": "train",
+      "member": "MHEALTHDATASET/mHealth_subject5.log"
+    },
+    {
+      "subject_id": 6,
+      "start": 650497,
+      "stop": 748801,
+      "split": "train",
+      "member": "MHEALTHDATASET/mHealth_subject6.log"
+    },
+    {
+      "subject_id": 7,
+      "start": 748801,
+      "stop": 853249,
+      "split": "val",
+      "member": "MHEALTHDATASET/mHealth_subject7.log"
+    },
+    {
+      "subject_id": 8,
+      "start": 853249,
+      "stop": 982273,
+      "split": "val",
+      "member": "MHEALTHDATASET/mHealth_subject8.log"
+    },
+    {
+      "subject_id": 9,
+      "start": 982273,
+      "stop": 1117441,
+      "split": "test",
+      "member": "MHEALTHDATASET/mHealth_subject9.log"
+    },
+    {
+      "subject_id": 10,
+      "start": 1117441,
+      "stop": 1215745,
+      "split": "test",
+      "member": "MHEALTHDATASET/mHealth_subject10.log"
+    }
+  ],
+  "split_policy": "Fixed subject-disjoint 6/2/2 split; nonoverlapping windows never cross subjects or activity transitions",
+  "window_tail_rows": {
+    "train": 846,
+    "val": 257,
+    "test": 332
+  },
+  "null_activity_rows_excluded_from_windows": 872550,
+  "validity": "Finite source measurements; all source rows including null activity retained; windows use activity labels 1..12 only",
+  "label_policy": "Activity and subject IDs are metadata and are never model input",
+  "timestamp_policy": "Source contains no absolute timestamps; subject_start_row / 50 gives elapsed seconds; no timestamps invented",
+  "units": "acceleration m/s2; gyro deg/s; magnetometer local units; ECG mV",
+  "source_schema_note": "Read 23 signals in source column order. Publisher description repeats column 13; README and source positions define the sequence.",
+  "original_source_receipt": "datasets/raw/expansion_v2/mhealth.source.json",
+  "consolidated_layout": {
+    "layout_version": "1.0.0",
+    "reference_file": "values.npy",
+    "valid_mask_file": "valid_mask.npy",
+    "sample_index": "index.jsonl",
+    "normalization_file": "normalization.json",
+    "observed_masks_file": "masks/observed_masks.npy",
+    "mask_metadata_file": "masks/metadata.json",
+    "conditions_file": "masks/conditions.json",
+    "unit_counts_file": "masks/unit_counts.npy",
+    "quality_report": "quality/qa_report.json",
+    "source_receipt": "raw/source.json"
+  }
+}
