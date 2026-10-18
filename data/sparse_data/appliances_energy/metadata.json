@@ -1,0 +1,116 @@
+{
+  "dataset": "appliances_energy",
+  "title": "Appliances Energy Prediction",
+  "layout": "continuous",
+  "shape": [
+    19735,
+    26
+  ],
+  "dtype": "float64",
+  "channels": [
+    "Appliances",
+    "lights",
+    "T1",
+    "RH_1",
+    "T2",
+    "RH_2",
+    "T3",
+    "RH_3",
+    "T4",
+    "RH_4",
+    "T5",
+    "RH_5",
+    "T6",
+    "RH_6",
+    "T7",
+    "RH_7",
+    "T8",
+    "RH_8",
+    "T9",
+    "RH_9",
+    "T_out",
+    "Press_mm_hg",
+    "RH_out",
+    "Windspeed",
+    "Visibility",
+    "Tdewpoint"
+  ],
+  "window_length": 144,
+  "stride": 144,
+  "split_counts": {
+    "train": 95,
+    "val": 14,
+    "test": 28
+  },
+  "total_samples": 137,
+  "grouped_channels": false,
+  "temporal_masks": true,
+  "observation_unit": "one channel reading at one timestamp",
+  "reference_definition": "Parsed original numeric measurements; no interpolation, smoothing, clipping or resampling",
+  "missing_representation": "NaN for source missing markers or absent timestamps; original finite values retained even when invalid",
+  "source_page": "https://archive.ics.uci.edu/dataset/374",
+  "creator": "Candanedo, L. (2017)",
+  "doi": "10.24432/C5VC8G",
+  "license": "CC BY 4.0",
+  "source_receipt": "raw/source.json",
+  "protocol_version": "1.0.0",
+  "quality": {
+    "total_values": 513110,
+    "valid_values": 513110,
+    "invalid_values": 0,
+    "nonfinite_values": 0,
+    "finite_values_excluded": 0,
+    "outlier_candidates_12iqr": 61,
+    "candidate_outliers_deleted": 0,
+    "outlier_rule": "12 IQR using training references; if full-training IQR is zero, use nonmodal training values when their IQR is positive; otherwise not applicable"
+  },
+  "domain": "building_energy",
+  "raw_observation_rows": 19735,
+  "excluded_columns": {
+    "date": "timestamp metadata",
+    "rv1": "Publisher-generated random variable; not a sensor signal",
+    "rv2": "Publisher-generated random variable; not a sensor signal"
+  },
+  "validity": "Finite; humidity in 0..100, energy/wind/visibility nonnegative, pressure positive; negative Celsius temperatures remain valid",
+  "source_preprocessing": "Publisher 10-minute averages; some hourly weather interpolated by publisher; no additional interpolation",
+  "units": "Energy Wh, temperature C, humidity %, pressure mmHg, wind m/s, visibility km",
+  "source_row_mapping": "Processed row i corresponds to source data row i (0-based, header excluded)",
+  "split_ranges": {
+    "train": [
+      0,
+      13680
+    ],
+    "val": [
+      13680,
+      15696
+    ],
+    "test": [
+      15696,
+      19735
+    ]
+  },
+  "split_policy": "Chronological approximately 70/10/20; boundaries aligned to complete windows; all groups use identical time bounds",
+  "sampling_interval_seconds": 600,
+  "timestamps": "Source local wall time without timezone conversion; not asserted to be UTC",
+  "minimum_window_valid_fraction": 0.5,
+  "window_tail_rows": {
+    "train": 0,
+    "val": 0,
+    "test": 7
+  },
+  "skipped_windows": 0,
+  "original_source_receipt": "datasets/raw/expansion_v2/appliances_energy.source.json",
+  "consolidated_layout": {
+    "layout_version": "1.0.0",
+    "reference_file": "values.npy",
+    "valid_mask_file": "valid_mask.npy",
+    "sample_index": "index.jsonl",
+    "normalization_file": "normalization.json",
+    "observed_masks_file": "masks/observed_masks.npy",
+    "mask_metadata_file": "masks/metadata.json",
+    "conditions_file": "masks/conditions.json",
+    "unit_counts_file": "masks/unit_counts.npy",
+    "quality_report": "quality/qa_report.json",
+    "source_receipt": "raw/source.json"
+  }
+}

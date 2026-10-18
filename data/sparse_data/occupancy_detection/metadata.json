@@ -1,0 +1,98 @@
+{
+  "dataset": "occupancy_detection",
+  "title": "Occupancy Detection",
+  "layout": "continuous",
+  "shape": [
+    20560,
+    4
+  ],
+  "dtype": "float64",
+  "channels": [
+    "Temperature",
+    "Humidity",
+    "Light",
+    "CO2"
+  ],
+  "window_length": 128,
+  "stride": 128,
+  "split_counts": {
+    "train": 110,
+    "val": 16,
+    "test": 32
+  },
+  "total_samples": 158,
+  "grouped_channels": false,
+  "temporal_masks": true,
+  "observation_unit": "one channel reading at one timestamp",
+  "reference_definition": "Parsed original numeric measurements; no interpolation, smoothing, clipping or resampling",
+  "missing_representation": "NaN for source missing markers or absent timestamps; original finite values retained even when invalid",
+  "source_page": "https://archive.ics.uci.edu/dataset/357",
+  "creator": "Candanedo, L. (2016)",
+  "doi": "10.24432/C5X01N",
+  "license": "CC BY 4.0",
+  "source_receipt": "raw/source.json",
+  "protocol_version": "1.0.0",
+  "quality": {
+    "total_values": 82240,
+    "valid_values": 82240,
+    "invalid_values": 0,
+    "nonfinite_values": 0,
+    "finite_values_excluded": 0,
+    "outlier_candidates_12iqr": 0,
+    "candidate_outliers_deleted": 0,
+    "outlier_rule": "12 IQR using training references; if full-training IQR is zero, use nonmodal training values when their IQR is positive; otherwise not applicable"
+  },
+  "domain": "indoor_environment",
+  "raw_observation_rows": 20560,
+  "nominal_sampling_interval_seconds": 60,
+  "units": [
+    "C",
+    "%",
+    "lux",
+    "ppm"
+  ],
+  "excluded_target_columns": {
+    "Occupancy": "Classification label, stored separately",
+    "HumidityRatio": "Derived from temperature and humidity, retained separately"
+  },
+  "official_split_handling": "Official files retained via source row mapping; reconstruction split is chronological across all three files, not the original classification split. datatest predates datatraining.",
+  "validity": "Finite readings; humidity 0..100; light and CO2 nonnegative; negative Celsius temperatures remain valid",
+  "split_ranges": {
+    "train": [
+      0,
+      14336
+    ],
+    "val": [
+      14336,
+      16384
+    ],
+    "test": [
+      16384,
+      20560
+    ]
+  },
+  "split_policy": "Chronological approximately 70/10/20 over original sorted observations; windows never cross split boundaries or acquisition gaps",
+  "timestamps": "Original local source timestamps retained exactly; no rounding, grid reindexing, interpolation or timezone conversion",
+  "maximum_in_window_gap_seconds": 90,
+  "source_acquisition_segments": 3,
+  "minimum_window_valid_fraction": 0.5,
+  "skipped_windows": 0,
+  "unwindowed_tail_rows": 336,
+  "reference_row_count": 20560,
+  "reference_format_version": "3.0.0",
+  "mask_protocol_version": "1.0.0",
+  "original_source_receipt": "datasets/raw/expansion_v3/occupancy_detection.source.json",
+  "consolidated_layout": {
+    "layout_version": "1.0.0",
+    "reference_file": "values.npy",
+    "valid_mask_file": "valid_mask.npy",
+    "sample_index": "index.jsonl",
+    "normalization_file": "normalization.json",
+    "observed_masks_file": "masks/observed_masks.npy",
+    "mask_metadata_file": "masks/metadata.json",
+    "conditions_file": "masks/conditions.json",
+    "unit_counts_file": "masks/unit_counts.npy",
+    "quality_report": "quality/qa_report.json",
+    "source_receipt": "raw/source.json"
+  }
+}

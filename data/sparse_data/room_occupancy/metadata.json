@@ -1,0 +1,104 @@
+{
+  "dataset": "room_occupancy",
+  "title": "Room Occupancy Estimation",
+  "layout": "continuous",
+  "shape": [
+    10129,
+    15
+  ],
+  "dtype": "float64",
+  "channels": [
+    "S1_Temp",
+    "S2_Temp",
+    "S3_Temp",
+    "S4_Temp",
+    "S1_Light",
+    "S2_Light",
+    "S3_Light",
+    "S4_Light",
+    "S1_Sound",
+    "S2_Sound",
+    "S3_Sound",
+    "S4_Sound",
+    "S5_CO2",
+    "S6_PIR",
+    "S7_PIR"
+  ],
+  "window_length": 32,
+  "stride": 32,
+  "split_counts": {
+    "train": 174,
+    "val": 26,
+    "test": 54
+  },
+  "total_samples": 254,
+  "grouped_channels": false,
+  "temporal_masks": true,
+  "observation_unit": "one channel reading at one timestamp",
+  "reference_definition": "Parsed original numeric measurements; no interpolation, smoothing, clipping or resampling",
+  "missing_representation": "NaN for source missing markers or absent timestamps; original finite values retained even when invalid",
+  "source_page": "https://archive.ics.uci.edu/dataset/864",
+  "creator": "Singh, A. & Chaudhari, S. (2018)",
+  "doi": "10.24432/C5P605",
+  "license": "CC BY 4.0",
+  "source_receipt": "raw/source.json",
+  "protocol_version": "1.0.0",
+  "quality": {
+    "total_values": 151935,
+    "valid_values": 151935,
+    "invalid_values": 0,
+    "nonfinite_values": 0,
+    "finite_values_excluded": 0,
+    "outlier_candidates_12iqr": 3654,
+    "candidate_outliers_deleted": 0,
+    "outlier_rule": "12 IQR using training references; if full-training IQR is zero, use nonmodal training values when their IQR is positive; otherwise not applicable"
+  },
+  "domain": "multinode_indoor_sensing",
+  "raw_observation_rows": 10129,
+  "nominal_sampling_interval_seconds": 30,
+  "units": "Temperatures C; light lux; sound amplifier volts; CO2 ppm; PIR binary",
+  "excluded_target_columns": {
+    "Room_Occupancy_Count": "Human annotated classification label, stored separately",
+    "S5_CO2_Slope": "Publisher sliding-window derivative; retained separately, excluded from raw measurement targets"
+  },
+  "validity": "Finite; light/sound/CO2 nonnegative; PIR exactly 0 or 1; zero is a valid measurement",
+  "timestamp_note": "Actual intervals are chiefly 30/31 seconds, with longer acquisition gaps. Windows break at gaps >45 seconds; no synthetic regular time axis.",
+  "split_ranges": {
+    "train": [
+      0,
+      7072
+    ],
+    "val": [
+      7072,
+      8096
+    ],
+    "test": [
+      8096,
+      10129
+    ]
+  },
+  "split_policy": "Chronological approximately 70/10/20 over original sorted observations; windows never cross split boundaries or acquisition gaps",
+  "timestamps": "Original local source timestamps retained exactly; no rounding, grid reindexing, interpolation or timezone conversion",
+  "maximum_in_window_gap_seconds": 45,
+  "source_acquisition_segments": 142,
+  "minimum_window_valid_fraction": 0.5,
+  "skipped_windows": 0,
+  "unwindowed_tail_rows": 2001,
+  "reference_row_count": 10129,
+  "reference_format_version": "3.0.0",
+  "mask_protocol_version": "1.0.0",
+  "original_source_receipt": "datasets/raw/expansion_v3/room_occupancy.source.json",
+  "consolidated_layout": {
+    "layout_version": "1.0.0",
+    "reference_file": "values.npy",
+    "valid_mask_file": "valid_mask.npy",
+    "sample_index": "index.jsonl",
+    "normalization_file": "normalization.json",
+    "observed_masks_file": "masks/observed_masks.npy",
+    "mask_metadata_file": "masks/metadata.json",
+    "conditions_file": "masks/conditions.json",
+    "unit_counts_file": "masks/unit_counts.npy",
+    "quality_report": "quality/qa_report.json",
+    "source_receipt": "raw/source.json"
+  }
+}
