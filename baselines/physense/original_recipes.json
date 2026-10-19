@@ -1,0 +1,41 @@
+{
+  "sea": {
+    "script": "native/Sea-Temperature/main.py",
+    "cwd": "native/Sea-Temperature",
+    "arguments": [
+      "--config",
+      "sensor_rect_sea.yml",
+      "--doc",
+      "reference"
+    ],
+    "data": "native_data/sea/sea_train_1993to2019.npy and matching time arrays; see native README"
+  },
+  "sea_placement": {
+    "script": "native/Sea-Temperature/main.py",
+    "cwd": "native/Sea-Temperature",
+    "arguments": [
+      "--config",
+      "sensor_rect_sea_walk.yml",
+      "--doc",
+      "reference_placement"
+    ],
+    "data": "Local sea data and pretraining checkpoint as described in native README"
+  },
+  "turbulent": {
+    "script": "native/Turbulent-Flow/main.py",
+    "cwd": "native/Turbulent-Flow",
+    "arguments": [
+      "--config",
+      "sensor_rect_pipe.yml",
+      "--doc",
+      "reference"
+    ],
+    "data": "Local pipe dataset; original branch README retained"
+  },
+  "car": {
+    "script": "native/Car-Aerodynamics/train_partial_obs.py",
+    "cwd": "native/Car-Aerodynamics",
+    "arguments": [],
+    "data": "Local car dataset; distributed setup in original README"
+  }
+}
