@@ -1,0 +1,38 @@
+{
+  "mri": {
+    "script": "native/MRI_Reconstruction/main.py",
+    "cwd": "native/MRI_Reconstruction",
+    "arguments": [
+      "-sampling",
+      "PGADPS"
+    ],
+    "data": "native/MRI_Reconstruction/data/preprocessed/x_{train,val,test}.h5; prepare fastMRI using native preprocessing.py"
+  },
+  "mnist": {
+    "script": "native/MNIST_Classification/main.py",
+    "cwd": "native/MNIST_Classification",
+    "arguments": [
+      "-sampling",
+      "PGADPS"
+    ],
+    "data": "Torchvision downloads to this branch's local data directory"
+  },
+  "cifar": {
+    "script": "native/CIFAR_classification/main.py",
+    "cwd": "native/CIFAR_classification",
+    "arguments": [
+      "-sampling",
+      "PGADPS"
+    ],
+    "data": "Torchvision local CIFAR-10"
+  },
+  "hyperspectral": {
+    "script": "native/Hyperspectral/train_DPS.py",
+    "cwd": "native/Hyperspectral",
+    "arguments": [
+      "-sampling",
+      "PGADPS"
+    ],
+    "data": "AeroRIT in local Aerial Data/Collection"
+  }
+}

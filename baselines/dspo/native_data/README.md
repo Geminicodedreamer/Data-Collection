@@ -1,0 +1,1 @@
+原论文任务数据按 original_recipes.json 与对应 native/ 或 upstream/ README 准备。现有14个基准数据集统一使用 ../sparse_reconstruction 下的原始共享数据，项目中不再保存副本。run.py、experiment.py 和 verify.py 均可通过 --data-root 指定包含 datasets/processed 的数据根目录。
