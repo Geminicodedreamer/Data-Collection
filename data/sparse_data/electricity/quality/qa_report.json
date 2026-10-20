@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "dataset": "electricity",
+  "completion_release": "source-completion-20261020",
+  "source_completion_validation": {
+    "samples": 1079,
+    "split_counts": {
+      "train": 1016,
+      "val": 21,
+      "test": 42
+    },
+    "all_valid_source_values_indexed": true,
+    "split_isolation_verified": true,
+    "native_gaps_and_segments_verified": true,
+    "train_statistics_independently_verified": true
+  },
+  "materialized_mask_count": 48555,
+  "mask_metadata_file": "../masks/metadata.json",
+  "coverage": {
+    "before": {
+      "source_rows": 140256,
+      "indexed_rows": 139104,
+      "valid_values_in_source": 41926870,
+      "valid_values_outside_index": 425120,
+      "rows_outside_index": 1152
+    },
+    "old_split_counts": {
+      "train": 1016,
+      "val": 20,
+      "test": 41
+    },
+    "after": {
+      "source_rows": 140256,
+      "indexed_rows": 140256,
+      "valid_values_in_source": 41926870,
+      "valid_values_outside_index": 0,
+      "rows_outside_index": 0
+    },
+    "new_split_counts": {
+      "train": 1016,
+      "val": 21,
+      "test": 42
+    },
+    "tail_samples": 2
+  },
+  "target_eligibility": "348 training-supported clients",
+  "synchronized_format_validation": "../../SYNC_VALIDATION.json",
+  "historical_quality_artifacts": "Other pre-existing quality attachments describe the earlier release; see HISTORICAL_ARTIFACTS.md"
+}

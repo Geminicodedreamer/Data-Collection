@@ -1,34 +1,58 @@
 {
   "status": "PASS",
   "dataset": "seoul_bike",
-  "source_batch": "v3",
-  "source_qa_report": "reports/expansion_v3/qa_report.json",
-  "source_qa_report_sha256": "1f57f79227fe57935ef036935fc48786b93fe6e3bdff3f6ba849be9263bab320",
-  "source_validation": {
-    "all_numeric_source_values_match": true,
-    "source_row_mapping_or_native_sequence_identity_verified": true,
-    "source_labels_and_sidecar_metadata_verified": true,
-    "raw_zip_crc_verified": true,
-    "sample_count": 52,
+  "completion_release": "source-completion-20261020",
+  "source_completion_validation": {
+    "samples": 53,
     "split_counts": {
+      "train": 36,
+      "val": 5,
+      "test": 12
+    },
+    "all_valid_source_values_indexed": true,
+    "split_isolation_verified": true,
+    "native_gaps_and_segments_verified": true,
+    "train_statistics_independently_verified": true,
+    "masks": {
+      "all_stored_conditions_checked": 2385,
+      "deterministic_recipe_comparisons": 159,
+      "budgets_validity_and_padding_verified": true
+    }
+  },
+  "materialized_mask_count": 2385,
+  "mask_metadata_file": "../masks/metadata.json",
+  "coverage": {
+    "before": {
+      "source_rows": 8760,
+      "indexed_rows": 8736,
+      "valid_values_in_source": 78840,
+      "valid_values_outside_index": 216,
+      "rows_outside_index": 24
+    },
+    "old_split_counts": {
       "train": 36,
       "val": 5,
       "test": 11
     },
-    "all_windows_nonoverlapping": true,
-    "source_gaps_and_split_boundaries_verified": true,
-    "training_only_normalization_verified": true,
-    "source_rows_outside_emitted_windows": 24,
-    "duplicate_window_groups": 0,
-    "cross_split_duplicate_window_groups": 0,
-    "anomaly_flags": {
-      "dataset": "seoul_bike",
-      "status": "PASS",
-      "candidate_flags": 2,
-      "invalid_positions_flagged": 0
+    "after": {
+      "source_rows": 8760,
+      "indexed_rows": 8760,
+      "valid_values_in_source": 78840,
+      "valid_values_outside_index": 0,
+      "rows_outside_index": 0
     },
-    "status": "PASS"
+    "new_split_counts": {
+      "train": 36,
+      "val": 5,
+      "test": 12
+    },
+    "tail_samples": 1,
+    "masks": {
+      "conditions": 2385,
+      "unchanged_masks_reused": 0
+    }
   },
-  "mask_metadata_file": "../masks/metadata.json",
-  "materialized_mask_count": 2340
+  "target_eligibility": "Same as completed source",
+  "synchronized_format_validation": "../../SYNC_VALIDATION.json",
+  "historical_quality_artifacts": "Other pre-existing quality attachments describe the earlier release; see HISTORICAL_ARTIFACTS.md"
 }

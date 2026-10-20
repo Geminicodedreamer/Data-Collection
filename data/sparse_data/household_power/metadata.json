@@ -19,11 +19,11 @@
   "window_length": 1440,
   "stride": 1440,
   "split_counts": {
-    "train": 1001,
+    "train": 1006,
     "val": 142,
-    "test": 278
+    "test": 283
   },
-  "total_samples": 1421,
+  "total_samples": 1431,
   "grouped_channels": false,
   "temporal_masks": true,
   "observation_unit": "one channel reading at one timestamp",
@@ -75,18 +75,17 @@
   "split_policy": "Chronological approximately 70/10/20; boundaries aligned to complete windows; all groups use identical time bounds",
   "sampling_interval_seconds": 60,
   "timestamps": "Source local wall time without timezone conversion; not asserted to be UTC",
-  "minimum_window_valid_fraction": 0.5,
+  "minimum_window_valid_fraction": null,
   "window_tail_rows": {
     "train": 0,
     "val": 0,
-    "test": 219
+    "test": 0
   },
-  "skipped_windows": 20,
+  "skipped_windows": 11,
   "original_source_receipt": "datasets/raw/expansion_v2/household_power.source.json",
   "consolidated_layout": {
     "layout_version": "1.0.0",
     "reference_file": "values.npy",
-    "valid_mask_file": "valid_mask.npy",
     "sample_index": "index.jsonl",
     "normalization_file": "normalization.json",
     "observed_masks_file": "masks/observed_masks.npy",
@@ -94,6 +93,17 @@
     "conditions_file": "masks/conditions.json",
     "unit_counts_file": "masks/unit_counts.npy",
     "quality_report": "quality/qa_report.json",
+    "valid_mask_file": "valid_mask.npy",
     "source_receipt": "raw/source.json"
+  },
+  "completion_release": "source-completion-20261020",
+  "variable_window_length": true,
+  "unwindowed_tail_rows": 0,
+  "completion": {
+    "partial_tails_included": true,
+    "low_valid_fraction_windows": "Included if at least two eligible units; no fraction threshold",
+    "excluded_intervals_file": "quality/excluded_intervals.json",
+    "raw_arrays_and_validity_unchanged": true,
+    "current_validation_file": "quality/qa_report.json"
   }
 }

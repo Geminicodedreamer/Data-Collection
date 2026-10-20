@@ -1,0 +1,27 @@
+{
+  "dataset": "electricity",
+  "completion_release": "source-completion-20261020",
+  "file": "observed_masks.npy",
+  "shape": [
+    1079,
+    45,
+    31080
+  ],
+  "dtype": "uint8",
+  "bitorder": "little",
+  "unpacked_order": "C",
+  "sample_axis": "Exact row order of ../index.jsonl; mask_array_index equals row number when present",
+  "condition_axis": "conditions.json conditions[index]",
+  "grouped_channels": false,
+  "unit_count_file": "unit_counts.npy",
+  "unit_count_rule": "Actual per-sample unit counts; values are never padded",
+  "variable_reference_lengths": true,
+  "byte_padding": "Decode only unit_counts[i]; unused bits and bytes are zero",
+  "unpacked_shape_rule": "[H,W] for image; [stop-start] if grouped; otherwise actual reference matrix shape",
+  "target_definition": "valid_mask AND NOT observed_mask",
+  "index_sha256": "6b68213f3133140d037ecc2376972bf81eb658ce28d6062561dee0201bc313c3",
+  "bytes": 1509089528,
+  "sha256": "b4c0c74bb58f2666f079a8ee9668317486b7ea81258a8e848ad66d45a423278a",
+  "conditions_per_sample": 45,
+  "path_basis": "Directory containing this masks/metadata.json"
+}

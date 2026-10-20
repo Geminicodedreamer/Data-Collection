@@ -1,24 +1,25 @@
 {
   "kind": "channel_zscore",
   "fit_split": "train",
-  "fit_population": "Unique valid positions in emitted training windows only; dropped windows and unwindowed tails excluded",
+  "fit_population": "Unique valid source positions covered by final training index; no validation/test values",
   "mean": [
-    20.991794624255952,
-    25.907106631324403,
-    141.43296655167748,
-    625.3640471117424
+    20.998432144684045,
+    25.997728136957907,
+    145.6922655585672,
+    627.1879372110171
   ],
   "std": [
-    1.1401624860073083,
-    4.576123101068339,
-    218.9960193913558,
-    278.6202580013376
+    1.148564342784227,
+    4.621308855335628,
+    223.61276543822015,
+    278.56108938650414
   ],
   "training_valid_counts": [
-    14080,
-    14080,
-    14080,
-    14080
+    14336,
+    14336,
+    14336,
+    14336
   ],
-  "constant_channel_fallback": "std=1 when training std < 1e-12"
+  "constant_channel_fallback": "std=1 when training std < 1e-12",
+  "completion_release": "source-completion-20261020"
 }

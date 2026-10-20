@@ -1,0 +1,27 @@
+{
+  "dataset": "bsds500",
+  "completion_release": "source-completion-20261020",
+  "file": "observed_masks.npy",
+  "shape": [
+    500,
+    45,
+    19301
+  ],
+  "dtype": "uint8",
+  "bitorder": "little",
+  "unpacked_order": "C",
+  "sample_axis": "Exact row order of ../index.jsonl; mask_array_index equals row number when present",
+  "condition_axis": "conditions.json conditions[index]",
+  "grouped_channels": true,
+  "unit_count_file": "unit_counts.npy",
+  "unit_count_rule": "Actual per-sample unit counts; values are never padded",
+  "variable_reference_lengths": false,
+  "byte_padding": "Decode only unit_counts[i]; unused bits and bytes are zero",
+  "unpacked_shape_rule": "[H,W] for image; [stop-start] if grouped; otherwise actual reference matrix shape",
+  "target_definition": "valid_mask AND NOT observed_mask",
+  "index_sha256": "4c4fb75fb209c1d634fb184638dc8a1f970f0ddd31ea6277a4e4d77d119f8136",
+  "bytes": 434272628,
+  "sha256": "0085a2f0cc1630ebfda0d7d5e7872f6726fba87e2d6bafc7fb5ae2f176112406",
+  "conditions_per_sample": 45,
+  "path_basis": "Directory containing this masks/metadata.json"
+}
