@@ -1,0 +1,27 @@
+{
+  "dataset": "har",
+  "completion_release": "source-completion-20261020",
+  "file": "observed_masks.npy",
+  "shape": [
+    10299,
+    45,
+    16
+  ],
+  "dtype": "uint8",
+  "bitorder": "little",
+  "unpacked_order": "C",
+  "sample_axis": "Exact row order of ../index.jsonl; mask_array_index equals row number when present",
+  "condition_axis": "conditions.json conditions[index]",
+  "grouped_channels": true,
+  "unit_count_file": "unit_counts.npy",
+  "unit_count_rule": "Actual per-sample unit counts; values are never padded",
+  "variable_reference_lengths": false,
+  "byte_padding": "Decode only unit_counts[i]; unused bits and bytes are zero",
+  "unpacked_shape_rule": "[H,W] for image; [stop-start] if grouped; otherwise actual reference matrix shape",
+  "target_definition": "valid_mask AND NOT observed_mask",
+  "index_sha256": "9ff31eb7163eddc7b03de3069c9e4811e7608f46bee0b5c5392a60ebba618643",
+  "bytes": 7415408,
+  "sha256": "98662ed26c8c22b3b2567d64d7ba52c6a3d24597936314d78d01faf7b6247901",
+  "conditions_per_sample": 45,
+  "path_basis": "Directory containing this masks/metadata.json"
+}

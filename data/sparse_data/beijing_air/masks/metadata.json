@@ -1,29 +1,27 @@
 {
   "dataset": "beijing_air",
+  "completion_release": "source-completion-20261020",
   "file": "observed_masks.npy",
   "shape": [
-    2495,
+    209,
     45,
-    231
+    2772
   ],
   "dtype": "uint8",
   "bitorder": "little",
-  "unpacked_shape": [
-    168,
-    11
-  ],
   "unpacked_order": "C",
-  "sample_axis": "Exact row order of ../index.jsonl",
+  "sample_axis": "Exact row order of ../index.jsonl; mask_array_index equals row number when present",
   "condition_axis": "conditions.json conditions[index]",
   "grouped_channels": false,
-  "channel_expansion": "If grouped, broadcast the final singleton axis across all channels; otherwise mask already matches values",
-  "target_definition": "valid_mask AND NOT observed_mask",
-  "conditions_per_sample": 45,
-  "all_materialized_masks_verified": 112275,
-  "loader_and_determinism_conditions_checked": 405,
-  "sha256": "585307886b49b46cfb62a10e9e06bf97fd5554e55dc1d3d315549e7becc61aba",
-  "bytes": 25935653,
-  "original_workspace_file": "datasets/masks_expansion_v2/beijing_air_observed_masks.npy",
   "unit_count_file": "unit_counts.npy",
+  "unit_count_rule": "Actual per-sample unit counts; values are never padded",
+  "variable_reference_lengths": true,
+  "byte_padding": "Decode only unit_counts[i]; unused bits and bytes are zero",
+  "unpacked_shape_rule": "[H,W] for image; [stop-start] if grouped; otherwise actual reference matrix shape",
+  "target_definition": "valid_mask AND NOT observed_mask",
+  "index_sha256": "8b3851ffd5b4e62431dd9c7fc373de5deddfc2d3f04345db6bb03344c0fb3aa1",
+  "bytes": 26070788,
+  "sha256": "b7aad8fe86c86afc5502e2bac5dd6ab6600e621ac0517acd002a6f982881728e",
+  "conditions_per_sample": 45,
   "path_basis": "Directory containing this masks/metadata.json"
 }

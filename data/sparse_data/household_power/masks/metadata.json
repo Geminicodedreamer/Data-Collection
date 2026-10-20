@@ -1,29 +1,27 @@
 {
   "dataset": "household_power",
+  "completion_release": "source-completion-20261020",
   "file": "observed_masks.npy",
   "shape": [
-    1421,
+    1431,
     45,
     1260
   ],
   "dtype": "uint8",
   "bitorder": "little",
-  "unpacked_shape": [
-    1440,
-    7
-  ],
   "unpacked_order": "C",
-  "sample_axis": "Exact row order of ../index.jsonl",
+  "sample_axis": "Exact row order of ../index.jsonl; mask_array_index equals row number when present",
   "condition_axis": "conditions.json conditions[index]",
   "grouped_channels": false,
-  "channel_expansion": "If grouped, broadcast the final singleton axis across all channels; otherwise mask already matches values",
-  "target_definition": "valid_mask AND NOT observed_mask",
-  "conditions_per_sample": 45,
-  "all_materialized_masks_verified": 63945,
-  "loader_and_determinism_conditions_checked": 405,
-  "sha256": "a7ba1532d01d4aed60645cb5a21b19e31d8009bf3b73de39aad7f068763a25d7",
-  "bytes": 80570828,
-  "original_workspace_file": "datasets/masks_expansion_v2/household_power_observed_masks.npy",
   "unit_count_file": "unit_counts.npy",
+  "unit_count_rule": "Actual per-sample unit counts; values are never padded",
+  "variable_reference_lengths": true,
+  "byte_padding": "Decode only unit_counts[i]; unused bits and bytes are zero",
+  "unpacked_shape_rule": "[H,W] for image; [stop-start] if grouped; otherwise actual reference matrix shape",
+  "target_definition": "valid_mask AND NOT observed_mask",
+  "index_sha256": "77acdda9ba105d745e4415b258257f924dfbcde72427a844ce794d2d4e85605e",
+  "bytes": 81137828,
+  "sha256": "66029ed2221346c393b1b0b1fa0abc4e8e7ca85b6bb5c8585d78908861e6cefb",
+  "conditions_per_sample": 45,
   "path_basis": "Directory containing this masks/metadata.json"
 }

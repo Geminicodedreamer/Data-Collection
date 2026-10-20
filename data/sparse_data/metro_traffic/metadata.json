@@ -17,11 +17,11 @@
   "window_length": 168,
   "stride": 168,
   "split_counts": {
-    "train": 164,
+    "train": 174,
     "val": 32,
-    "test": 62
+    "test": 63
   },
-  "total_samples": 258,
+  "total_samples": 269,
   "grouped_channels": false,
   "temporal_masks": true,
   "observation_unit": "one channel reading at one timestamp",
@@ -78,18 +78,17 @@
   "split_policy": "Chronological approximately 70/10/20; boundaries aligned to complete windows; all groups use identical time bounds",
   "sampling_interval_seconds": 3600,
   "timestamps": "Source local wall time without timezone conversion; not asserted to be UTC",
-  "minimum_window_valid_fraction": 0.5,
+  "minimum_window_valid_fraction": null,
   "window_tail_rows": {
     "train": 0,
     "val": 0,
-    "test": 135
+    "test": 0
   },
-  "skipped_windows": 54,
+  "skipped_windows": 44,
   "original_source_receipt": "datasets/raw/expansion_v2/metro_traffic.source.json",
   "consolidated_layout": {
     "layout_version": "1.0.0",
     "reference_file": "values.npy",
-    "valid_mask_file": "valid_mask.npy",
     "sample_index": "index.jsonl",
     "normalization_file": "normalization.json",
     "observed_masks_file": "masks/observed_masks.npy",
@@ -97,6 +96,23 @@
     "conditions_file": "masks/conditions.json",
     "unit_counts_file": "masks/unit_counts.npy",
     "quality_report": "quality/qa_report.json",
+    "valid_mask_file": "valid_mask.npy",
     "source_receipt": "raw/source.json"
+  },
+  "completion_release": "source-completion-20261020",
+  "variable_window_length": true,
+  "unwindowed_tail_rows": 0,
+  "completion": {
+    "partial_tails_included": true,
+    "low_valid_fraction_windows": "Included if at least two eligible units; no fraction threshold",
+    "excluded_intervals_file": "quality/excluded_intervals.json",
+    "raw_arrays_and_validity_unchanged": true,
+    "current_validation_file": "quality/qa_report.json"
+  },
+  "full_source_rows": {
+    "file": "source_rows.csv.gz",
+    "rows": 48204,
+    "alignment": "source_row_0based; see source_row_groups.jsonl for time-grid mapping",
+    "role": "All numeric readings and categorical fields; conflicting duplicate readings remain excluded from unambiguous grid targets"
   }
 }

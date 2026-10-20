@@ -9,7 +9,7 @@
   "sample_index": "index.jsonl",
   "normalization": "normalization.json",
   "observed_masks": {
-    "file": "observed_masks.npy",
+    "file": "masks/observed_masks.npy",
     "dtype": "uint8",
     "shape": [
       500,
@@ -18,12 +18,14 @@
     ],
     "bitorder": "little",
     "sample_axis": "index.jsonl row order and mask_array_index",
-    "condition_axis": "../conditions.json conditions[index]",
+    "condition_axis": "masks/conditions.json conditions[index]",
     "unpacked_unit_count": 154401,
     "unpacked_order": "C / row-major",
     "channel_grouped": true,
     "target_relation": "eligible_valid_mask AND NOT observed_mask",
-    "observation_unit": "one pixel, all three RGB channels together"
+    "observation_unit": "one pixel, all three RGB channels together",
+    "unit_count_file": "masks/unit_counts.npy",
+    "maximum_unpacked_unit_count": 154401
   },
   "reference_files": "index.jsonl values_file",
   "reference_shape": "index.jsonl shape",
@@ -36,5 +38,40 @@
     "B"
   ],
   "source": "https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html",
-  "license": "Publisher research dataset; source page does not specify a blanket image redistribution license"
+  "license": "Publisher research dataset; source page does not specify a blanket image redistribution license",
+  "domain": "natural_images",
+  "dtype": "uint8",
+  "observation_unit": "one pixel, all three RGB channels together",
+  "split_policy": "Publisher train/val/test, preserved by original image identity",
+  "reference_definition": "Native decoded RGB values of supplied JPEGs; no resizing, denoising or interpolation",
+  "validity": "All original decoded pixels",
+  "dimensions": {
+    "(321, 481, 3)": 348,
+    "(481, 321, 3)": 152
+  },
+  "quality": {
+    "duplicate_decoded_images": 0,
+    "nonfinite_values": 0
+  },
+  "segmentation_annotations": "Not used as reconstruction targets; the original archive retains them",
+  "license_status": "Publisher research dataset; explicit image redistribution license not established by the source page",
+  "protocol_version": "1.0.0",
+  "total_samples": 500,
+  "reference_storage": "Original values stored once; observation masks generated deterministically on load",
+  "grouped_channels": true,
+  "completion_release": "source-completion-20261020",
+  "consolidated_layout": {
+    "layout_version": "1.0.0",
+    "reference_file": "images/",
+    "sample_index": "index.jsonl",
+    "normalization_file": "normalization.json",
+    "observed_masks_file": "masks/observed_masks.npy",
+    "mask_metadata_file": "masks/metadata.json",
+    "conditions_file": "masks/conditions.json",
+    "unit_counts_file": "masks/unit_counts.npy",
+    "quality_report": "quality/qa_report.json"
+  },
+  "completion": {
+    "current_validation_file": "quality/qa_report.json"
+  }
 }

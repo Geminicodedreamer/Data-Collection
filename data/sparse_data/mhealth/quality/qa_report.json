@@ -1,24 +1,59 @@
 {
   "status": "PASS",
   "dataset": "mhealth",
-  "source_batch": "v2",
-  "source_qa_report": "reports/expansion_v2/qa_report.json",
-  "source_qa_report_sha256": "f1085a0efd0a43be63bb503976a11f6474703e4a071bd763454e24c1cc134fa0",
-  "source_validation": {
-    "all_numeric_source_values_match": true,
-    "all_source_timestamps_or_subject_positions_match": true,
-    "sample_count": 2670,
+  "completion_release": "source-completion-20261020",
+  "source_completion_validation": {
+    "samples": 9526,
     "split_counts": {
+      "train": 5865,
+      "val": 1828,
+      "test": 1833
+    },
+    "activity_zero_rows_indexed": 872550,
+    "all_valid_source_values_indexed": true,
+    "split_isolation_verified": true,
+    "native_gaps_and_segments_verified": true,
+    "train_statistics_independently_verified": true,
+    "masks": {
+      "all_stored_conditions_checked": 428670,
+      "deterministic_recipe_comparisons": 20673,
+      "budgets_validity_and_padding_verified": true
+    }
+  },
+  "materialized_mask_count": 428670,
+  "mask_metadata_file": "../masks/metadata.json",
+  "coverage": {
+    "before": {
+      "source_rows": 1215745,
+      "indexed_rows": 341760,
+      "valid_values_in_source": 27962135,
+      "valid_values_outside_index": 20101655,
+      "rows_outside_index": 873985
+    },
+    "old_split_counts": {
       "train": 1615,
       "val": 526,
       "test": 529
     },
-    "all_windows_nonoverlapping": true,
-    "train_only_normalization_verified": true,
-    "duplicate_window_groups": 0,
-    "cross_split_duplicate_window_groups": 0,
-    "status": "PASS"
+    "after": {
+      "source_rows": 1215745,
+      "indexed_rows": 1215745,
+      "valid_values_in_source": 27962135,
+      "valid_values_outside_index": 0,
+      "rows_outside_index": 0
+    },
+    "new_split_counts": {
+      "train": 5865,
+      "val": 1828,
+      "test": 1833
+    },
+    "tail_samples": 58,
+    "masks": {
+      "conditions": 428670,
+      "unchanged_masks_reused": 120150
+    }
   },
-  "mask_metadata_file": "../masks/metadata.json",
-  "materialized_mask_count": 120150
+  "target_eligibility": "Same as completed source",
+  "synchronized_format_validation": "../../SYNC_VALIDATION.json",
+  "historical_quality_artifacts": "Other pre-existing quality attachments describe the earlier release; see HISTORICAL_ARTIFACTS.md"
 }

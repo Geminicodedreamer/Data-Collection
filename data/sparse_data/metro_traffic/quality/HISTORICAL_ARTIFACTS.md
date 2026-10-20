@@ -1,0 +1,1 @@
+Existing quality attachments other than qa_report.json and excluded_intervals.json are historical. They may use the pre-completion index, normalization or single-station view. The current release is described by qa_report.json and ../../SYNC_VALIDATION.json.

@@ -35,11 +35,11 @@
   "window_length": 128,
   "stride": 128,
   "split_counts": {
-    "train": 1615,
-    "val": 526,
-    "test": 529
+    "train": 5865,
+    "val": 1828,
+    "test": 1833
   },
-  "total_samples": 2670,
+  "total_samples": 9526,
   "grouped_channels": true,
   "temporal_masks": true,
   "observation_unit": "one timestamp across all 23 channels",
@@ -157,12 +157,12 @@
   ],
   "split_policy": "Fixed subject-disjoint 6/2/2 split; nonoverlapping windows never cross subjects or activity transitions",
   "window_tail_rows": {
-    "train": 846,
-    "val": 257,
-    "test": 332
+    "train": 0,
+    "val": 0,
+    "test": 0
   },
-  "null_activity_rows_excluded_from_windows": 872550,
-  "validity": "Finite source measurements; all source rows including null activity retained; windows use activity labels 1..12 only",
+  "null_activity_rows_excluded_from_windows": 0,
+  "validity": "All finite original source measurements, including activity 0",
   "label_policy": "Activity and subject IDs are metadata and are never model input",
   "timestamp_policy": "Source contains no absolute timestamps; subject_start_row / 50 gives elapsed seconds; no timestamps invented",
   "units": "acceleration m/s2; gyro deg/s; magnetometer local units; ECG mV",
@@ -171,7 +171,6 @@
   "consolidated_layout": {
     "layout_version": "1.0.0",
     "reference_file": "values.npy",
-    "valid_mask_file": "valid_mask.npy",
     "sample_index": "index.jsonl",
     "normalization_file": "normalization.json",
     "observed_masks_file": "masks/observed_masks.npy",
@@ -179,6 +178,21 @@
     "conditions_file": "masks/conditions.json",
     "unit_counts_file": "masks/unit_counts.npy",
     "quality_report": "quality/qa_report.json",
+    "valid_mask_file": "valid_mask.npy",
     "source_receipt": "raw/source.json"
-  }
+  },
+  "completion_release": "source-completion-20261020",
+  "variable_window_length": true,
+  "minimum_window_valid_fraction": null,
+  "unwindowed_tail_rows": 0,
+  "skipped_windows": 0,
+  "completion": {
+    "partial_tails_included": true,
+    "low_valid_fraction_windows": "Included if at least two eligible units; no fraction threshold",
+    "excluded_intervals_file": "quality/excluded_intervals.json",
+    "raw_arrays_and_validity_unchanged": true,
+    "current_validation_file": "quality/qa_report.json"
+  },
+  "null_activity_policy": "Activity 0 is real unlabelled/rest data, included for reconstruction; labels remain metadata only",
+  "tail_policy": "Native tails retained; one-point grouped tail joined to preceding window within the same activity segment"
 }

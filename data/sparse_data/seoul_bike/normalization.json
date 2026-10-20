@@ -1,7 +1,7 @@
 {
   "kind": "channel_zscore",
   "fit_split": "train",
-  "fit_population": "Unique valid positions in emitted training windows only; dropped windows and unwindowed tails excluded",
+  "fit_population": "Unique valid source positions covered by final training index; no validation/test values",
   "mean": [
     647.636078042328,
     11.146759259259257,
@@ -35,5 +35,6 @@
     6048,
     6048
   ],
-  "constant_channel_fallback": "std=1 when training std < 1e-12"
+  "constant_channel_fallback": "std=1 when training std < 1e-12",
+  "completion_release": "source-completion-20261020"
 }

@@ -1,29 +1,27 @@
 {
   "dataset": "metro_traffic",
+  "completion_release": "source-completion-20261020",
   "file": "observed_masks.npy",
   "shape": [
-    258,
+    269,
     45,
     105
   ],
   "dtype": "uint8",
   "bitorder": "little",
-  "unpacked_shape": [
-    168,
-    5
-  ],
   "unpacked_order": "C",
-  "sample_axis": "Exact row order of ../index.jsonl",
+  "sample_axis": "Exact row order of ../index.jsonl; mask_array_index equals row number when present",
   "condition_axis": "conditions.json conditions[index]",
   "grouped_channels": false,
-  "channel_expansion": "If grouped, broadcast the final singleton axis across all channels; otherwise mask already matches values",
-  "target_definition": "valid_mask AND NOT observed_mask",
-  "conditions_per_sample": 45,
-  "all_materialized_masks_verified": 11610,
-  "loader_and_determinism_conditions_checked": 405,
-  "sha256": "36d9ca47eb735a0cd9f209a5ea76b18f25a35b7f77e5fc21a700307614ea1e24",
-  "bytes": 1219178,
-  "original_workspace_file": "datasets/masks_expansion_v2/metro_traffic_observed_masks.npy",
   "unit_count_file": "unit_counts.npy",
+  "unit_count_rule": "Actual per-sample unit counts; values are never padded",
+  "variable_reference_lengths": true,
+  "byte_padding": "Decode only unit_counts[i]; unused bits and bytes are zero",
+  "unpacked_shape_rule": "[H,W] for image; [stop-start] if grouped; otherwise actual reference matrix shape",
+  "target_definition": "valid_mask AND NOT observed_mask",
+  "index_sha256": "92029dd41b45af7210c77f88aef251654e47645f89622a5e1da4ad0ef61268a4",
+  "bytes": 1271153,
+  "sha256": "6764c508136e6531055c3f1f351f3460f57aec366e1d679208c59076a2c759c9",
+  "conditions_per_sample": 45,
   "path_basis": "Directory containing this masks/metadata.json"
 }

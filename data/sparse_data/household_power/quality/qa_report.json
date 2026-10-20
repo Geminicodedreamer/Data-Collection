@@ -1,24 +1,58 @@
 {
   "status": "PASS",
   "dataset": "household_power",
-  "source_batch": "v2",
-  "source_qa_report": "reports/expansion_v2/qa_report.json",
-  "source_qa_report_sha256": "f1085a0efd0a43be63bb503976a11f6474703e4a071bd763454e24c1cc134fa0",
-  "source_validation": {
-    "all_numeric_source_values_match": true,
-    "all_source_timestamps_or_subject_positions_match": true,
-    "sample_count": 1421,
+  "completion_release": "source-completion-20261020",
+  "source_completion_validation": {
+    "samples": 1431,
     "split_counts": {
+      "train": 1006,
+      "val": 142,
+      "test": 283
+    },
+    "all_valid_source_values_indexed": true,
+    "split_isolation_verified": true,
+    "native_gaps_and_segments_verified": true,
+    "train_statistics_independently_verified": true,
+    "masks": {
+      "all_stored_conditions_checked": 64395,
+      "deterministic_recipe_comparisons": 75,
+      "budgets_validity_and_padding_verified": true
+    }
+  },
+  "materialized_mask_count": 64395,
+  "mask_metadata_file": "../masks/metadata.json",
+  "coverage": {
+    "before": {
+      "source_rows": 2075259,
+      "indexed_rows": 2046240,
+      "valid_values_in_source": 14344960,
+      "valid_values_outside_index": 29610,
+      "rows_outside_index": 29019
+    },
+    "old_split_counts": {
       "train": 1001,
       "val": 142,
       "test": 278
     },
-    "all_windows_nonoverlapping": true,
-    "train_only_normalization_verified": true,
-    "duplicate_window_groups": 0,
-    "cross_split_duplicate_window_groups": 0,
-    "status": "PASS"
+    "after": {
+      "source_rows": 2075259,
+      "indexed_rows": 2059419,
+      "valid_values_in_source": 14344960,
+      "valid_values_outside_index": 0,
+      "rows_outside_index": 15840
+    },
+    "new_split_counts": {
+      "train": 1006,
+      "val": 142,
+      "test": 283
+    },
+    "tail_samples": 1,
+    "masks": {
+      "conditions": 64395,
+      "unchanged_masks_reused": 63945
+    }
   },
-  "mask_metadata_file": "../masks/metadata.json",
-  "materialized_mask_count": 63945
+  "target_eligibility": "Same as completed source",
+  "synchronized_format_validation": "../../SYNC_VALIDATION.json",
+  "historical_quality_artifacts": "Other pre-existing quality attachments describe the earlier release; see HISTORICAL_ARTIFACTS.md"
 }

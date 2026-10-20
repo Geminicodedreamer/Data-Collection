@@ -27,11 +27,11 @@
   "window_length": 32,
   "stride": 32,
   "split_counts": {
-    "train": 174,
-    "val": 26,
-    "test": 54
+    "train": 277,
+    "val": 42,
+    "test": 76
   },
-  "total_samples": 254,
+  "total_samples": 395,
   "grouped_channels": false,
   "temporal_masks": true,
   "observation_unit": "one channel reading at one timestamp",
@@ -81,9 +81,9 @@
   "timestamps": "Original local source timestamps retained exactly; no rounding, grid reindexing, interpolation or timezone conversion",
   "maximum_in_window_gap_seconds": 45,
   "source_acquisition_segments": 142,
-  "minimum_window_valid_fraction": 0.5,
+  "minimum_window_valid_fraction": null,
   "skipped_windows": 0,
-  "unwindowed_tail_rows": 2001,
+  "unwindowed_tail_rows": 0,
   "reference_row_count": 10129,
   "reference_format_version": "3.0.0",
   "mask_protocol_version": "1.0.0",
@@ -91,7 +91,6 @@
   "consolidated_layout": {
     "layout_version": "1.0.0",
     "reference_file": "values.npy",
-    "valid_mask_file": "valid_mask.npy",
     "sample_index": "index.jsonl",
     "normalization_file": "normalization.json",
     "observed_masks_file": "masks/observed_masks.npy",
@@ -99,6 +98,21 @@
     "conditions_file": "masks/conditions.json",
     "unit_counts_file": "masks/unit_counts.npy",
     "quality_report": "quality/qa_report.json",
+    "valid_mask_file": "valid_mask.npy",
     "source_receipt": "raw/source.json"
+  },
+  "completion_release": "source-completion-20261020",
+  "variable_window_length": true,
+  "window_tail_rows": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "completion": {
+    "partial_tails_included": true,
+    "low_valid_fraction_windows": "Included if at least two eligible units; no fraction threshold",
+    "excluded_intervals_file": "quality/excluded_intervals.json",
+    "raw_arrays_and_validity_unchanged": true,
+    "current_validation_file": "quality/qa_report.json"
   }
 }

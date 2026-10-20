@@ -1,28 +1,27 @@
 {
   "dataset": "mhealth",
+  "completion_release": "source-completion-20261020",
   "file": "observed_masks.npy",
   "shape": [
-    2670,
+    9526,
     45,
-    16
+    17
   ],
   "dtype": "uint8",
   "bitorder": "little",
-  "unpacked_shape": [
-    128
-  ],
   "unpacked_order": "C",
-  "sample_axis": "Exact row order of ../index.jsonl",
+  "sample_axis": "Exact row order of ../index.jsonl; mask_array_index equals row number when present",
   "condition_axis": "conditions.json conditions[index]",
   "grouped_channels": true,
-  "channel_expansion": "If grouped, broadcast the final singleton axis across all channels; otherwise mask already matches values",
-  "target_definition": "valid_mask AND NOT observed_mask",
-  "conditions_per_sample": 45,
-  "all_materialized_masks_verified": 120150,
-  "loader_and_determinism_conditions_checked": 405,
-  "sha256": "967595dc6a28ecb9b5c4a1757f3f7b99558da4bfc4676c295a3c43c7400617d6",
-  "bytes": 1922528,
-  "original_workspace_file": "datasets/masks_expansion_v2/mhealth_observed_masks.npy",
   "unit_count_file": "unit_counts.npy",
+  "unit_count_rule": "Actual per-sample unit counts; values are never padded",
+  "variable_reference_lengths": true,
+  "byte_padding": "Decode only unit_counts[i]; unused bits and bytes are zero",
+  "unpacked_shape_rule": "[H,W] for image; [stop-start] if grouped; otherwise actual reference matrix shape",
+  "target_definition": "valid_mask AND NOT observed_mask",
+  "index_sha256": "30682ebd2efa713603462546ad5d3f254e1c1c8d026d5c420450e16324381bfc",
+  "bytes": 7287518,
+  "sha256": "9cbec11962fa54bcddb890b669a53fa8aba18500e8e31a8f77ac9fbc76a7d614",
+  "conditions_per_sample": 45,
   "path_basis": "Directory containing this masks/metadata.json"
 }
