@@ -1,0 +1,3223 @@
+{
+  "schema": "collectbench-source-inventory-v1",
+  "scope": "metadata_and_storage_inventory_only; no numerical validation",
+  "actual_base_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33",
+  "planned_source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+  "datasets": [
+    {
+      "dataset": "appliances_energy",
+      "split_counts": {
+        "train": 95,
+        "val": 14,
+        "test": 29
+      },
+      "index_split_counts": {
+        "train": 95,
+        "val": 14,
+        "test": 29
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": false,
+      "text_hashes": {
+        "metadata.json": "9089ae417f18b4ab5aa9c44a5dd9713a75d297c0949543143b937f95cc4447ce",
+        "normalization.json": "682547b5caa454641202f8484bffb7133e37b39384bafc957cb7493e94651de6",
+        "index.jsonl": "a70471f8fa55ad5338612a825ede43c07c37e5c5ee4e3d96f781cf4d7a1becfd",
+        "masks/metadata.json": "737f96b850b75af9dde3e334714272f4d47692461d876d8b7f4477bccb15e583",
+        "masks/conditions.json": "530a917b7cae17248dca94f69eeb42a486f8d8b53467e4381c1f264859b7c348"
+      },
+      "array_storage": [
+        {
+          "path": "timestamps.npy",
+          "bytes": 158008,
+          "lfs_pointer": false
+        },
+        {
+          "path": "valid_mask.npy",
+          "bytes": 513238,
+          "lfs_pointer": false
+        },
+        {
+          "path": "values.npy",
+          "bytes": 4105008,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 2906408,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 1232,
+          "lfs_pointer": false
+        }
+      ]
+    },
+    {
+      "dataset": "beijing_air",
+      "split_counts": {
+        "train": 146,
+        "val": 20,
+        "test": 43
+      },
+      "index_split_counts": {
+        "train": 146,
+        "val": 20,
+        "test": 43
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": false,
+      "text_hashes": {
+        "metadata.json": "3c49a9a3d00c4a244aff71a106839a76f57edaa705c2110f2063d36fb65df5ff",
+        "normalization.json": "292ecaa9265f1ae64fe1565cfae9fd39d08a3e5b9cd462089c046478cdd004c1",
+        "index.jsonl": "8b3851ffd5b4e62431dd9c7fc373de5deddfc2d3f04345db6bb03344c0fb3aa1",
+        "masks/metadata.json": "224561f735cc980eebe61d64fe09af949d3e95e37c5d9a7c3a975f4d33104a07",
+        "masks/conditions.json": "530a917b7cae17248dca94f69eeb42a486f8d8b53467e4381c1f264859b7c348"
+      },
+      "array_storage": [
+        {
+          "path": "timestamps.npy",
+          "bytes": 280640,
+          "lfs_pointer": false
+        },
+        {
+          "path": "valid_mask.npy",
+          "bytes": 4628576,
+          "lfs_pointer": false
+        },
+        {
+          "path": "values.npy",
+          "bytes": 37027712,
+          "lfs_pointer": false
+        },
+        {
+          "path": "wind_direction.npy",
+          "bytes": 6732416,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 26070788,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 1800,
+          "lfs_pointer": false
+        }
+      ]
+    },
+    {
+      "dataset": "bsds500",
+      "split_counts": {
+        "test": 200,
+        "train": 200,
+        "val": 100
+      },
+      "index_split_counts": {
+        "test": 200,
+        "train": 200,
+        "val": 100
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": true,
+      "text_hashes": {
+        "metadata.json": "ebc2298d9d3a5eee1eebb17bd03ef5ff142e065db65d9b4fe93cba4ff4b18b7c",
+        "normalization.json": "f73017954f01de7b7c5c2e22ddb89f4ef97c510c0e885b252ae9cec4f2b8d00a",
+        "index.jsonl": "4c4fb75fb209c1d634fb184638dc8a1f970f0ddd31ea6277a4e4d77d119f8136",
+        "masks/metadata.json": "61cdfd921f74407a9cacb8eefe47859ea990753d99c6999e379841f127218a6a",
+        "masks/conditions.json": "9396b8e47472b2a3b767a9929df75ef04345d22f2db1666cb6b79f7186ec551a"
+      },
+      "array_storage": [
+        {
+          "path": "images/test/100007.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/100039.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/100099.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/10081.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/101027.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/101084.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/102062.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/103006.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/103029.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/103078.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/104010.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/104055.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/105027.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/106005.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/106047.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/107014.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/107045.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/107072.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/108004.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/108036.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/108069.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/109055.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/112056.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/112090.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/117025.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/118015.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/118031.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/118072.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/120003.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/120093.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/123057.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/128035.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/130014.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/130066.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/134049.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/134067.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/140006.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/140088.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/14085.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/14092.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/141012.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/141048.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/145059.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/145079.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/146074.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/147077.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/147080.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/15011.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/15062.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/156054.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/157032.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/157087.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/159002.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/159022.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/160006.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/16004.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/160067.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/16068.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/161045.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/163004.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/163096.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/164046.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/168084.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/17067.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/175083.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/176051.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/179084.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/181021.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/183066.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/185092.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/187058.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/187099.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/188025.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/189006.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/189013.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/189029.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/189096.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/196027.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/196040.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/196062.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/196088.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/198087.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/20069.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/201080.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/2018.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/202000.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/206062.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/206097.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/207038.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/207049.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/208078.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/209021.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/217013.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/217090.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/220003.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/223004.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/223060.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/225022.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/226022.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/226033.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/226043.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/226060.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/228076.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/230063.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/230098.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/23050.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/232076.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/235098.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/238025.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/243095.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/246009.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/247003.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/247012.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/249021.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/250047.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/250087.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/253016.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/253092.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/257098.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/258089.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/259060.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/267036.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/268048.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/268074.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/277053.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/279005.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/28083.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/281017.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/285022.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/288024.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/289011.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/290035.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/29030.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/296028.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/296058.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/302022.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/306051.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/306052.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/3063.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/309040.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/317043.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/326025.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/326085.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/33044.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/334025.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/335088.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/335094.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/344010.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/346016.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/347031.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/35028.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/35049.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/36046.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/365072.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/368037.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/372019.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/376086.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/384022.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/384089.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/385022.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/388006.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/388018.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/388067.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/393035.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/41006.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/41029.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/41085.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/41096.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/43033.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/43051.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/45000.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/48017.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/48025.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/49024.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/5096.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/51084.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/6046.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/61034.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/64061.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/65084.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/69000.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/69007.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/69022.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/70011.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/70090.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/71076.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/71099.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/77062.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/78098.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/79073.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/80085.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/80090.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/8068.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/81066.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/81090.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/81095.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/87015.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/92014.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/94095.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/test/97010.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/100075.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/100080.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/100098.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/103041.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/104022.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/105019.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/105053.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/106020.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/106025.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/108041.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/108073.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/109034.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/112082.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/113009.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/113016.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/113044.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/117054.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/118020.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/118035.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/12003.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/12074.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/122048.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/124084.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/126039.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/130034.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/134008.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/134052.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/135037.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/135069.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/138032.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/138078.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/140055.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/140075.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/144067.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/145014.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/145053.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/147021.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/147062.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/15004.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/15088.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/151087.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/153077.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/153093.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/155060.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/156079.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/157036.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/159029.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/159045.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/159091.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/16052.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/161062.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/163014.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/163062.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/164074.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/166081.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/169012.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/170054.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/172032.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/173036.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/176019.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/176035.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/176039.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/178054.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/181018.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/181079.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/181091.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/183055.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/183087.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/187003.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/187029.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/187039.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/187071.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/187083.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/188005.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/188063.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/188091.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/189003.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/189011.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/196015.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/198004.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/198023.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/198054.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/20008.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/202012.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/207056.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/209070.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/2092.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/216041.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/216053.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/216066.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/22013.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/22090.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/22093.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/225017.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/227040.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/227046.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/23025.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/23080.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/23084.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/231015.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/232038.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/236017.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/238011.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/239007.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/239096.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/24004.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/24063.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/242078.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/245051.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/246016.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/246053.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/247085.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/249061.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/249087.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/25098.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/253036.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/254033.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/254054.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/260081.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/26031.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/268002.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/27059.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/271008.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/271031.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/274007.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/277095.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/28075.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/28096.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/285036.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/286092.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/292066.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/293029.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/299091.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/301007.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/302003.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/309004.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/310007.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/311068.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/311081.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/314016.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/317080.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/323016.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/326038.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/33066.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/35008.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/35010.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/35058.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/35070.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/35091.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/353013.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/361084.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/365025.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/365073.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/368016.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/368078.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/370036.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/372047.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/374020.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/374067.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/376001.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/376020.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/385028.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/388016.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/41004.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/41025.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/42044.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/42078.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/43070.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/43083.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/45077.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/46076.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/48055.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/54005.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/55067.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/55075.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/56028.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/59078.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/60079.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/61060.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/61086.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/65010.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/65019.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/65074.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/65132.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/66039.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/66075.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/67079.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/68077.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/71046.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/76002.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/78019.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/80099.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/8049.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/8143.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/87065.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/90076.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/92059.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/94079.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/95006.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/train/97017.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/101085.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/101087.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/102061.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/103070.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/105025.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/106024.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/108005.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/108070.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/108082.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/109053.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/119082.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/12084.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/123074.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/126007.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/130026.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/134035.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/14037.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/143090.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/145086.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/147091.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/148026.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/148089.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/156065.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/157055.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/159008.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/160068.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/16077.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/163085.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/167062.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/167083.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/170057.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/175032.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/175043.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/182053.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/189080.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/19021.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/196073.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/197017.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/208001.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/210088.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/21077.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/216081.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/219090.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/220075.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/223061.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/227092.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/229036.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/236037.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/24077.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/241004.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/241048.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/253027.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/253055.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/260058.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/271035.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/285079.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/291000.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/295087.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/296007.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/296059.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/299086.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/300091.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/302008.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/304034.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/304074.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/306005.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/3096.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/33039.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/351093.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/361010.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/37073.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/376043.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/38082.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/38092.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/385039.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/41033.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/41069.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/42012.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/42049.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/43074.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/45096.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/54082.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/55073.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/58060.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/62096.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/65033.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/66053.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/69015.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/69020.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/69040.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/76053.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/78004.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/8023.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/85048.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/86000.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/86016.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/86068.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/87046.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/89072.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "images/val/97033.npy",
+          "bytes": 463331,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 434272628,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 4128,
+          "lfs_pointer": false
+        }
+      ]
+    },
+    {
+      "dataset": "daily_sports",
+      "split_counts": {
+        "train": 5700,
+        "val": 1140,
+        "test": 2280
+      },
+      "index_split_counts": {
+        "train": 5700,
+        "val": 1140,
+        "test": 2280
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": true,
+      "text_hashes": {
+        "metadata.json": "56ae3c4398f22fcf6a769b461066c51813157c96a88a4958077e3a0cfffea96a",
+        "normalization.json": "4f134dd3a68b6a17d982c4e4ceb12075f7a94bfcb999d64c1694fdff5b7e7d6c",
+        "index.jsonl": "c5c98a966868dcc7f421e288cfb28c7a944aefc8424e81aa2b8464b17e3034ec",
+        "masks/metadata.json": "4498fa4cbd061787a958d5199098310f0f591572df40fc86a76bc1cef283587c",
+        "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003"
+      },
+      "array_storage": [
+        {
+          "path": "valid_mask.npy",
+          "bytes": 51300128,
+          "lfs_pointer": false
+        },
+        {
+          "path": "values.npy",
+          "bytes": 410400128,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 6566528,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 73088,
+          "lfs_pointer": false
+        }
+      ]
+    },
+    {
+      "dataset": "electricity",
+      "split_counts": {
+        "train": 1016,
+        "val": 21,
+        "test": 42
+      },
+      "index_split_counts": {
+        "train": 1016,
+        "val": 21,
+        "test": 42
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": false,
+      "text_hashes": {
+        "metadata.json": "72ddd8194ac37866e24d3e92597657a3f0e5f3dd9e0534d9c8e51087d5329a84",
+        "normalization.json": "6e03b55b5d75290db1c286fb04eb50705cc440beb93ea7db147ed235ab983da8",
+        "index.jsonl": "6b68213f3133140d037ecc2376972bf81eb658ce28d6062561dee0201bc313c3",
+        "masks/metadata.json": "e74fd99fcb53e7694b86a17be15a4e03de380bec021e4e4508cb85bb4c478905",
+        "masks/conditions.json": "9396b8e47472b2a3b767a9929df75ef04345d22f2db1666cb6b79f7186ec551a"
+      },
+      "array_storage": [
+        {
+          "path": "source_valid_mask.npy",
+          "bytes": 51894848,
+          "lfs_pointer": false
+        },
+        {
+          "path": "timestamps.npy",
+          "bytes": 1122176,
+          "lfs_pointer": false
+        },
+        {
+          "path": "valid_mask.npy",
+          "bytes": 51894848,
+          "lfs_pointer": false
+        },
+        {
+          "path": "values.npy",
+          "bytes": 415157888,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 1509089528,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 8760,
+          "lfs_pointer": false
+        }
+      ]
+    },
+    {
+      "dataset": "har",
+      "split_counts": {
+        "train": 5903,
+        "val": 1449,
+        "test": 2947
+      },
+      "index_split_counts": {
+        "train": 5903,
+        "val": 1449,
+        "test": 2947
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": true,
+      "text_hashes": {
+        "metadata.json": "6f8de7649a9bb0bff63089805ce376672b618d8584ca8ddf6922777904843c79",
+        "normalization.json": "13cb770c9e54647269b9172b4c0b6d9d3ece5db7e50937f1f67acb47326a9360",
+        "index.jsonl": "9ff31eb7163eddc7b03de3069c9e4811e7608f46bee0b5c5392a60ebba618643",
+        "masks/metadata.json": "3658f3431d05c5c4ffbfcc12b2945ebe859d52faab2f7b212d560d367c860415",
+        "masks/conditions.json": "9396b8e47472b2a3b767a9929df75ef04345d22f2db1666cb6b79f7186ec551a"
+      },
+      "array_storage": [
+        {
+          "path": "body_acc.npy",
+          "bytes": 31638656,
+          "lfs_pointer": false
+        },
+        {
+          "path": "values.npy",
+          "bytes": 63277184,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 7415408,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 82520,
+          "lfs_pointer": false
+        }
+      ]
+    },
+    {
+      "dataset": "household_power",
+      "split_counts": {
+        "train": 1006,
+        "val": 142,
+        "test": 283
+      },
+      "index_split_counts": {
+        "train": 1006,
+        "val": 142,
+        "test": 283
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": false,
+      "text_hashes": {
+        "metadata.json": "6e6250dbcb63ba75090182648f993b77b8b9dc9c2b97e55144f21bfb5a0f5dfc",
+        "normalization.json": "facbfe858e79df34b4d0a7b172be1da8bf90b70ae6d09c0f4c589b45d92c93cf",
+        "index.jsonl": "77acdda9ba105d745e4415b258257f924dfbcde72427a844ce794d2d4e85605e",
+        "masks/metadata.json": "0036b0df6e4dea8e013d7ebed15bba1ec5db6b3508438038412966ca96b6fdac",
+        "masks/conditions.json": "530a917b7cae17248dca94f69eeb42a486f8d8b53467e4381c1f264859b7c348"
+      },
+      "array_storage": [
+        {
+          "path": "timestamps.npy",
+          "bytes": 16602200,
+          "lfs_pointer": false
+        },
+        {
+          "path": "valid_mask.npy",
+          "bytes": 14526941,
+          "lfs_pointer": false
+        },
+        {
+          "path": "values.npy",
+          "bytes": 116214632,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 81137828,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 11576,
+          "lfs_pointer": false
+        }
+      ]
+    },
+    {
+      "dataset": "metro_traffic",
+      "split_counts": {
+        "train": 174,
+        "val": 32,
+        "test": 63
+      },
+      "index_split_counts": {
+        "train": 174,
+        "val": 32,
+        "test": 63
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": false,
+      "text_hashes": {
+        "metadata.json": "9843a32fdae4e598d1c41d3d89b46c06d82fc8da959a9faf6108d8e524b8b327",
+        "normalization.json": "e05757eed900c04ae63258bf0852d2eacc8083dc8d7213ce4332ed1900f70770",
+        "index.jsonl": "92029dd41b45af7210c77f88aef251654e47645f89622a5e1da4ad0ef61268a4",
+        "masks/metadata.json": "5185aff5f6acb7329889d35b96bf3baf94d427725aa228f7c4d485cbcbfa2ab6",
+        "masks/conditions.json": "530a917b7cae17248dca94f69eeb42a486f8d8b53467e4381c1f264859b7c348"
+      },
+      "array_storage": [
+        {
+          "path": "timestamps.npy",
+          "bytes": 420536,
+          "lfs_pointer": false
+        },
+        {
+          "path": "valid_mask.npy",
+          "bytes": 262883,
+          "lfs_pointer": false
+        },
+        {
+          "path": "values.npy",
+          "bytes": 2102168,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 1271153,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 2280,
+          "lfs_pointer": false
+        }
+      ]
+    },
+    {
+      "dataset": "mhealth",
+      "split_counts": {
+        "train": 5865,
+        "val": 1828,
+        "test": 1833
+      },
+      "index_split_counts": {
+        "train": 5865,
+        "val": 1828,
+        "test": 1833
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": true,
+      "text_hashes": {
+        "metadata.json": "4ba86663504286a5a3f650e1b96e9281727379a83af9a97dd210b4a5a8f5361e",
+        "normalization.json": "1ffb071b719b802c149b4f07cd8f2ed76be5da8c08cb63029e3e13c89d6e2154",
+        "index.jsonl": "30682ebd2efa713603462546ad5d3f254e1c1c8d026d5c420450e16324381bfc",
+        "masks/metadata.json": "ec8c95f0513013ae5a8af3ebf9befe9bbcccc2b6133d8e57a2687ea4299c6350",
+        "masks/conditions.json": "530a917b7cae17248dca94f69eeb42a486f8d8b53467e4381c1f264859b7c348"
+      },
+      "array_storage": [
+        {
+          "path": "activity_labels.npy",
+          "bytes": 2431618,
+          "lfs_pointer": false
+        },
+        {
+          "path": "subject_ids.npy",
+          "bytes": 2431618,
+          "lfs_pointer": false
+        },
+        {
+          "path": "valid_mask.npy",
+          "bytes": 27962263,
+          "lfs_pointer": false
+        },
+        {
+          "path": "values.npy",
+          "bytes": 223697208,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 7287518,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 76336,
+          "lfs_pointer": false
+        }
+      ]
+    },
+    {
+      "dataset": "movement_rss",
+      "split_counts": {
+        "train": 104,
+        "val": 106,
+        "test": 104
+      },
+      "index_split_counts": {
+        "train": 104,
+        "val": 106,
+        "test": 104
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": true,
+      "text_hashes": {
+        "metadata.json": "426ced520c666cdf23ae1d9270418d5cc987437da1c12f0e3c5702b7cb0f6c66",
+        "normalization.json": "b7bf088cec339ade83f657d03d4c513530600e7b2435da037b0b09d0ee7d2273",
+        "index.jsonl": "86b6e634470f71b67226284d31018e48d8717ce98425c978194702ea35ba4d1a",
+        "masks/metadata.json": "21a28725884d0927f2c9887fc79aac8f0671bc7e763c2c328e484a8e1f3aa504",
+        "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003"
+      },
+      "array_storage": [
+        {
+          "path": "valid_mask.npy",
+          "bytes": 52916,
+          "lfs_pointer": false
+        },
+        {
+          "path": "values.npy",
+          "bytes": 422432,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 240338,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 2640,
+          "lfs_pointer": false
+        }
+      ]
+    },
+    {
+      "dataset": "occupancy_detection",
+      "split_counts": {
+        "train": 113,
+        "val": 16,
+        "test": 33
+      },
+      "index_split_counts": {
+        "train": 113,
+        "val": 16,
+        "test": 33
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": false,
+      "text_hashes": {
+        "metadata.json": "3656ed37e85467fa1a4a0a310729c723b57aa9e2391baf5ab313ceaedae3317b",
+        "normalization.json": "67bfd4728235e9424a6d026a9fc18ddc2f969fc17b38aa4be721df214d2a9f54",
+        "index.jsonl": "fc105a4f28e84a2606ac0a0c79c46f9f18f59f20f2fef2dac279715ad793a07f",
+        "masks/metadata.json": "efe5075137a702f2a32343fbb55ffae1b50eeb8234d122d0e391b5f1277fd2cf",
+        "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003"
+      },
+      "array_storage": [
+        {
+          "path": "humidity_ratio.npy",
+          "bytes": 164608,
+          "lfs_pointer": false
+        },
+        {
+          "path": "occupancy_labels.npy",
+          "bytes": 20688,
+          "lfs_pointer": false
+        },
+        {
+          "path": "source_row_mapping.npy",
+          "bytes": 329088,
+          "lfs_pointer": false
+        },
+        {
+          "path": "timestamps.npy",
+          "bytes": 164608,
+          "lfs_pointer": false
+        },
+        {
+          "path": "valid_mask.npy",
+          "bytes": 82368,
+          "lfs_pointer": false
+        },
+        {
+          "path": "values.npy",
+          "bytes": 658048,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 466688,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 1424,
+          "lfs_pointer": false
+        }
+      ]
+    },
+    {
+      "dataset": "room_occupancy",
+      "split_counts": {
+        "train": 277,
+        "val": 42,
+        "test": 76
+      },
+      "index_split_counts": {
+        "train": 277,
+        "val": 42,
+        "test": 76
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": false,
+      "text_hashes": {
+        "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+        "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+        "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+        "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+        "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003"
+      },
+      "array_storage": [
+        {
+          "path": "co2_slope.npy",
+          "bytes": 81160,
+          "lfs_pointer": false
+        },
+        {
+          "path": "occupancy_labels.npy",
+          "bytes": 10257,
+          "lfs_pointer": false
+        },
+        {
+          "path": "source_row_mapping.npy",
+          "bytes": 162192,
+          "lfs_pointer": false
+        },
+        {
+          "path": "timestamps.npy",
+          "bytes": 81160,
+          "lfs_pointer": false
+        },
+        {
+          "path": "valid_mask.npy",
+          "bytes": 152063,
+          "lfs_pointer": false
+        },
+        {
+          "path": "values.npy",
+          "bytes": 1215608,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 1066628,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 3288,
+          "lfs_pointer": false
+        }
+      ]
+    },
+    {
+      "dataset": "seoul_bike",
+      "split_counts": {
+        "train": 36,
+        "val": 5,
+        "test": 12
+      },
+      "index_split_counts": {
+        "train": 36,
+        "val": 5,
+        "test": 12
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": false,
+      "text_hashes": {
+        "metadata.json": "4dd963452fcf2a6e82d2705381613f5e8a53b9b8ace9457a01a393c2c5d36ddb",
+        "normalization.json": "b2253659142a1644cf874c6650fcaabbcd417cff8abe1a328dea9566083f8b92",
+        "index.jsonl": "585012695d7b4e2635468a5613c2be8ce53b4a78ec35453ab467cf0ed8f18765",
+        "masks/metadata.json": "2c5c98380788fc427f2e79f2e3b3cd114346e0ff81e3f777c7b227b8f0587fe9",
+        "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003"
+      },
+      "array_storage": [
+        {
+          "path": "source_row_mapping.npy",
+          "bytes": 140288,
+          "lfs_pointer": false
+        },
+        {
+          "path": "timestamps.npy",
+          "bytes": 70208,
+          "lfs_pointer": false
+        },
+        {
+          "path": "valid_mask.npy",
+          "bytes": 78968,
+          "lfs_pointer": false
+        },
+        {
+          "path": "values.npy",
+          "bytes": 630848,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 450893,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 552,
+          "lfs_pointer": false
+        }
+      ]
+    },
+    {
+      "dataset": "tetouan_power",
+      "split_counts": {
+        "train": 254,
+        "val": 37,
+        "test": 73
+      },
+      "index_split_counts": {
+        "train": 254,
+        "val": 37,
+        "test": 73
+      },
+      "data_release": "source-completion-20261020",
+      "grouped_channels": false,
+      "text_hashes": {
+        "metadata.json": "d2c26d64c4d1ebd1ee68cf44ab42315522ad42261103bcb17cc35927fcda1f8e",
+        "normalization.json": "30e74907ad05ddf2d473acf43e8557b5d779471ff170e9c29e823e17313ec87a",
+        "index.jsonl": "211522eeb90f5b9a294378a2e01dd640dc9b2b182cef11a989412e5007b23858",
+        "masks/metadata.json": "6649d95a81abc64c862ff5097c16f9df30bad4de36e91290d11482b1760c0b9a",
+        "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003"
+      },
+      "array_storage": [
+        {
+          "path": "source_row_mapping.npy",
+          "bytes": 838784,
+          "lfs_pointer": false
+        },
+        {
+          "path": "timestamps.npy",
+          "bytes": 419456,
+          "lfs_pointer": false
+        },
+        {
+          "path": "valid_mask.npy",
+          "bytes": 419456,
+          "lfs_pointer": false
+        },
+        {
+          "path": "values.npy",
+          "bytes": 3354752,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/observed_masks.npy",
+          "bytes": 2358848,
+          "lfs_pointer": false
+        },
+        {
+          "path": "masks/unit_counts.npy",
+          "bytes": 3040,
+          "lfs_pointer": false
+        }
+      ]
+    }
+  ],
+  "specification_sha256": "55a09648f734b3b67b1e93ae342ab280254234f269a0a83d63ac1b41b7e4f380",
+  "tests_executed": false,
+  "training_executed": false,
+  "experiments_executed": false
+}

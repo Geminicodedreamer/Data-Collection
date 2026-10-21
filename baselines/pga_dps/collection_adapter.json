@@ -1,0 +1,20 @@
+{
+  "schema": "collectbench-baseline-adapter-v1",
+  "method": "pga_dps",
+  "implementation_label": "reference-core direct-observation port",
+  "adapter": "methods/baseline_adapters/native.py",
+  "fidelity": "baselines/pga_dps/FIDELITY.md",
+  "upstream_lock": "baselines/pga_dps/upstream.lock.json",
+  "supports_anytime": false,
+  "native_rounds": true,
+  "supports_external_observations": false,
+  "budget_dependent": true,
+  "requires_training": true,
+  "supports_heterogeneous_costs": false,
+  "delivery_boundary": "complete native fixed-budget stage; union charged across stages",
+  "smoke_executed": false,
+  "training_executed": false,
+  "inference_executed": false,
+  "verification_scope": "implementation declaration only; no numerical claim",
+  "declaration_is_static": true
+}

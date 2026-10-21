@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "collectbench"
+version = "1.0.0"
+description = "Auditable quality-constrained acquisition of numerical tables"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.11", "PyYAML>=6.0", "psutil>=5.9"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+test = ["pytest>=8"]
+
+[project.scripts]
+collectbench = "collectbench.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["collectbench*", "methods*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/collection"]

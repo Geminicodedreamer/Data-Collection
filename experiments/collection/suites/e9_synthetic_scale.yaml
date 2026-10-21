@@ -1,0 +1,36 @@
+{
+  "extends": "../configs/base.yaml",
+  "mode": "exact",
+  "datasets": [],
+  "methods": [
+    "lookahead",
+    "variance",
+    "cheap"
+  ],
+  "master_seeds": [
+    0
+  ],
+  "synthetic": {
+    "instances": 10,
+    "candidates": 16,
+    "units": 1000,
+    "groups": 4
+  },
+  "scans": {
+    "synthetic.units": [
+      1000,
+      4000,
+      16000,
+      64000,
+      250000,
+      1000000
+    ]
+  },
+  "budget_fraction": 0.6,
+  "policy": {
+    "planner_seconds": 5.0,
+    "lookahead_depth": 1,
+    "action_limit": 8
+  },
+  "manifest_name": "scale_synthetic_run_manifest.json"
+}

@@ -1,0 +1,21 @@
+{
+  "extends": "../configs/base.yaml",
+  "mode": "audit_calibration",
+  "datasets": [],
+  "calibration": {
+    "entries": 1024,
+    "groups": 4,
+    "trials": 5000,
+    "alphas": [
+      0.05
+    ],
+    "designs": [
+      "sequential"
+    ],
+    "prediction": 0.5,
+    "epsilon": 0.24,
+    "output_versions": 8,
+    "refit_between_versions": true
+  },
+  "manifest_name": "audit_versions_manifest.json"
+}

@@ -1,0 +1,52 @@
+{
+  "extends": "../configs/base.yaml",
+  "mode": "exact",
+  "datasets": [],
+  "master_seeds": [
+    0
+  ],
+  "methods": [
+    "exact",
+    "exact_no_bound",
+    "exact_pairwise",
+    "hec",
+    "variance",
+    "myopic_quality",
+    "lookahead",
+    "unique_candidate"
+  ],
+  "budget_fraction": 1.0,
+  "synthetic": {
+    "instances": 100,
+    "candidates": 8,
+    "units": 16,
+    "groups": 4,
+    "cost_ratio": 5.0,
+    "epsilon": 0.15
+  },
+  "cartesian_grid": {
+    "synthetic.candidates": [
+      4,
+      8,
+      12
+    ],
+    "synthetic.units": [
+      8,
+      16,
+      32
+    ],
+    "synthetic.groups": [
+      1,
+      4,
+      8
+    ]
+  },
+  "policy": {
+    "planner_seconds": 120.0,
+    "max_states": 100000,
+    "lookahead_depth": 2,
+    "action_limit": 32
+  },
+  "manifest_name": "exact_run_manifest.json",
+  "evaluate_all_hypotheses": true
+}

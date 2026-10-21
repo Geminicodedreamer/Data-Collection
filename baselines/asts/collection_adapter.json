@@ -1,0 +1,20 @@
+{
+  "schema": "collectbench-baseline-adapter-v1",
+  "method": "asts",
+  "implementation_label": "reference-core direct-observation port",
+  "adapter": "methods/baseline_adapters/native.py",
+  "fidelity": "baselines/asts/FIDELITY.md",
+  "upstream_lock": "baselines/asts/upstream.lock.json",
+  "supports_anytime": false,
+  "native_rounds": false,
+  "supports_external_observations": false,
+  "budget_dependent": true,
+  "requires_training": true,
+  "supports_heterogeneous_costs": false,
+  "delivery_boundary": "complete native fixed-budget stage; union charged across stages",
+  "smoke_executed": false,
+  "training_executed": false,
+  "inference_executed": false,
+  "verification_scope": "implementation declaration only; no numerical claim",
+  "declaration_is_static": true
+}

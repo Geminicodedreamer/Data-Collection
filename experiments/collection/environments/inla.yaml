@@ -1,0 +1,17 @@
+{
+  "name": "collectbench-inla",
+  "channels": [
+    "conda-forge"
+  ],
+  "dependencies": [
+    "python=3.10",
+    "pip",
+    "r-base",
+    {
+      "pip": [
+        "-e .",
+        "-r baselines/asts/requirements.txt"
+      ]
+    }
+  ]
+}

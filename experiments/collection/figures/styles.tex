@@ -1,0 +1,11 @@
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18,collection/.style={grid=major,width=.47\textwidth,height=.31\textwidth,unbounded coords=jump,legend style={font=\scriptsize},tick label style={font=\small},label style={font=\small}}}
+\definecolor{qa}{HTML}{0072B2}
+\definecolor{random}{HTML}{999999}
+\definecolor{variance}{HTML}{E69F00}
+\definecolor{hec}{HTML}{009E73}
+\definecolor{exact}{HTML}{CC79A7}
+\pgfplotsset{qa/.style={color=qa,thick},random/.style={color=random,dashed},variance/.style={color=variance,dashdotted},hec/.style={color=hec,densely dashed},exact/.style={color=exact,thick}}
+% Filter exported CSV by dataset, loss, reconstruction model, variant and threshold.
+% Never replace missing failures with zero or plot best-so-far error envelopes.

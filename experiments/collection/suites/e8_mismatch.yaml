@@ -1,0 +1,30 @@
+{
+  "extends": "../configs/base.yaml",
+  "datasets": [
+    "electricity",
+    "beijing_air",
+    "har",
+    "bsds500",
+    "movement_rss"
+  ],
+  "scans": {
+    "candidates.count": [
+      4,
+      8,
+      16,
+      32
+    ],
+    "candidates.observation_tolerance": [
+      0.1,
+      0.5,
+      1.0,
+      3.0
+    ],
+    "candidates.max_regenerations": [
+      0,
+      1,
+      3
+    ]
+  },
+  "manifest_name": "mismatch_run_manifest.json"
+}
