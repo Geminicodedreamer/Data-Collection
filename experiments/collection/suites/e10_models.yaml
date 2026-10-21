@@ -1,0 +1,51 @@
+{
+  "extends": "../configs/base.yaml",
+  "datasets": [
+    "electricity",
+    "beijing_air",
+    "har",
+    "bsds500",
+    "movement_rss"
+  ],
+  "scans": {
+    "candidates.count": [
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "policy.lookahead_depth": [
+      1,
+      2,
+      3
+    ],
+    "policy.planner_seconds": [
+      1.0,
+      5.0,
+      20.0
+    ],
+    "initial_fraction": [
+      0.0,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "policy.batch_size": [
+      1,
+      4,
+      16
+    ]
+  },
+  "joint_configs": [
+    {
+      "candidates": {
+        "count": 128
+      },
+      "policy": {
+        "planner_seconds": 20.0
+      }
+    }
+  ],
+  "manifest_name": "models_run_manifest.json"
+}

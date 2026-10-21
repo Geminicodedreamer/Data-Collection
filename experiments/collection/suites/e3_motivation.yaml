@@ -1,0 +1,33 @@
+{
+  "extends": "../configs/base.yaml",
+  "mode": "exact",
+  "datasets": [],
+  "master_seeds": [
+    0
+  ],
+  "methods": [
+    "exact",
+    "hec",
+    "variance",
+    "myopic_quality",
+    "quality_acquisition"
+  ],
+  "budget_fraction": 1.0,
+  "synthetic": {
+    "instances": 100,
+    "case": "high_order"
+  },
+  "manifest_name": "motivation_run_manifest.json",
+  "evaluate_all_hypotheses": true,
+  "cartesian_grid": {
+    "synthetic.case": [
+      "high_order",
+      "variance_trap",
+      "hard_budget"
+    ],
+    "synthetic.absolute_budget": [
+      2.0,
+      3.0
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "extends": "../configs/base.yaml",
+  "datasets": [
+    "electricity",
+    "beijing_air",
+    "har",
+    "bsds500",
+    "movement_rss"
+  ],
+  "cost_model": "independent",
+  "scans": {
+    "cost_ratio": [
+      1.0,
+      2.0,
+      5.0,
+      10.0
+    ],
+    "groups.column_groups": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "groups.time_segments": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "policy.tile_partitions": [
+      1,
+      4,
+      16
+    ],
+    "bundle_size": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "methods": [
+    "quality_acquisition",
+    "cheap",
+    "variance",
+    "fixed_tile"
+  ],
+  "manifest_name": "structure_run_manifest.json"
+}

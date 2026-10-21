@@ -1,0 +1,49 @@
+{
+  "extends": "../configs/base.yaml",
+  "datasets": [
+    "electricity",
+    "beijing_air",
+    "har",
+    "bsds500",
+    "movement_rss"
+  ],
+  "training_grid": [
+    {
+      "kind": "lowrank",
+      "rank": 16,
+      "history_fraction": 0.1,
+      "time_bins": 64,
+      "image_bins": 16
+    },
+    {
+      "kind": "lowrank",
+      "rank": 16,
+      "history_fraction": 0.25,
+      "time_bins": 64,
+      "image_bins": 16
+    },
+    {
+      "kind": "lowrank",
+      "rank": 16,
+      "history_fraction": 0.5,
+      "time_bins": 64,
+      "image_bins": 16
+    },
+    {
+      "kind": "lowrank",
+      "rank": 16,
+      "history_fraction": 1.0,
+      "time_bins": 64,
+      "image_bins": 16
+    }
+  ],
+  "manifest_name": "history_run_manifest.json",
+  "scans": {
+    "model_history_fraction": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ]
+  }
+}

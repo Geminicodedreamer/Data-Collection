@@ -48,12 +48,13 @@ class SGPAIPP:
             raise ValueError("No valid training fields")
         return history
 
-    def select(self, problem, oracle, budget, rng):
+    def iter_select(self, problem, oracle, budget, rng):
         candidates = np.flatnonzero(problem.eligible)
         if budget == 0:
-            return Selection(np.empty(0, dtype=np.int64),
+            yield Selection(np.empty(0, dtype=np.int64),
                 np.zeros((problem.size, problem.features), dtype=np.float32),
                 dict(acquisition="reference_sgp_aipp", streaming_updates=0))
+            return
         coordinates = problem.coordinates.astype(np.float64)
         num_inducing = min(self.config["inducing_points"], len(candidates))
         online = [engine.init_osgpr(coordinates[candidates], num_inducing=num_inducing,
@@ -110,10 +111,18 @@ class SGPAIPP:
                     update_inducing=False)
                 engine.optimize_model(model, max_steps=self.config["stream_steps"], verbose=False)
             traces.append(dict(acquired=len(selected), path_length=distance))
-        prediction = np.column_stack([model.predict_f(coordinates)[0].numpy()[:, 0] for model in online])
-        return Selection(np.asarray(selected), prediction.astype(np.float32),
-            dict(acquisition="reference_continuous_sgp_osgpr", kernel=self.config["kernel"],
-                 streaming_updates=len(traces), path_length=distance, updates=traces))
+            prediction = np.column_stack([model.predict_f(coordinates)[0].numpy()[:, 0] for model in online])
+            yield Selection(np.asarray(selected),prediction.astype(np.float32),
+                dict(acquisition="reference_continuous_sgp_osgpr",kernel=self.config["kernel"],
+                     streaming_updates=len(traces),path_length=distance,updates=list(traces)))
+
+    def select(self, problem, oracle, budget, rng):
+        final = None
+        for final in self.iter_select(problem, oracle, budget, rng):
+            pass
+        if final is None:
+            raise RuntimeError("SGP-AIPP produced no reconstruction boundary")
+        return final
 
     def save(self, path):
         path = Path(path)

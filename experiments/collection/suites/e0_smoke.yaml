@@ -1,0 +1,80 @@
+{
+  "extends": "../configs/base.yaml",
+  "datasets": [
+    "electricity",
+    "beijing_air",
+    "har",
+    "bsds500",
+    "movement_rss"
+  ],
+  "methods": [
+    "random",
+    "quality_acquisition",
+    "pga_dps",
+    "physense",
+    "dspo",
+    "sgp_aipp",
+    "asts"
+  ],
+  "master_seeds": [
+    0
+  ],
+  "split": "val",
+  "record_limit": 1,
+  "tuning_records": 1,
+  "native_training_limit": 2,
+  "native_max_fields": 2,
+  "native_training_rates": [
+    0.2
+  ],
+  "native_stages": [
+    0.2
+  ],
+  "training_grid": [
+    {
+      "rank": 2,
+      "time_bins": 8,
+      "image_bins": 8,
+      "max_history_records": 2,
+      "history_fraction": 1.0
+    }
+  ],
+  "native_training": {
+    "pga_dps": {
+      "epochs": 1
+    },
+    "physense": {
+      "pretrain_epochs": 1,
+      "placement_epochs": 1,
+      "flow_steps": 2
+    },
+    "dspo": {
+      "placement_iterations": 1,
+      "inner_epochs": 1
+    },
+    "sgp_aipp": {
+      "gp_fit_steps": 1,
+      "stream_steps": 1,
+      "design_steps": 1,
+      "inducing_points": 4
+    },
+    "asts": {
+      "restarts": 1,
+      "fit_max_fields": 2,
+      "alpha_grid": [
+        2
+      ],
+      "range_grid": [
+        0.1
+      ],
+      "minimum_distance_grid": [
+        0
+      ],
+      "boundary_distance_grid": [
+        0
+      ]
+    }
+  },
+  "output": "artifacts/smoke",
+  "manifest_name": "smoke_run_manifest.json"
+}

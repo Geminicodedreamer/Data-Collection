@@ -1,0 +1,377 @@
+{
+  "protocol": "quality-acquisition-v1",
+  "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+  "data_release": "source-completion-20261020",
+  "data_root": "data/sparse_data",
+  "data_layout": "current",
+  "output": "artifacts/collection",
+  "mode": "fixed_quality",
+  "datasets": [
+    "electricity",
+    "beijing_air",
+    "household_power",
+    "appliances_energy",
+    "metro_traffic",
+    "seoul_bike",
+    "tetouan_power",
+    "occupancy_detection",
+    "room_occupancy",
+    "har",
+    "mhealth",
+    "daily_sports",
+    "movement_rss",
+    "bsds500"
+  ],
+  "methods": [
+    "random",
+    "cheap",
+    "stratified",
+    "variance",
+    "disagreement",
+    "expected_error",
+    "myopic_quality",
+    "quality_acquisition"
+  ],
+  "reconstructors": [
+    "lowrank",
+    "probabilistic"
+  ],
+  "quality_levels": [
+    "loose",
+    "medium",
+    "strict"
+  ],
+  "master_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "loss": "nmae",
+  "cost_model": "unit",
+  "cost_ratio": 1.0,
+  "initial_fraction": 0.01,
+  "budget_fraction": 0.6,
+  "strict": false,
+  "groups": {
+    "columns": true,
+    "column_groups": 4,
+    "time_segments": 4,
+    "minimum_size": 1
+  },
+  "candidates": {
+    "count": 32,
+    "observation_tolerance": 3.0,
+    "max_regenerations": 3
+  },
+  "policy": {
+    "lookahead_depth": 2,
+    "action_limit": 12,
+    "planner_seconds": 5.0,
+    "batch_size": 1
+  },
+  "verifier": {
+    "enabled": true,
+    "design": "sequential",
+    "allocation": "round_robin",
+    "alpha": 0.05,
+    "budget_share": 1.0,
+    "max_draws": 4096,
+    "on_unsupported_loss": "estimated_only"
+  },
+  "execution": {
+    "task_seconds": 3600,
+    "training_seconds": 86400,
+    "memory_mb": 16384,
+    "preserve_failure_runs": true,
+    "prohibit_test_feedback": true
+  },
+  "environment_paths": {},
+  "device": "cpu",
+  "training_grid": [
+    {
+      "rank": 8,
+      "time_bins": 64,
+      "image_bins": 16,
+      "history_fraction": 1.0,
+      "minimum_noise": 0.02
+    },
+    {
+      "rank": 16,
+      "time_bins": 64,
+      "image_bins": 16,
+      "history_fraction": 1.0,
+      "minimum_noise": 0.02
+    }
+  ],
+  "native_training_rates": [
+    0.05,
+    0.1,
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "native_stages": [
+    0.2,
+    0.4,
+    0.6
+  ],
+  "threshold_reference": "interpolation",
+  "minimum_threshold": 1e-06,
+  "queries": {
+    "electricity": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ],
+    "beijing_air": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ],
+    "household_power": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ],
+    "appliances_energy": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ],
+    "metro_traffic": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ],
+    "seoul_bike": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ],
+    "tetouan_power": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ],
+    "occupancy_detection": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ],
+    "room_occupancy": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ],
+    "har": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ],
+    "mhealth": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ],
+    "daily_sports": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ],
+    "movement_rss": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ],
+    "bsds500": [
+      {
+        "op": "AVG",
+        "group": "global",
+        "column": 0
+      },
+      {
+        "op": "SUM",
+        "group": "rows_0",
+        "column": 0
+      },
+      {
+        "op": "COUNT",
+        "group": "global",
+        "column": 0,
+        "threshold": 0.0
+      }
+    ]
+  }
+}

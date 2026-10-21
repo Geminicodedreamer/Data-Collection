@@ -78,21 +78,29 @@ class PGADPS(TorchBaseline):
         self.model.eval()
         return history
 
-    @torch.no_grad()
+    def iter_select(self, problem, oracle, budget, rng):
+        with torch.no_grad():
+            self.model.eval()
+            eligible = torch.as_tensor(problem.eligible, device=self.device)
+            def acquire(mask, previous, values):
+                ids = torch.nonzero((mask > .5) & ~(previous > .5)).flatten()
+                readings = oracle.acquire(ids.cpu().numpy())
+                updated = values.clone()
+                updated[ids] = torch.as_tensor(readings, device=self.device)
+                return updated
+            for output, mask, stage in self.model.iter_acquire_and_reconstruct(budget, eligible, acquire):
+                ids, _ = oracle.observed()
+                yield Selection(np.asarray(ids), output.cpu().numpy(),
+                    dict(acquisition="reference_dps_lstm_multistage_proximal",stage=stage,
+                         round_sizes=self.model.rounds(budget),observation_operator="direct_grouped"))
+
     def select(self, problem, oracle, budget, rng):
-        self.model.eval()
-        eligible = torch.as_tensor(problem.eligible, device=self.device)
-        def acquire(mask, previous, values):
-            ids = torch.nonzero((mask > .5) & ~(previous > .5)).flatten()
-            readings = oracle.acquire(ids.cpu().numpy())
-            updated = values.clone()
-            updated[ids] = torch.as_tensor(readings, device=self.device)
-            return updated
-        outputs, _ = self.model.acquire_and_reconstruct(budget, eligible, acquire)
-        ids, _ = oracle.observed()
-        return Selection(np.asarray(ids), outputs[-1].cpu().numpy(),
-            dict(acquisition="reference_dps_lstm_multistage_proximal",
-                 round_sizes=self.model.rounds(budget), observation_operator="direct_grouped"))
+        final = None
+        for final in self.iter_select(problem, oracle, budget, rng):
+            pass
+        if final is None:
+            raise RuntimeError("PGA-DPS produced no reconstruction boundary")
+        return final
 
 
 Baseline = PGADPS

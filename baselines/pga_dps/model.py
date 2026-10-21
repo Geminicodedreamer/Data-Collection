@@ -66,7 +66,7 @@ class PGADPSModel(nn.Module):
     def rounds(self, budget):
         return sampling_rounds(budget, self.config["prior_fraction"], self.config["group_fraction"])
 
-    def acquire_and_reconstruct(self, budget, eligible, acquire):
+    def iter_acquire_and_reconstruct(self, budget, eligible, acquire):
         device = self.logit_parameter.device
         h, w = self.layout.grid_shape
         self.dps.device = device
@@ -94,7 +94,14 @@ class PGADPSModel(nn.Module):
             context = self.sample_net[stage](padded).unsqueeze(0)
             recurrent_input = torch.cat((context, mask[None, None]), dim=-1)
             _, (hidden, cell) = self.lstm(recurrent_input, (hidden, cell))
+            yield outputs[-1], mask, stage
         if not outputs:
             image = values.T.reshape(1, self.layout.features, h, w)
             outputs = [self.proximal[0](image, mask.reshape(1, 1, h, w)).reshape(self.layout.features, -1).T]
+            yield outputs[-1], mask, 0
+
+    def acquire_and_reconstruct(self, budget, eligible, acquire):
+        outputs, mask = [], None
+        for output, mask, stage in self.iter_acquire_and_reconstruct(budget, eligible, acquire):
+            outputs.append(output)
         return outputs, mask

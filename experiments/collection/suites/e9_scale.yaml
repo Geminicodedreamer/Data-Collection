@@ -1,0 +1,38 @@
+{
+  "extends": "../configs/base.yaml",
+  "datasets": [
+    "electricity",
+    "bsds500"
+  ],
+  "methods": [
+    "quality_acquisition",
+    "variance",
+    "cheap"
+  ],
+  "scans": {
+    "candidates.count": [
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "groups.column_groups": [
+      1,
+      4,
+      16,
+      64
+    ]
+  },
+  "joint_configs": [
+    {
+      "candidates": {
+        "count": 256
+      },
+      "groups": {
+        "column_groups": 64
+      }
+    }
+  ],
+  "manifest_name": "scale_native_run_manifest.json"
+}
