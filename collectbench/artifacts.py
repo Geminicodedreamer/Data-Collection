@@ -9,7 +9,7 @@ from .utils import read_json, atomic_json, file_hash, digest, plain, array_hash
 from .traces import EventLog
 
 SCHEMA = "collectbench-run-v1"
-MEASURED = ("measured", "synthetic-instance-measured")
+MEASURED = ("measured", "synthetic-instance-measured", "synthetic-fixture-smoke")
 TERMINAL = ("quality_estimated", "certified", "fully_observed", "budget_exhausted", "model_mismatch", "timeout", "numerical_error", "invalid_run")
 
 REQUIRED = ("run_id", "task_id", "method", "implementation_label", "source_commit", "code_hash", "data_hash", "data_release", "protocol_version", "config_hash", "environment_id", "master_seed", "train_seed", "policy_seed", "audit_seed", "checkpoint_hash", "candidate_generator", "candidate_count", "target_hash", "unit_map_hash", "group_hash", "thresholds", "normalization_hash", "cost_model", "budget_cap", "loss_assumptions", "alpha", "cost_initial", "cost_acquisition", "cost_audit", "cost_total", "cost_full", "unique_units", "returned_entries", "offline_training_seconds", "stop_status", "stop_reason", "prediction_hash", "model_version", "certificate_version", "acquisition_rounds", "audit_draws", "planner_seconds", "reconstruction_seconds", "audit_seconds", "end_to_end_seconds", "peak_memory", "timeout", "oom", "solver_status", "budget_remaining", "failure_phase", "error_log_path")
@@ -194,12 +194,14 @@ def aggregate(manifest_path, output=None):
         if r["dataset"]!="synthetic": contexts[tuple(r.get(k) for k in effect_context)].append(r)
     for key,group in contexts.items():
         methods=sorted({r["method"] for r in group})
-        if "quality_acquisition" not in methods: continue
-        for baseline in methods:
-            if baseline in ("quality_acquisition","global_only"): continue
-            effect=paired_cluster_bootstrap(group,baseline,"quality_acquisition")
-            effects.append(dict(zip(effect_context,key))|dict(baseline=baseline,method="quality_acquisition",**effect))
-            ratios.append(dict(zip(effect_context,key))|dict(baseline=baseline,method="quality_acquisition",**common_success_cost_ratios(group,baseline,"quality_acquisition")))
+        for target in (m for m in ("quality_acquisition", "joint_acquisition") if m in methods):
+            for baseline in methods:
+                if baseline == target or (target == "quality_acquisition" and baseline == "global_only"): continue
+                metrics = ("fixed_nmae", "rho") if group[0].get("mode") == "fixed_budget" else ("cost_total",)
+                for metric in metrics:
+                    effect=paired_cluster_bootstrap(group,baseline,target,metric=metric)
+                    effects.append(dict(zip(effect_context,key))|dict(baseline=baseline,method=target,metric=metric,**effect))
+                ratios.append(dict(zip(effect_context,key))|dict(baseline=baseline,method=target,**common_success_cost_ratios(group,baseline,target)))
     write_csv(output/"paired_effects.csv",effects)
     write_csv(output/"common_success_ratios.csv",ratios)
     models={reference["checkpoint_hash"]:reference for r in rows for reference in r.get("model_references",[])}
