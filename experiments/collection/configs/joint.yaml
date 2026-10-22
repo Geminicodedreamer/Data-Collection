@@ -1,0 +1,54 @@
+{
+  "extends": "base.yaml",
+  "output": "artifacts/jar/main",
+  "reconstructors": [
+    "joint"
+  ],
+  "methods": [
+    "joint_acquisition",
+    "jar_random",
+    "jar_cost",
+    "jar_variance",
+    "jar_myopic",
+    "jar_no_impact",
+    "jar_global"
+  ],
+  "policy": {
+    "lookahead_depth": 2,
+    "action_limit": 3,
+    "outcome_samples": 2,
+    "max_plan_evaluations": 4096,
+    "batch_size": 1,
+    "batch_fraction": 0.02,
+    "exploration_slot": true,
+    "cost_weight": 1.0,
+    "impact_chunk_size": 512
+  },
+  "training_grid": [
+    {
+      "rank": 8,
+      "time_bins": 64,
+      "image_bins": 16,
+      "history_fraction": 1.0,
+      "max_history_records": 512,
+      "minimum_noise": 0.05,
+      "hidden": 64,
+      "epochs": 40,
+      "episodes_per_epoch": 64,
+      "max_train_units": 256,
+      "actions_per_state": 4,
+      "on_policy_steps": 3,
+      "learning_rate": 0.001,
+      "impact_weight": 1.0,
+      "torch_threads": 1,
+      "training_cost_model": "independent",
+      "training_cost_ratio": 4.0
+    }
+  ],
+  "candidates": {
+    "count": 16,
+    "observation_tolerance": 3.0,
+    "max_regenerations": 3
+  },
+  "tuning_records": 20
+}

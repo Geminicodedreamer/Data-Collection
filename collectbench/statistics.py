@@ -68,7 +68,7 @@ def paired_cluster_bootstrap(rows,baseline,method,metric="cost_total",draws=2000
     return dict(effect=effect,interval=np.quantile(bootstrap,[.025,.975]).tolist(),
                 clusters=sum(len(c) for c in by_dataset.values()),paired_tasks=paired_tasks,
                 common_success_tasks=common_success,bootstrap_draws=draws,
-                estimand="dataset macro average of paired task cost differences; includes failures",
+                estimand=f"dataset macro average of paired task {metric} differences; includes failures with recorded metric",
                 interpretation="conditional on fewer than 5 natural units" if any(len(c)<5 for c in by_dataset.values()) else "paired natural clusters and shared master random streams resampled")
 
 def common_success_cost_ratios(rows,baseline,method):

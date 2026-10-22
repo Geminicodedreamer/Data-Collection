@@ -11,7 +11,7 @@ from .utils import read_json, atomic_json, file_hash, array_hash, digest, enviro
 from .data import SparseDataset, build_task
 from .runner import AcquisitionRunner
 from .metrics import evaluate_delivery
-from methods.quality_acquisition.candidates import HistoricalModel
+from methods.models import fit_model, load_model
 
 _CACHE = {}
 _MODEL_CACHE = {}
@@ -22,7 +22,7 @@ def cached_model(path):
     hash_value = file_hash(path)
     if key not in _MODEL_CACHE or _MODEL_CACHE[key][0] != hash_value:
         _MODEL_CACHE.clear()
-        _MODEL_CACHE[key] = (hash_value, HistoricalModel.load(path))
+        _MODEL_CACHE[key] = (hash_value, load_model(path))
     return _MODEL_CACHE[key][1]
 
 def execute(request):
@@ -30,7 +30,7 @@ def execute(request):
     if command == "train":
         from .development import training_source
         source = training_source(request["dataset"],request["data_root"],request.get("layout","current"))
-        model = HistoricalModel.fit(source, request["model_config"], np.random.default_rng(request["train_seed"]))
+        model = fit_model(source, request["model_config"], np.random.default_rng(request["train_seed"]))
         model.metadata["data_hash"]=request["data_hash"]
         model.metadata["training_source"]=request["training_source"]
         model.metadata["deterministic_training"]=request["deterministic_training"]

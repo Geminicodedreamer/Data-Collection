@@ -2,7 +2,9 @@
 
 本项目根据《实验计划与代码改造》构建统一的数据采购、重建、质量规划、独立核验和评测系统。默认入口是 `python -m collectbench`。原作者基线及其来源锁定文件继续保留。
 
-本次交付的是完整项目代码、配置、合同测试源码和运行文档；没有执行测试、训练、调参、smoke 或实验，没有生成实验成绩、预训练权重或虚构的冻结阈值。
+本分支新增 **JAR：联合数据选择与重建算法**。主算法使用共享观测表示、组影响监督和条件前瞻，训练与推断均不依赖 QMIX。代码、对照方法、结构消融和运行命令见 [JAR 算法与实验说明](docs/collection/JOINT_ACQUISITION.md)。本分支进行了合同测试和合成小数据管线验证；尚未完成真实数据对比实验，没有上传预训练权重或声称 SOTA。
+
+JAR 快速检查：`python -m pip install -e ".[torch,test]"`，然后运行 `python -m experiments.collection.joint_smoke --output artifacts/jar-smoke`。真实数据实验从 `experiments/collection/suites/joint_pilot.yaml` 开始。
 
 ## 安装与目录
 
@@ -16,15 +18,16 @@ python -m pip install -e .
 
 - `collectbench/`：合同、数据、收费 oracle、核验、执行、恢复、统计和产物校验。
 - `methods/quality_acquisition/`：共同质量 LP、最小冲突、覆盖对偶下界、精确 Bellman、有限前瞻及历史候选模型。
+- `methods/joint_acquisition/`：JAR 共享编码器、联合训练和条件采集规划；`methods/models.py` 负责模型检查点分发。
 - `methods/heuristics.py`、`methods/hec_adapter.py`：同模型选择器与 HEC 原文目标参考实现。
 - `methods/baseline_adapters/`：五个文献基线、固定预算计划与公共停止器。
 - `experiments/collection/suites/`：E0–E11、原生预算比较、核验及敏感性配置。
-- `tests/collection/`：九类合同和数学性质测试源码。本次未运行。
+- `tests/collection/`：合同、数学性质及 JAR 信息边界、条件前瞻和断点恢复测试。
 - `docs/collection/`：架构、合同证明依据、要求映射与操作说明。
 
 ## 统一入口
 
-以下命令是完整实现的后续使用接口；本次构建没有运行它们。
+以下为通用流程接口；JAR 分支的具体 suite 和输出路径见上面的算法说明。
 
 ```powershell
 python -m collectbench preflight --data-root data/sparse_data --suite experiments/collection/suites/e0.yaml
