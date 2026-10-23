@@ -1,6 +1,28 @@
 from __future__ import annotations
 from .data import SparseDataset
 
+
+def checkpoint_training_ids(metadata, kind, dataset):
+    """Actual and configured fit populations, conservatively combined for audits."""
+    def ids(value, label):
+        if (not isinstance(value, list) or not value
+                or any(not isinstance(x, str) or not x for x in value)):
+            raise ValueError(label + " must identify nonempty training record IDs")
+        return set(value)
+    if kind == "jar":
+        return (ids(metadata.get("record_ids"), "JAR prior")
+                | ids(metadata.get("neural_record_ids"), "JAR network"))
+    if kind != "asts":
+        raise ValueError("Unknown checkpoint kind")
+    actual = metadata.get("training_record_ids")
+    actual = actual.get(dataset) if isinstance(actual, dict) else actual
+    result = ids(actual, "ASTS")
+    configured = metadata.get("config", {}).get("training_record_ids", {})
+    if configured:
+        configured = configured.get(dataset) if isinstance(configured, dict) else configured
+        result |= ids(configured, "ASTS configured population")
+    return result
+
 def partition_training(records,fraction=.2):
     """Hold out the last source block; remove every window crossing its boundary."""
     records=list(records)

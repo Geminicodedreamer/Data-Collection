@@ -280,12 +280,30 @@ class AcquisitionRunner:
                         break
                     self.pending, self.phase = dict(rate=stages[used]), "pending_native"
                     self._save(); continue
+                budget_terminal = (not self.finite and self.config.get("mode") == "fixed_budget"
+                    and not np.any(~state.purchased &
+                                   (self.task.unit_costs <= self.oracle.remaining_budget + 1e-9)))
                 start = time.perf_counter()
-                self.active_operation="candidate_generation"
+                self.active_operation="terminal_reconstruction" if budget_terminal else "candidate_generation"
                 try:
                     if self.finite:
                         tables, candidate_metadata = self.policy.condition(state)
                         prediction = None
+                    elif budget_terminal:
+                        # No more decisions can be made. Reconstruct from the final
+                        # paid state without testing compatibility with the previous
+                        # round's candidates. Keep the policy's usual reconstruction
+                        # below: shared-model policies need its feasibility output,
+                        # while JAR uses its learned decoder. The generator RNG is
+                        # checkpointed, so this fresh terminal draw is replayable.
+                        generator = self.generator
+                        prediction, tables = generator.model.predict_and_sample(
+                            self.task, state, int(generator.config.get("count", 32)),
+                            generator.rng, generator.config.get("reconstructor"))
+                        candidate_metadata = dict(terminal_reconstruction=True,
+                            compatibility_check="skipped_no_affordable_unpurchased_unit",
+                            regenerations=generator.regenerations,
+                            assumptions=generator.assumptions)
                     else:
                         prediction, tables, candidate_metadata = self.generator.update(state)
                 finally:
