@@ -1,0 +1,9 @@
+{
+  "smoke_output": "/data4/ybwang/jar-diagnostics-20261023/smoke",
+  "status": "retained_failed_smoke",
+  "completed": 0,
+  "failed": 7,
+  "failure_root_cause": "Existing INLA native dependency libpardiso8.so is mode 0700 owned by ltfeng; current user ybwang cannot read it. R package-only preflight does not execute native INLA.",
+  "repair_plan": "Use an accessible copy of the identical official installed INLA version dependency, retaining the existing R/INLA installation and model settings. New smoke output required.",
+  "original_environment_script": "#!/usr/bin/env bash\nexport PYTHONNOUSERSITE=1\nexport PYTHONUNBUFFERED=1\nexport PYTHONHASHSEED=0\nexport CUDA_VISIBLE_DEVICES=1\nexport OMP_NUM_THREADS=1\nexport MKL_NUM_THREADS=1\nexport OPENBLAS_NUM_THREADS=1\nexport NUMEXPR_NUM_THREADS=1\nexport R_LIBS_USER=/data4/ltfeng/qmix/r-env/lib/R/library\nexport PATH=/data4/ltfeng/qmix/r-env/bin:/data4/ltfeng/qmix/venv/bin:$PATH\nexport TMPDIR=/data4/ybwang/jar-diagnostics-20261023/tmp\nexport XDG_CACHE_HOME=/data4/ybwang/jar-diagnostics-20261023/cache\nexport MPLCONFIGDIR=/data4/ybwang/jar-diagnostics-20261023/cache/matplotlib\nexport TORCH_HOME=/data4/ybwang/jar-diagnostics-20261023/cache/torch\nexport JAR_DIAGNOSTICS_ROOT=/data4/ybwang/jar-diagnostics-20261023\nexport JAR_DIAGNOSTICS_PYTHON=/data4/ltfeng/qmix/venv/bin/python\ncd /data4/ybwang/Data-Collection\n"
+}

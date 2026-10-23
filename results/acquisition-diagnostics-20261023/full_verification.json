@@ -1,0 +1,5939 @@
+{
+  "all_planned_tasks_completed": false,
+  "cache_hits": [
+    {
+      "count": 36,
+      "dataset": "har",
+      "decoder": "inla",
+      "selector": "asts"
+    },
+    {
+      "count": 4,
+      "dataset": "har",
+      "decoder": "inla",
+      "selector": "jar_full"
+    },
+    {
+      "count": 8,
+      "dataset": "metro_traffic",
+      "decoder": "inla",
+      "selector": "asts"
+    },
+    {
+      "count": 16,
+      "dataset": "movement_rss",
+      "decoder": "inla",
+      "selector": "asts"
+    },
+    {
+      "count": 8,
+      "dataset": "occupancy_detection",
+      "decoder": "inla",
+      "selector": "asts"
+    },
+    {
+      "count": 1,
+      "dataset": "occupancy_detection",
+      "decoder": "inla",
+      "selector": "jar_full"
+    },
+    {
+      "count": 8,
+      "dataset": "room_occupancy",
+      "decoder": "inla",
+      "selector": "asts"
+    },
+    {
+      "count": 3,
+      "dataset": "room_occupancy",
+      "decoder": "inla",
+      "selector": "jar_full"
+    },
+    {
+      "count": 8,
+      "dataset": "seoul_bike",
+      "decoder": "inla",
+      "selector": "asts"
+    },
+    {
+      "count": 8,
+      "dataset": "tetouan_power",
+      "decoder": "inla",
+      "selector": "asts"
+    }
+  ],
+  "completed_tasks": 136,
+  "csv_rows": 1103,
+  "expected_tasks": 138,
+  "expected_unique_metric_rows": 1104,
+  "failed_tasks": 2,
+  "failures": [],
+  "integrity_passed": true,
+  "missing_metric_rows": [
+    {
+      "decoder": "jar",
+      "selector": "jar_frozen_order",
+      "task": [
+        "har",
+        "har_08522",
+        0
+      ]
+    },
+    {
+      "decoder": "jar",
+      "selector": "jar_frozen_order",
+      "task": [
+        "har",
+        "har_08522",
+        1
+      ]
+    },
+    {
+      "decoder": "inla",
+      "selector": "jar_full",
+      "task": [
+        "har",
+        "har_08522",
+        1
+      ]
+    },
+    {
+      "decoder": "jar",
+      "selector": "jar_full",
+      "task": [
+        "har",
+        "har_08522",
+        1
+      ]
+    },
+    {
+      "decoder": "jar",
+      "selector": "jar_myopic",
+      "task": [
+        "har",
+        "har_08522",
+        1
+      ]
+    }
+  ],
+  "output": "/data4/ybwang/jar-diagnostics-20261023/full",
+  "passed": false,
+  "retained_scientific_or_runtime_failures": [
+    {
+      "error": "Task contains failed rows",
+      "failed_rows": [
+        {
+          "error": "RuntimeError: jar_frozen_order: model_mismatch: Paid observations repeatedly reject the frozen candidate tolerance; see /data4/ybwang/jar-diagnostics-20261023/formal_parts/har_2/har/2aeb1835c609bb3f344d598f/jar_frozen_order/attempt-0001",
+          "selector": "jar_frozen_order",
+          "stage": "selection",
+          "status": "failed"
+        }
+      ],
+      "task": [
+        "har",
+        "har_08522",
+        0
+      ]
+    },
+    {
+      "error": "Task contains failed rows",
+      "failed_rows": [
+        {
+          "error": "RuntimeError: jar_full: model_mismatch: Paid observations repeatedly reject the frozen candidate tolerance; see /data4/ybwang/jar-diagnostics-20261023/formal_parts/har_2/har/feee44b878bc2ff63030b63a/jar_full/attempt-0001",
+          "selector": "jar_full",
+          "stage": "selection",
+          "status": "failed"
+        },
+        {
+          "error": "RuntimeError: jar_myopic: model_mismatch: Paid observations repeatedly reject the frozen candidate tolerance; see /data4/ybwang/jar-diagnostics-20261023/formal_parts/har_2/har/feee44b878bc2ff63030b63a/jar_myopic/attempt-0001",
+          "selector": "jar_myopic",
+          "stage": "selection",
+          "status": "failed"
+        },
+        {
+          "error": "RuntimeError: jar_frozen_order: model_mismatch: Paid observations repeatedly reject the frozen candidate tolerance; see /data4/ybwang/jar-diagnostics-20261023/formal_parts/har_2/har/feee44b878bc2ff63030b63a/jar_frozen_order/attempt-0001",
+          "selector": "jar_frozen_order",
+          "stage": "selection",
+          "status": "failed"
+        }
+      ],
+      "task": [
+        "har",
+        "har_08522",
+        1
+      ]
+    }
+  ],
+  "scope": "Offline artifact verification; no acquisition decisions or thresholds changed.",
+  "tasks": [
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 192.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 480.0,
+      "cost_total": 192.0,
+      "dataset": "room_occupancy",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2505",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 3
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": true,
+          "same_first_batch": true,
+          "same_purchase_order": true,
+          "shared_initial_batch_count": 4
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "room_occupancy_0008096",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 192.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 480.0,
+      "cost_total": 192.0,
+      "dataset": "room_occupancy",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2505",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 3
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": true,
+          "same_first_batch": true,
+          "same_purchase_order": true,
+          "shared_initial_batch_count": 4
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "room_occupancy_0008096",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 192.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 480.0,
+      "cost_total": 192.0,
+      "dataset": "room_occupancy",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2505",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 3
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": true,
+          "same_first_batch": true,
+          "same_purchase_order": true,
+          "shared_initial_batch_count": 4
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "room_occupancy_0008096",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 192.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 480.0,
+      "cost_total": 192.0,
+      "dataset": "room_occupancy",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2505",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "room_occupancy_0008642",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 192.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 480.0,
+      "cost_total": 192.0,
+      "dataset": "room_occupancy",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2505",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "room_occupancy_0008642",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 192.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 480.0,
+      "cost_total": 192.0,
+      "dataset": "room_occupancy",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2505",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "room_occupancy_0008642",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 192.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 480.0,
+      "cost_total": 192.0,
+      "dataset": "room_occupancy",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2506",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "room_occupancy_0009661",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 192.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 480.0,
+      "cost_total": 192.0,
+      "dataset": "room_occupancy",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2506",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "room_occupancy_0009661",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 192.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 480.0,
+      "cost_total": 192.0,
+      "dataset": "room_occupancy",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2506",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "room_occupancy_0009661",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 192.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 480.0,
+      "cost_total": 192.0,
+      "dataset": "room_occupancy",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2506",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": true,
+          "same_first_batch": true,
+          "same_purchase_order": true,
+          "shared_initial_batch_count": 4
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "room_occupancy_0009884",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 192.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 480.0,
+      "cost_total": 192.0,
+      "dataset": "room_occupancy",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2506",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "room_occupancy_0009884",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 192.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 480.0,
+      "cost_total": 192.0,
+      "dataset": "room_occupancy",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2506",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": true,
+          "same_first_batch": true,
+          "same_purchase_order": true,
+          "shared_initial_batch_count": 4
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "room_occupancy_0009884",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 204.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 512.0,
+      "cost_total": 204.0,
+      "dataset": "occupancy_detection",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2354",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "occupancy_detection_0016384",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 204.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 512.0,
+      "cost_total": 204.0,
+      "dataset": "occupancy_detection",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2354",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "occupancy_detection_0016384",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 204.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 512.0,
+      "cost_total": 204.0,
+      "dataset": "occupancy_detection",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2354",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "occupancy_detection_0016384",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 204.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 512.0,
+      "cost_total": 204.0,
+      "dataset": "occupancy_detection",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2354",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "occupancy_detection_0018176",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 204.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 512.0,
+      "cost_total": 204.0,
+      "dataset": "occupancy_detection",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2354",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "occupancy_detection_0018176",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 204.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 512.0,
+      "cost_total": 204.0,
+      "dataset": "occupancy_detection",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2354",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "occupancy_detection_0018176",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 204.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 512.0,
+      "cost_total": 204.0,
+      "dataset": "occupancy_detection",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2354",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "occupancy_detection_0019072",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 204.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 512.0,
+      "cost_total": 204.0,
+      "dataset": "occupancy_detection",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2354",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "occupancy_detection_0019072",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 204.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 512.0,
+      "cost_total": 204.0,
+      "dataset": "occupancy_detection",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2354",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "occupancy_detection_0019072",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 128.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 320.0,
+      "cost_total": 128.0,
+      "dataset": "occupancy_detection",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2354",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "occupancy_detection_0020480",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 128.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 320.0,
+      "cost_total": 128.0,
+      "dataset": "occupancy_detection",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2354",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "occupancy_detection_0020480",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 128.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 320.0,
+      "cost_total": 128.0,
+      "dataset": "occupancy_detection",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2354",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "occupancy_detection_0020480",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 24.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 60.0,
+      "cost_total": 24.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_213",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 24.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 60.0,
+      "cost_total": 24.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_213",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 24.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 60.0,
+      "cost_total": 24.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_213",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 26.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 65.0,
+      "cost_total": 26.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_232",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 26.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 65.0,
+      "cost_total": 26.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_232",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 26.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 65.0,
+      "cost_total": 26.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_232",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 13.200000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 33.0,
+      "cost_total": 13.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": true,
+          "same_first_batch": true,
+          "same_purchase_order": true,
+          "shared_initial_batch_count": 4
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_245",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 13.200000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 33.0,
+      "cost_total": 13.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_245",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 13.200000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 33.0,
+      "cost_total": 13.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_245",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 16.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 42.0,
+      "cost_total": 16.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_257",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 16.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 42.0,
+      "cost_total": 16.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_257",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 16.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 42.0,
+      "cost_total": 16.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_257",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 26.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 65.0,
+      "cost_total": 26.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_285",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 26.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 65.0,
+      "cost_total": 26.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 3
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_285",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 26.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 65.0,
+      "cost_total": 26.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_285",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 16.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 42.0,
+      "cost_total": 16.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_305",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 16.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 42.0,
+      "cost_total": 16.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_305",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 16.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 42.0,
+      "cost_total": 16.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_305",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 16.400000000000002,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 41.0,
+      "cost_total": 16.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_306",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 16.400000000000002,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 41.0,
+      "cost_total": 16.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_306",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 16.400000000000002,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 41.0,
+      "cost_total": 16.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_306",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 16.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 40.0,
+      "cost_total": 16.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_313",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 16.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 40.0,
+      "cost_total": 16.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_313",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 16.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 40.0,
+      "cost_total": 16.0,
+      "dataset": "movement_rss",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "3",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "movement_rss_313",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 334.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 835.0,
+      "cost_total": 334.0,
+      "dataset": "metro_traffic",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2490",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "metro_traffic_metro_traffic_0043680",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 334.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 835.0,
+      "cost_total": 334.0,
+      "dataset": "metro_traffic",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2490",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "metro_traffic_metro_traffic_0043680",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 334.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 835.0,
+      "cost_total": 334.0,
+      "dataset": "metro_traffic",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2490",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "metro_traffic_metro_traffic_0043680",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 336.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 840.0,
+      "cost_total": 336.0,
+      "dataset": "metro_traffic",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2494",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "metro_traffic_metro_traffic_0044352",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 336.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 840.0,
+      "cost_total": 336.0,
+      "dataset": "metro_traffic",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2494",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "metro_traffic_metro_traffic_0044352",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 336.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 840.0,
+      "cost_total": 336.0,
+      "dataset": "metro_traffic",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2494",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "metro_traffic_metro_traffic_0044352",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 334.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 835.0,
+      "cost_total": 334.0,
+      "dataset": "metro_traffic",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2502",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "metro_traffic_metro_traffic_0045696",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 334.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 835.0,
+      "cost_total": 334.0,
+      "dataset": "metro_traffic",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2502",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "metro_traffic_metro_traffic_0045696",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 334.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 835.0,
+      "cost_total": 334.0,
+      "dataset": "metro_traffic",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2502",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 3
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "metro_traffic_metro_traffic_0045696",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 336.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 840.0,
+      "cost_total": 336.0,
+      "dataset": "metro_traffic",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2503",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "metro_traffic_metro_traffic_0045864",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 336.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 840.0,
+      "cost_total": 336.0,
+      "dataset": "metro_traffic",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2503",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "metro_traffic_metro_traffic_0045864",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 336.0,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 840.0,
+      "cost_total": 336.0,
+      "dataset": "metro_traffic",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2503",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "metro_traffic_metro_traffic_0045864",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 460.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1152.0,
+      "cost_total": 460.0,
+      "dataset": "tetouan_power",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2498",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "tetouan_power_tetouan_power_0046512",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 460.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1152.0,
+      "cost_total": 460.0,
+      "dataset": "tetouan_power",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2498",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "tetouan_power_tetouan_power_0046512",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 460.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1152.0,
+      "cost_total": 460.0,
+      "dataset": "tetouan_power",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2498",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "tetouan_power_tetouan_power_0046512",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 460.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1152.0,
+      "cost_total": 460.0,
+      "dataset": "tetouan_power",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2498",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "tetouan_power_tetouan_power_0046800",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 460.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1152.0,
+      "cost_total": 460.0,
+      "dataset": "tetouan_power",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2498",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "tetouan_power_tetouan_power_0046800",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 460.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1152.0,
+      "cost_total": 460.0,
+      "dataset": "tetouan_power",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2498",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "tetouan_power_tetouan_power_0046800",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 460.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1152.0,
+      "cost_total": 460.0,
+      "dataset": "tetouan_power",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2502",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "tetouan_power_tetouan_power_0050832",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 460.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1152.0,
+      "cost_total": 460.0,
+      "dataset": "tetouan_power",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2502",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "tetouan_power_tetouan_power_0050832",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 460.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1152.0,
+      "cost_total": 460.0,
+      "dataset": "tetouan_power",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2502",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "tetouan_power_tetouan_power_0050832",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 460.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1152.0,
+      "cost_total": 460.0,
+      "dataset": "tetouan_power",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2503",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "tetouan_power_tetouan_power_0051696",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 460.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1152.0,
+      "cost_total": 460.0,
+      "dataset": "tetouan_power",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2503",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "tetouan_power_tetouan_power_0051696",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 460.8,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1152.0,
+      "cost_total": 460.0,
+      "dataset": "tetouan_power",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2503",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "tetouan_power_tetouan_power_0051696",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 604.8000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1512.0,
+      "cost_total": 604.0,
+      "dataset": "seoul_bike",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2541",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "seoul_bike_0006888",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 604.8000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1512.0,
+      "cost_total": 604.0,
+      "dataset": "seoul_bike",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2541",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "seoul_bike_0006888",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 604.8000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1512.0,
+      "cost_total": 604.0,
+      "dataset": "seoul_bike",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2541",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "seoul_bike_0006888",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 604.8000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1512.0,
+      "cost_total": 604.0,
+      "dataset": "seoul_bike",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2544",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "seoul_bike_0007392",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 604.8000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1512.0,
+      "cost_total": 604.0,
+      "dataset": "seoul_bike",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2544",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "seoul_bike_0007392",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 604.8000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1512.0,
+      "cost_total": 604.0,
+      "dataset": "seoul_bike",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2544",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "seoul_bike_0007392",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 604.8000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1512.0,
+      "cost_total": 604.0,
+      "dataset": "seoul_bike",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2545",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "seoul_bike_0007560",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 604.8000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1512.0,
+      "cost_total": 604.0,
+      "dataset": "seoul_bike",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2545",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "seoul_bike_0007560",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 604.8000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1512.0,
+      "cost_total": 604.0,
+      "dataset": "seoul_bike",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2545",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "seoul_bike_0007560",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 604.8000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1512.0,
+      "cost_total": 604.0,
+      "dataset": "seoul_bike",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2549",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "seoul_bike_0008232",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 604.8000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1512.0,
+      "cost_total": 604.0,
+      "dataset": "seoul_bike",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2549",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "seoul_bike_0008232",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 604.8000000000001,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 1512.0,
+      "cost_total": 604.0,
+      "dataset": "seoul_bike",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "week_block_2549",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "seoul_bike_0008232",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "2",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_07360",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "2",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_07360",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "2",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_07360",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "2",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_07444",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "2",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_07444",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "2",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_07444",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "4",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_07714",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "4",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_07714",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "4",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_07714",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "4",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_07820",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "4",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_07820",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "4",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_07820",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "9",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08002",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "9",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": false,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 0
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08002",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "9",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 3
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08002",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "9",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": true,
+          "same_first_batch": true,
+          "same_purchase_order": true,
+          "shared_initial_batch_count": 4
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08050",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "9",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": true,
+          "same_first_batch": true,
+          "same_purchase_order": true,
+          "shared_initial_batch_count": 4
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08050",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "9",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08050",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "10",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08284",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "10",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08284",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "10",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": true,
+          "same_first_batch": true,
+          "same_purchase_order": true,
+          "shared_initial_batch_count": 4
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08284",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": false,
+      "all_five_selectors_identical_cost": false,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": null,
+      "independent_unit": "10",
+      "online_order_comparison": {
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": true,
+          "same_first_batch": true,
+          "same_purchase_order": true,
+          "shared_initial_batch_count": 4
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08522",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 7
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": false,
+      "all_five_selectors_identical_cost": false,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": null,
+      "independent_unit": "10",
+      "online_order_comparison": {},
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08522",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": false,
+      "verified_predictions": 4
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "10",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 3
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08522",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "12",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08587",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "12",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08587",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "12",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08587",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "12",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08630",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "12",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08630",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "12",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08630",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "13",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 3
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08968",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "13",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08968",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "13",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 3
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_08968",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "13",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09057",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "13",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09057",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "13",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09057",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "18",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09389",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "18",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09389",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "18",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09389",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "18",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": true,
+          "same_first_batch": true,
+          "same_purchase_order": true,
+          "shared_initial_batch_count": 4
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09531",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "18",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 3
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09531",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "18",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 3
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09531",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "20",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09571",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "20",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09571",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "20",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09571",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "20",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09663",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "20",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09663",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "20",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09663",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "24",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09943",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "24",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09943",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "24",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_09943",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "24",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_10162",
+      "selection_seed": 0,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "24",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_10162",
+      "selection_seed": 1,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    },
+    {
+      "all_completed_selectors_identical_cost": true,
+      "all_eight_predictions_and_metrics_verified": true,
+      "all_five_selectors_identical_cost": true,
+      "available_crossovers_identical_paid_payload": true,
+      "budget_cap": 51.2,
+      "completed_selectors": [
+        "asts",
+        "jar_frozen_order",
+        "jar_full",
+        "jar_myopic",
+        "random"
+      ],
+      "cost_full": 128.0,
+      "cost_total": 51.0,
+      "dataset": "har",
+      "frozen_sequence_replayed_exactly": true,
+      "independent_unit": "24",
+      "online_order_comparison": {
+        "jar_frozen_order": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 1
+        },
+        "jar_myopic": {
+          "control_batches": 4,
+          "full_batches": 4,
+          "same_final_mask": false,
+          "same_first_batch": true,
+          "same_purchase_order": false,
+          "shared_initial_batch_count": 2
+        }
+      },
+      "paid_values_and_writeback_exact": true,
+      "sample_id": "har_10162",
+      "selection_seed": 2,
+      "three_crossovers_identical_paid_payload": true,
+      "verified_predictions": 8
+    }
+  ],
+  "verified_tasks": 138,
+  "verified_unique_metric_rows": 1099
+}

@@ -1,0 +1,259 @@
+{
+  "cost_and_cache": [
+    {
+      "dataset": "room_occupancy",
+      "planned_tasks": 12,
+      "completed_tasks": 12,
+      "successful_metric_rows": 96,
+      "successful_inla_rows": 36,
+      "reused_inla_rows": 11,
+      "fresh_inla_decode_rows": 25,
+      "actual_costs": [
+        192.0
+      ],
+      "budget_caps": [
+        192.0
+      ],
+      "full_costs": [
+        480.0
+      ],
+      "successful_selectors_same_cost": true
+    },
+    {
+      "dataset": "occupancy_detection",
+      "planned_tasks": 12,
+      "completed_tasks": 12,
+      "successful_metric_rows": 96,
+      "successful_inla_rows": 36,
+      "reused_inla_rows": 9,
+      "fresh_inla_decode_rows": 27,
+      "actual_costs": [
+        128.0,
+        204.0
+      ],
+      "budget_caps": [
+        128.0,
+        204.8
+      ],
+      "full_costs": [
+        320.0,
+        512.0
+      ],
+      "successful_selectors_same_cost": true
+    },
+    {
+      "dataset": "movement_rss",
+      "planned_tasks": 24,
+      "completed_tasks": 24,
+      "successful_metric_rows": 192,
+      "successful_inla_rows": 72,
+      "reused_inla_rows": 16,
+      "fresh_inla_decode_rows": 56,
+      "actual_costs": [
+        13.0,
+        16.0,
+        24.0,
+        26.0
+      ],
+      "budget_caps": [
+        13.200000000000001,
+        16.0,
+        16.400000000000002,
+        16.8,
+        24.0,
+        26.0
+      ],
+      "full_costs": [
+        33.0,
+        40.0,
+        41.0,
+        42.0,
+        60.0,
+        65.0
+      ],
+      "successful_selectors_same_cost": true
+    },
+    {
+      "dataset": "metro_traffic",
+      "planned_tasks": 12,
+      "completed_tasks": 12,
+      "successful_metric_rows": 96,
+      "successful_inla_rows": 36,
+      "reused_inla_rows": 8,
+      "fresh_inla_decode_rows": 28,
+      "actual_costs": [
+        334.0,
+        336.0
+      ],
+      "budget_caps": [
+        334.0,
+        336.0
+      ],
+      "full_costs": [
+        835.0,
+        840.0
+      ],
+      "successful_selectors_same_cost": true
+    },
+    {
+      "dataset": "tetouan_power",
+      "planned_tasks": 12,
+      "completed_tasks": 12,
+      "successful_metric_rows": 96,
+      "successful_inla_rows": 36,
+      "reused_inla_rows": 8,
+      "fresh_inla_decode_rows": 28,
+      "actual_costs": [
+        460.0
+      ],
+      "budget_caps": [
+        460.8
+      ],
+      "full_costs": [
+        1152.0
+      ],
+      "successful_selectors_same_cost": true
+    },
+    {
+      "dataset": "seoul_bike",
+      "planned_tasks": 12,
+      "completed_tasks": 12,
+      "successful_metric_rows": 96,
+      "successful_inla_rows": 36,
+      "reused_inla_rows": 8,
+      "fresh_inla_decode_rows": 28,
+      "actual_costs": [
+        604.0
+      ],
+      "budget_caps": [
+        604.8000000000001
+      ],
+      "full_costs": [
+        1512.0
+      ],
+      "successful_selectors_same_cost": true
+    },
+    {
+      "dataset": "har",
+      "planned_tasks": 54,
+      "completed_tasks": 52,
+      "successful_metric_rows": 427,
+      "successful_inla_rows": 161,
+      "reused_inla_rows": 40,
+      "fresh_inla_decode_rows": 121,
+      "actual_costs": [
+        51.0
+      ],
+      "budget_caps": [
+        51.2
+      ],
+      "full_costs": [
+        128.0
+      ],
+      "successful_selectors_same_cost": true
+    }
+  ],
+  "formal_failures": [
+    {
+      "dataset": "har",
+      "sample_id": "har_08522",
+      "seed": 0,
+      "selector": "jar_frozen_order",
+      "decoder": null,
+      "error": "RuntimeError: jar_frozen_order: model_mismatch: Paid observations repeatedly reject the frozen candidate tolerance; see /data4/ybwang/jar-diagnostics-20261023/formal_parts/har_2/har/2aeb1835c609bb3f344d598f/jar_frozen_order/attempt-0001",
+      "attempts": [
+        {
+          "path": "/data4/ybwang/jar-diagnostics-20261023/formal_parts/har_2/har/2aeb1835c609bb3f344d598f/jar_frozen_order/attempt-0001",
+          "stop_status": "model_mismatch",
+          "stop_reason": "Paid observations repeatedly reject the frozen candidate tolerance",
+          "failure_phase": "candidate_generation",
+          "acquisition_rounds": 4,
+          "cost_total": 51.0,
+          "budget_cap": 51.2,
+          "unique_units": 51,
+          "oom": false,
+          "timeout": false
+        }
+      ]
+    },
+    {
+      "dataset": "har",
+      "sample_id": "har_08522",
+      "seed": 1,
+      "selector": "jar_full",
+      "decoder": null,
+      "error": "RuntimeError: jar_full: model_mismatch: Paid observations repeatedly reject the frozen candidate tolerance; see /data4/ybwang/jar-diagnostics-20261023/formal_parts/har_2/har/feee44b878bc2ff63030b63a/jar_full/attempt-0001",
+      "attempts": [
+        {
+          "path": "/data4/ybwang/jar-diagnostics-20261023/formal_parts/har_2/har/feee44b878bc2ff63030b63a/jar_full/attempt-0001",
+          "stop_status": "model_mismatch",
+          "stop_reason": "Paid observations repeatedly reject the frozen candidate tolerance",
+          "failure_phase": "candidate_generation",
+          "acquisition_rounds": 3,
+          "cost_total": 39.0,
+          "budget_cap": 51.2,
+          "unique_units": 39,
+          "oom": false,
+          "timeout": false
+        }
+      ]
+    },
+    {
+      "dataset": "har",
+      "sample_id": "har_08522",
+      "seed": 1,
+      "selector": "jar_myopic",
+      "decoder": null,
+      "error": "RuntimeError: jar_myopic: model_mismatch: Paid observations repeatedly reject the frozen candidate tolerance; see /data4/ybwang/jar-diagnostics-20261023/formal_parts/har_2/har/feee44b878bc2ff63030b63a/jar_myopic/attempt-0001",
+      "attempts": [
+        {
+          "path": "/data4/ybwang/jar-diagnostics-20261023/formal_parts/har_2/har/feee44b878bc2ff63030b63a/jar_myopic/attempt-0001",
+          "stop_status": "model_mismatch",
+          "stop_reason": "Paid observations repeatedly reject the frozen candidate tolerance",
+          "failure_phase": "candidate_generation",
+          "acquisition_rounds": 3,
+          "cost_total": 39.0,
+          "budget_cap": 51.2,
+          "unique_units": 39,
+          "oom": false,
+          "timeout": false
+        }
+      ]
+    },
+    {
+      "dataset": "har",
+      "sample_id": "har_08522",
+      "seed": 1,
+      "selector": "jar_frozen_order",
+      "decoder": null,
+      "error": "RuntimeError: jar_frozen_order: model_mismatch: Paid observations repeatedly reject the frozen candidate tolerance; see /data4/ybwang/jar-diagnostics-20261023/formal_parts/har_2/har/feee44b878bc2ff63030b63a/jar_frozen_order/attempt-0001",
+      "attempts": [
+        {
+          "path": "/data4/ybwang/jar-diagnostics-20261023/formal_parts/har_2/har/feee44b878bc2ff63030b63a/jar_frozen_order/attempt-0001",
+          "stop_status": "model_mismatch",
+          "stop_reason": "Paid observations repeatedly reject the frozen candidate tolerance",
+          "failure_phase": "candidate_generation",
+          "acquisition_rounds": 3,
+          "cost_total": 39.0,
+          "budget_cap": 51.2,
+          "unique_units": 39,
+          "oom": false,
+          "timeout": false
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "planned_tasks": 138,
+    "completed_tasks": 136,
+    "failed_tasks": 2,
+    "successful_metric_rows": 1099,
+    "failure_rows": 4,
+    "csv_rows": 1103,
+    "missing_metric_outputs": 5,
+    "reused_inla_rows": 100,
+    "fresh_inla_decode_rows": 313
+  },
+  "attribution_note": "Both algebraic paths are reported. Selection-decoder interaction prevents a unique percentage attribution.",
+  "sequence_scope": "Available successful selector pairs, including pairs in partially failed source records. No imputation."
+}

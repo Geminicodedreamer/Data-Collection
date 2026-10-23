@@ -1,0 +1,2443 @@
+{
+  "checkpoint_training_master_seed": 0,
+  "expected_task_count": 12,
+  "partition": {
+    "name": "room_occupancy",
+    "parent_manifest_sha256": "9c54245193d8fa0875e67ba50c8a4c3d80101a99a65ec1f16c6dc2500a81ec97",
+    "source_records": [
+      "room_occupancy_0008096",
+      "room_occupancy_0008642",
+      "room_occupancy_0009661",
+      "room_occupancy_0009884"
+    ],
+    "task_specifications_unchanged": true
+  },
+  "purpose": "diagnostic attribution, not a final decoder-swapped algorithm comparison",
+  "schema": "acquisition-diagnostics-v1",
+  "selection_seeds": [
+    0,
+    1,
+    2
+  ],
+  "smoke": false,
+  "source_files": {
+    "configuration/frozen_protocols.json": "86ddd749f0adf23bdbc91da804db4207de15d88400b12b4279bb669b4a1e7c63",
+    "configuration/jar_configs.json": "5452c8bcaea6eec77cc2ee3a31262e29f46345ecdd5beaa90b9cfa0455513956",
+    "main_records.json": "c781057b1d72efb7a15a619e8692ec555b56b9c40c10ab1f721c2b78ef1c8622"
+  },
+  "tasks": [
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+      "asts_checkpoint_hash": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "room_occupancy"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "room_occupancy": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "room_occupancy",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+      "layout": "current",
+      "master_seed": 0,
+      "provenance": {
+        "asts_protocol_hash": "d8dc8d85c2b2bcfc0b040cdcc1f85419d85f36835cadb157a02b45fe152ff060",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "files": {
+            "co2_slope.npy": "edfce93a85a1db41318112459964617efdc7dfeb3186f743f279f37fad3a98c8",
+            "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+            "masks/observed_masks.npy": "ee9869bf921b379e98dffc1301d08d97afd117eb31107dc7332acdfbada050c0",
+            "masks/unit_counts.npy": "d96dd83f6556c6d3106c6bb50f07130ea16ff9e3e65b0bd8989e56e96c54d0cb",
+            "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+            "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+            "occupancy_labels.npy": "70af49b39aca74f07df6673101491b73e208656a93fe7fe1d0ae58fd314171f8",
+            "source_row_mapping.npy": "083a07ce870e8b9a1e3cf1bd17a3d664e7eb3d63644c32804058fd1c4f98e62f",
+            "timestamps.npy": "edadcbae4913a0311f6ddbf0ec1b6336bcb4ea7632b0384f97bac3f71df8498d",
+            "valid_mask.npy": "06e641c902dec226e7373b7521d09fd049dba7d333af7e99bcf334b26a3cc361",
+            "values.npy": "9c0328bf6770ce678f1683fd036426d0faadf27fc5a31a32959d2c73c6348457"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "44cb8d92c16a2841185ac0ec137a39ac914a13bbf04784089aecd7ef469ebade",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 0
+      },
+      "sample_id": "room_occupancy_0008096",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.011651762164675072,
+        "columns_1": 1e-06,
+        "columns_2": 0.012514587393532454,
+        "columns_3": 1e-06,
+        "default": 0.006882729527359196,
+        "global": 0.006882729527359196,
+        "rows_0": 0.007508082445907874,
+        "rows_1": 0.00844461113340484,
+        "rows_2": 0.006612517252230096,
+        "rows_3": 0.008231935515204953
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+      "asts_checkpoint_hash": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "room_occupancy"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "room_occupancy": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "room_occupancy",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+      "layout": "current",
+      "master_seed": 1,
+      "provenance": {
+        "asts_protocol_hash": "d8dc8d85c2b2bcfc0b040cdcc1f85419d85f36835cadb157a02b45fe152ff060",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "files": {
+            "co2_slope.npy": "edfce93a85a1db41318112459964617efdc7dfeb3186f743f279f37fad3a98c8",
+            "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+            "masks/observed_masks.npy": "ee9869bf921b379e98dffc1301d08d97afd117eb31107dc7332acdfbada050c0",
+            "masks/unit_counts.npy": "d96dd83f6556c6d3106c6bb50f07130ea16ff9e3e65b0bd8989e56e96c54d0cb",
+            "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+            "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+            "occupancy_labels.npy": "70af49b39aca74f07df6673101491b73e208656a93fe7fe1d0ae58fd314171f8",
+            "source_row_mapping.npy": "083a07ce870e8b9a1e3cf1bd17a3d664e7eb3d63644c32804058fd1c4f98e62f",
+            "timestamps.npy": "edadcbae4913a0311f6ddbf0ec1b6336bcb4ea7632b0384f97bac3f71df8498d",
+            "valid_mask.npy": "06e641c902dec226e7373b7521d09fd049dba7d333af7e99bcf334b26a3cc361",
+            "values.npy": "9c0328bf6770ce678f1683fd036426d0faadf27fc5a31a32959d2c73c6348457"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "44cb8d92c16a2841185ac0ec137a39ac914a13bbf04784089aecd7ef469ebade",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 1
+      },
+      "sample_id": "room_occupancy_0008096",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.011651762164675072,
+        "columns_1": 1e-06,
+        "columns_2": 0.012514587393532454,
+        "columns_3": 1e-06,
+        "default": 0.006882729527359196,
+        "global": 0.006882729527359196,
+        "rows_0": 0.007508082445907874,
+        "rows_1": 0.00844461113340484,
+        "rows_2": 0.006612517252230096,
+        "rows_3": 0.008231935515204953
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+      "asts_checkpoint_hash": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "room_occupancy"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "room_occupancy": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "room_occupancy",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+      "layout": "current",
+      "master_seed": 2,
+      "provenance": {
+        "asts_protocol_hash": "d8dc8d85c2b2bcfc0b040cdcc1f85419d85f36835cadb157a02b45fe152ff060",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "files": {
+            "co2_slope.npy": "edfce93a85a1db41318112459964617efdc7dfeb3186f743f279f37fad3a98c8",
+            "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+            "masks/observed_masks.npy": "ee9869bf921b379e98dffc1301d08d97afd117eb31107dc7332acdfbada050c0",
+            "masks/unit_counts.npy": "d96dd83f6556c6d3106c6bb50f07130ea16ff9e3e65b0bd8989e56e96c54d0cb",
+            "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+            "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+            "occupancy_labels.npy": "70af49b39aca74f07df6673101491b73e208656a93fe7fe1d0ae58fd314171f8",
+            "source_row_mapping.npy": "083a07ce870e8b9a1e3cf1bd17a3d664e7eb3d63644c32804058fd1c4f98e62f",
+            "timestamps.npy": "edadcbae4913a0311f6ddbf0ec1b6336bcb4ea7632b0384f97bac3f71df8498d",
+            "valid_mask.npy": "06e641c902dec226e7373b7521d09fd049dba7d333af7e99bcf334b26a3cc361",
+            "values.npy": "9c0328bf6770ce678f1683fd036426d0faadf27fc5a31a32959d2c73c6348457"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "44cb8d92c16a2841185ac0ec137a39ac914a13bbf04784089aecd7ef469ebade",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 2
+      },
+      "sample_id": "room_occupancy_0008096",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.011651762164675072,
+        "columns_1": 1e-06,
+        "columns_2": 0.012514587393532454,
+        "columns_3": 1e-06,
+        "default": 0.006882729527359196,
+        "global": 0.006882729527359196,
+        "rows_0": 0.007508082445907874,
+        "rows_1": 0.00844461113340484,
+        "rows_2": 0.006612517252230096,
+        "rows_3": 0.008231935515204953
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+      "asts_checkpoint_hash": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "room_occupancy"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "room_occupancy": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "room_occupancy",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+      "layout": "current",
+      "master_seed": 0,
+      "provenance": {
+        "asts_protocol_hash": "d8dc8d85c2b2bcfc0b040cdcc1f85419d85f36835cadb157a02b45fe152ff060",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "files": {
+            "co2_slope.npy": "edfce93a85a1db41318112459964617efdc7dfeb3186f743f279f37fad3a98c8",
+            "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+            "masks/observed_masks.npy": "ee9869bf921b379e98dffc1301d08d97afd117eb31107dc7332acdfbada050c0",
+            "masks/unit_counts.npy": "d96dd83f6556c6d3106c6bb50f07130ea16ff9e3e65b0bd8989e56e96c54d0cb",
+            "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+            "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+            "occupancy_labels.npy": "70af49b39aca74f07df6673101491b73e208656a93fe7fe1d0ae58fd314171f8",
+            "source_row_mapping.npy": "083a07ce870e8b9a1e3cf1bd17a3d664e7eb3d63644c32804058fd1c4f98e62f",
+            "timestamps.npy": "edadcbae4913a0311f6ddbf0ec1b6336bcb4ea7632b0384f97bac3f71df8498d",
+            "valid_mask.npy": "06e641c902dec226e7373b7521d09fd049dba7d333af7e99bcf334b26a3cc361",
+            "values.npy": "9c0328bf6770ce678f1683fd036426d0faadf27fc5a31a32959d2c73c6348457"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "44cb8d92c16a2841185ac0ec137a39ac914a13bbf04784089aecd7ef469ebade",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 0
+      },
+      "sample_id": "room_occupancy_0008642",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.011651762164675072,
+        "columns_1": 1e-06,
+        "columns_2": 0.012514587393532454,
+        "columns_3": 1e-06,
+        "default": 0.006882729527359196,
+        "global": 0.006882729527359196,
+        "rows_0": 0.007508082445907874,
+        "rows_1": 0.00844461113340484,
+        "rows_2": 0.006612517252230096,
+        "rows_3": 0.008231935515204953
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+      "asts_checkpoint_hash": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "room_occupancy"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "room_occupancy": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "room_occupancy",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+      "layout": "current",
+      "master_seed": 1,
+      "provenance": {
+        "asts_protocol_hash": "d8dc8d85c2b2bcfc0b040cdcc1f85419d85f36835cadb157a02b45fe152ff060",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "files": {
+            "co2_slope.npy": "edfce93a85a1db41318112459964617efdc7dfeb3186f743f279f37fad3a98c8",
+            "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+            "masks/observed_masks.npy": "ee9869bf921b379e98dffc1301d08d97afd117eb31107dc7332acdfbada050c0",
+            "masks/unit_counts.npy": "d96dd83f6556c6d3106c6bb50f07130ea16ff9e3e65b0bd8989e56e96c54d0cb",
+            "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+            "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+            "occupancy_labels.npy": "70af49b39aca74f07df6673101491b73e208656a93fe7fe1d0ae58fd314171f8",
+            "source_row_mapping.npy": "083a07ce870e8b9a1e3cf1bd17a3d664e7eb3d63644c32804058fd1c4f98e62f",
+            "timestamps.npy": "edadcbae4913a0311f6ddbf0ec1b6336bcb4ea7632b0384f97bac3f71df8498d",
+            "valid_mask.npy": "06e641c902dec226e7373b7521d09fd049dba7d333af7e99bcf334b26a3cc361",
+            "values.npy": "9c0328bf6770ce678f1683fd036426d0faadf27fc5a31a32959d2c73c6348457"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "44cb8d92c16a2841185ac0ec137a39ac914a13bbf04784089aecd7ef469ebade",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 1
+      },
+      "sample_id": "room_occupancy_0008642",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.011651762164675072,
+        "columns_1": 1e-06,
+        "columns_2": 0.012514587393532454,
+        "columns_3": 1e-06,
+        "default": 0.006882729527359196,
+        "global": 0.006882729527359196,
+        "rows_0": 0.007508082445907874,
+        "rows_1": 0.00844461113340484,
+        "rows_2": 0.006612517252230096,
+        "rows_3": 0.008231935515204953
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+      "asts_checkpoint_hash": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "room_occupancy"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "room_occupancy": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "room_occupancy",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+      "layout": "current",
+      "master_seed": 2,
+      "provenance": {
+        "asts_protocol_hash": "d8dc8d85c2b2bcfc0b040cdcc1f85419d85f36835cadb157a02b45fe152ff060",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "files": {
+            "co2_slope.npy": "edfce93a85a1db41318112459964617efdc7dfeb3186f743f279f37fad3a98c8",
+            "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+            "masks/observed_masks.npy": "ee9869bf921b379e98dffc1301d08d97afd117eb31107dc7332acdfbada050c0",
+            "masks/unit_counts.npy": "d96dd83f6556c6d3106c6bb50f07130ea16ff9e3e65b0bd8989e56e96c54d0cb",
+            "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+            "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+            "occupancy_labels.npy": "70af49b39aca74f07df6673101491b73e208656a93fe7fe1d0ae58fd314171f8",
+            "source_row_mapping.npy": "083a07ce870e8b9a1e3cf1bd17a3d664e7eb3d63644c32804058fd1c4f98e62f",
+            "timestamps.npy": "edadcbae4913a0311f6ddbf0ec1b6336bcb4ea7632b0384f97bac3f71df8498d",
+            "valid_mask.npy": "06e641c902dec226e7373b7521d09fd049dba7d333af7e99bcf334b26a3cc361",
+            "values.npy": "9c0328bf6770ce678f1683fd036426d0faadf27fc5a31a32959d2c73c6348457"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "44cb8d92c16a2841185ac0ec137a39ac914a13bbf04784089aecd7ef469ebade",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 2
+      },
+      "sample_id": "room_occupancy_0008642",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.011651762164675072,
+        "columns_1": 1e-06,
+        "columns_2": 0.012514587393532454,
+        "columns_3": 1e-06,
+        "default": 0.006882729527359196,
+        "global": 0.006882729527359196,
+        "rows_0": 0.007508082445907874,
+        "rows_1": 0.00844461113340484,
+        "rows_2": 0.006612517252230096,
+        "rows_3": 0.008231935515204953
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+      "asts_checkpoint_hash": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "room_occupancy"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "room_occupancy": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "room_occupancy",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+      "layout": "current",
+      "master_seed": 0,
+      "provenance": {
+        "asts_protocol_hash": "d8dc8d85c2b2bcfc0b040cdcc1f85419d85f36835cadb157a02b45fe152ff060",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "files": {
+            "co2_slope.npy": "edfce93a85a1db41318112459964617efdc7dfeb3186f743f279f37fad3a98c8",
+            "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+            "masks/observed_masks.npy": "ee9869bf921b379e98dffc1301d08d97afd117eb31107dc7332acdfbada050c0",
+            "masks/unit_counts.npy": "d96dd83f6556c6d3106c6bb50f07130ea16ff9e3e65b0bd8989e56e96c54d0cb",
+            "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+            "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+            "occupancy_labels.npy": "70af49b39aca74f07df6673101491b73e208656a93fe7fe1d0ae58fd314171f8",
+            "source_row_mapping.npy": "083a07ce870e8b9a1e3cf1bd17a3d664e7eb3d63644c32804058fd1c4f98e62f",
+            "timestamps.npy": "edadcbae4913a0311f6ddbf0ec1b6336bcb4ea7632b0384f97bac3f71df8498d",
+            "valid_mask.npy": "06e641c902dec226e7373b7521d09fd049dba7d333af7e99bcf334b26a3cc361",
+            "values.npy": "9c0328bf6770ce678f1683fd036426d0faadf27fc5a31a32959d2c73c6348457"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "44cb8d92c16a2841185ac0ec137a39ac914a13bbf04784089aecd7ef469ebade",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 0
+      },
+      "sample_id": "room_occupancy_0009661",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.011651762164675072,
+        "columns_1": 1e-06,
+        "columns_2": 0.012514587393532454,
+        "columns_3": 1e-06,
+        "default": 0.006882729527359196,
+        "global": 0.006882729527359196,
+        "rows_0": 0.007508082445907874,
+        "rows_1": 0.00844461113340484,
+        "rows_2": 0.006612517252230096,
+        "rows_3": 0.008231935515204953
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+      "asts_checkpoint_hash": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "room_occupancy"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "room_occupancy": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "room_occupancy",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+      "layout": "current",
+      "master_seed": 1,
+      "provenance": {
+        "asts_protocol_hash": "d8dc8d85c2b2bcfc0b040cdcc1f85419d85f36835cadb157a02b45fe152ff060",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "files": {
+            "co2_slope.npy": "edfce93a85a1db41318112459964617efdc7dfeb3186f743f279f37fad3a98c8",
+            "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+            "masks/observed_masks.npy": "ee9869bf921b379e98dffc1301d08d97afd117eb31107dc7332acdfbada050c0",
+            "masks/unit_counts.npy": "d96dd83f6556c6d3106c6bb50f07130ea16ff9e3e65b0bd8989e56e96c54d0cb",
+            "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+            "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+            "occupancy_labels.npy": "70af49b39aca74f07df6673101491b73e208656a93fe7fe1d0ae58fd314171f8",
+            "source_row_mapping.npy": "083a07ce870e8b9a1e3cf1bd17a3d664e7eb3d63644c32804058fd1c4f98e62f",
+            "timestamps.npy": "edadcbae4913a0311f6ddbf0ec1b6336bcb4ea7632b0384f97bac3f71df8498d",
+            "valid_mask.npy": "06e641c902dec226e7373b7521d09fd049dba7d333af7e99bcf334b26a3cc361",
+            "values.npy": "9c0328bf6770ce678f1683fd036426d0faadf27fc5a31a32959d2c73c6348457"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "44cb8d92c16a2841185ac0ec137a39ac914a13bbf04784089aecd7ef469ebade",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 1
+      },
+      "sample_id": "room_occupancy_0009661",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.011651762164675072,
+        "columns_1": 1e-06,
+        "columns_2": 0.012514587393532454,
+        "columns_3": 1e-06,
+        "default": 0.006882729527359196,
+        "global": 0.006882729527359196,
+        "rows_0": 0.007508082445907874,
+        "rows_1": 0.00844461113340484,
+        "rows_2": 0.006612517252230096,
+        "rows_3": 0.008231935515204953
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+      "asts_checkpoint_hash": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "room_occupancy"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "room_occupancy": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "room_occupancy",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+      "layout": "current",
+      "master_seed": 2,
+      "provenance": {
+        "asts_protocol_hash": "d8dc8d85c2b2bcfc0b040cdcc1f85419d85f36835cadb157a02b45fe152ff060",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "files": {
+            "co2_slope.npy": "edfce93a85a1db41318112459964617efdc7dfeb3186f743f279f37fad3a98c8",
+            "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+            "masks/observed_masks.npy": "ee9869bf921b379e98dffc1301d08d97afd117eb31107dc7332acdfbada050c0",
+            "masks/unit_counts.npy": "d96dd83f6556c6d3106c6bb50f07130ea16ff9e3e65b0bd8989e56e96c54d0cb",
+            "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+            "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+            "occupancy_labels.npy": "70af49b39aca74f07df6673101491b73e208656a93fe7fe1d0ae58fd314171f8",
+            "source_row_mapping.npy": "083a07ce870e8b9a1e3cf1bd17a3d664e7eb3d63644c32804058fd1c4f98e62f",
+            "timestamps.npy": "edadcbae4913a0311f6ddbf0ec1b6336bcb4ea7632b0384f97bac3f71df8498d",
+            "valid_mask.npy": "06e641c902dec226e7373b7521d09fd049dba7d333af7e99bcf334b26a3cc361",
+            "values.npy": "9c0328bf6770ce678f1683fd036426d0faadf27fc5a31a32959d2c73c6348457"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "44cb8d92c16a2841185ac0ec137a39ac914a13bbf04784089aecd7ef469ebade",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 2
+      },
+      "sample_id": "room_occupancy_0009661",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.011651762164675072,
+        "columns_1": 1e-06,
+        "columns_2": 0.012514587393532454,
+        "columns_3": 1e-06,
+        "default": 0.006882729527359196,
+        "global": 0.006882729527359196,
+        "rows_0": 0.007508082445907874,
+        "rows_1": 0.00844461113340484,
+        "rows_2": 0.006612517252230096,
+        "rows_3": 0.008231935515204953
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+      "asts_checkpoint_hash": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "room_occupancy"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "room_occupancy": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "room_occupancy",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+      "layout": "current",
+      "master_seed": 0,
+      "provenance": {
+        "asts_protocol_hash": "d8dc8d85c2b2bcfc0b040cdcc1f85419d85f36835cadb157a02b45fe152ff060",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "files": {
+            "co2_slope.npy": "edfce93a85a1db41318112459964617efdc7dfeb3186f743f279f37fad3a98c8",
+            "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+            "masks/observed_masks.npy": "ee9869bf921b379e98dffc1301d08d97afd117eb31107dc7332acdfbada050c0",
+            "masks/unit_counts.npy": "d96dd83f6556c6d3106c6bb50f07130ea16ff9e3e65b0bd8989e56e96c54d0cb",
+            "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+            "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+            "occupancy_labels.npy": "70af49b39aca74f07df6673101491b73e208656a93fe7fe1d0ae58fd314171f8",
+            "source_row_mapping.npy": "083a07ce870e8b9a1e3cf1bd17a3d664e7eb3d63644c32804058fd1c4f98e62f",
+            "timestamps.npy": "edadcbae4913a0311f6ddbf0ec1b6336bcb4ea7632b0384f97bac3f71df8498d",
+            "valid_mask.npy": "06e641c902dec226e7373b7521d09fd049dba7d333af7e99bcf334b26a3cc361",
+            "values.npy": "9c0328bf6770ce678f1683fd036426d0faadf27fc5a31a32959d2c73c6348457"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "44cb8d92c16a2841185ac0ec137a39ac914a13bbf04784089aecd7ef469ebade",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 0
+      },
+      "sample_id": "room_occupancy_0009884",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.011651762164675072,
+        "columns_1": 1e-06,
+        "columns_2": 0.012514587393532454,
+        "columns_3": 1e-06,
+        "default": 0.006882729527359196,
+        "global": 0.006882729527359196,
+        "rows_0": 0.007508082445907874,
+        "rows_1": 0.00844461113340484,
+        "rows_2": 0.006612517252230096,
+        "rows_3": 0.008231935515204953
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+      "asts_checkpoint_hash": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "room_occupancy"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "room_occupancy": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "room_occupancy",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+      "layout": "current",
+      "master_seed": 1,
+      "provenance": {
+        "asts_protocol_hash": "d8dc8d85c2b2bcfc0b040cdcc1f85419d85f36835cadb157a02b45fe152ff060",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "files": {
+            "co2_slope.npy": "edfce93a85a1db41318112459964617efdc7dfeb3186f743f279f37fad3a98c8",
+            "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+            "masks/observed_masks.npy": "ee9869bf921b379e98dffc1301d08d97afd117eb31107dc7332acdfbada050c0",
+            "masks/unit_counts.npy": "d96dd83f6556c6d3106c6bb50f07130ea16ff9e3e65b0bd8989e56e96c54d0cb",
+            "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+            "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+            "occupancy_labels.npy": "70af49b39aca74f07df6673101491b73e208656a93fe7fe1d0ae58fd314171f8",
+            "source_row_mapping.npy": "083a07ce870e8b9a1e3cf1bd17a3d664e7eb3d63644c32804058fd1c4f98e62f",
+            "timestamps.npy": "edadcbae4913a0311f6ddbf0ec1b6336bcb4ea7632b0384f97bac3f71df8498d",
+            "valid_mask.npy": "06e641c902dec226e7373b7521d09fd049dba7d333af7e99bcf334b26a3cc361",
+            "values.npy": "9c0328bf6770ce678f1683fd036426d0faadf27fc5a31a32959d2c73c6348457"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "44cb8d92c16a2841185ac0ec137a39ac914a13bbf04784089aecd7ef469ebade",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 1
+      },
+      "sample_id": "room_occupancy_0009884",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.011651762164675072,
+        "columns_1": 1e-06,
+        "columns_2": 0.012514587393532454,
+        "columns_3": 1e-06,
+        "default": 0.006882729527359196,
+        "global": 0.006882729527359196,
+        "rows_0": 0.007508082445907874,
+        "rows_1": 0.00844461113340484,
+        "rows_2": 0.006612517252230096,
+        "rows_3": 0.008231935515204953
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+      "asts_checkpoint_hash": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "room_occupancy"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "room_occupancy": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "room_occupancy",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+      "layout": "current",
+      "master_seed": 2,
+      "provenance": {
+        "asts_protocol_hash": "d8dc8d85c2b2bcfc0b040cdcc1f85419d85f36835cadb157a02b45fe152ff060",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "files": {
+            "co2_slope.npy": "edfce93a85a1db41318112459964617efdc7dfeb3186f743f279f37fad3a98c8",
+            "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+            "masks/observed_masks.npy": "ee9869bf921b379e98dffc1301d08d97afd117eb31107dc7332acdfbada050c0",
+            "masks/unit_counts.npy": "d96dd83f6556c6d3106c6bb50f07130ea16ff9e3e65b0bd8989e56e96c54d0cb",
+            "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+            "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+            "occupancy_labels.npy": "70af49b39aca74f07df6673101491b73e208656a93fe7fe1d0ae58fd314171f8",
+            "source_row_mapping.npy": "083a07ce870e8b9a1e3cf1bd17a3d664e7eb3d63644c32804058fd1c4f98e62f",
+            "timestamps.npy": "edadcbae4913a0311f6ddbf0ec1b6336bcb4ea7632b0384f97bac3f71df8498d",
+            "valid_mask.npy": "06e641c902dec226e7373b7521d09fd049dba7d333af7e99bcf334b26a3cc361",
+            "values.npy": "9c0328bf6770ce678f1683fd036426d0faadf27fc5a31a32959d2c73c6348457"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "44cb8d92c16a2841185ac0ec137a39ac914a13bbf04784089aecd7ef469ebade",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/room_occupancy/asts/models/room_occupancy/asts/12138415327089902834_564b0704dcc7.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 2
+      },
+      "sample_id": "room_occupancy_0009884",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.011651762164675072,
+        "columns_1": 1e-06,
+        "columns_2": 0.012514587393532454,
+        "columns_3": 1e-06,
+        "default": 0.006882729527359196,
+        "global": 0.006882729527359196,
+        "rows_0": 0.007508082445907874,
+        "rows_1": 0.00844461113340484,
+        "rows_2": 0.006612517252230096,
+        "rows_3": 0.008231935515204953
+      }
+    }
+  ],
+  "thresholds_changed": false
+}

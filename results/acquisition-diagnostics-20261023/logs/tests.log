@@ -1,0 +1,27 @@
+.................F.................................................      [100%]
+=================================== FAILURES ===================================
+________ test_all_available_source_metadata_and_physical_mask_contracts ________
+
+    def test_all_available_source_metadata_and_physical_mask_contracts():
+        data_root=Path(__file__).resolve().parents[2]/"data/sparse_data"
+        if not data_root.exists(): pytest.skip("External source data are not installed")
+        from collections import Counter
+        for name in DATASETS:
+            directory=data_root/name
+            metadata=json.loads((directory/"metadata.json").read_text(encoding="utf-8"))
+            index=[json.loads(line) for line in (directory/"index.jsonl").read_text(encoding="utf-8").splitlines()]
+            assert dict(Counter(r["split"] for r in index))==metadata["split_counts"]
+            assert all(r.get("mask_array_index",i)==i for i,r in enumerate(index))
+            packed=json.loads((directory/"masks/metadata.json").read_text(encoding="utf-8"))
+>           assert packed["bitorder"]=="little" and packed["index_sha256"]==file_hash(directory/"index.jsonl")
+E           AssertionError: assert ('little' == 'little'
+E             
+E               little and '6b68213f3133...ee0201bc313c3' == 'ac8a047255c3...4b3fe9a952cbb'
+E             
+E             - ac8a047255c32273e6404e250cd7b87fac65fcb6df5e39d4a3f4b3fe9a952cbb
+E             + 6b68213f3133140d037ecc2376972bf81eb658ce28d6062561dee0201bc313c3)
+
+tests/collection/test_dataset_contract.py:60: AssertionError
+=========================== short test summary info ============================
+FAILED tests/collection/test_dataset_contract.py::test_all_available_source_metadata_and_physical_mask_contracts
+1 failed, 66 passed in 17.85s

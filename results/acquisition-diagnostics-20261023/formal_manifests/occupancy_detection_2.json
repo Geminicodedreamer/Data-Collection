@@ -1,0 +1,1235 @@
+{
+  "checkpoint_training_master_seed": 0,
+  "expected_task_count": 6,
+  "partition": {
+    "name": "occupancy_detection_2",
+    "parent_manifest_sha256": "9c54245193d8fa0875e67ba50c8a4c3d80101a99a65ec1f16c6dc2500a81ec97",
+    "source_records": [
+      "occupancy_detection_0019072",
+      "occupancy_detection_0020480"
+    ],
+    "task_specifications_unchanged": true
+  },
+  "purpose": "diagnostic attribution, not a final decoder-swapped algorithm comparison",
+  "schema": "acquisition-diagnostics-v1",
+  "selection_seeds": [
+    0,
+    1,
+    2
+  ],
+  "smoke": false,
+  "source_files": {
+    "configuration/frozen_protocols.json": "86ddd749f0adf23bdbc91da804db4207de15d88400b12b4279bb669b4a1e7c63",
+    "configuration/jar_configs.json": "5452c8bcaea6eec77cc2ee3a31262e29f46345ecdd5beaa90b9cfa0455513956",
+    "main_records.json": "c781057b1d72efb7a15a619e8692ec555b56b9c40c10ab1f721c2b78ef1c8622"
+  },
+  "tasks": [
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/occupancy_detection/asts/models/occupancy_detection/asts/4548650091887198167_9191dc84871b.checkpoint",
+      "asts_checkpoint_hash": "d078efa42a6abd6a964684860889bf84023522e109bb782fb5e51f69213588ab",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "occupancy_detection"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "occupancy_detection": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "occupancy_detection",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection/models/occupancy_detection/joint/11567699852511931821_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+      "layout": "current",
+      "master_seed": 0,
+      "provenance": {
+        "asts_protocol_hash": "3bdcb57c60b075736ddbaf22f5c8064d8d3d2dc31454623f0c83436ce0cfdd3c",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+          "dataset": "occupancy_detection",
+          "files": {
+            "humidity_ratio.npy": "25d70c8232c325e741f4ce449e7105693c24c6d4a12a516466d82a4122bbab17",
+            "index.jsonl": "fc105a4f28e84a2606ac0a0c79c46f9f18f59f20f2fef2dac279715ad793a07f",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "efe5075137a702f2a32343fbb55ffae1b50eeb8234d122d0e391b5f1277fd2cf",
+            "masks/observed_masks.npy": "0affa0fb7bf39ea82863508ccaf7cf7202be60b34de928f14016f8a40ce25603",
+            "masks/unit_counts.npy": "d1f2af92fb6ac7783fa61928b0042d47c2e07747ccc2cdaecc11685640a4cec4",
+            "metadata.json": "3656ed37e85467fa1a4a0a310729c723b57aa9e2391baf5ab313ceaedae3317b",
+            "normalization.json": "67bfd4728235e9424a6d026a9fc18ddc2f969fc17b38aa4be721df214d2a9f54",
+            "occupancy_labels.npy": "85210048d7fd71e02b0cb3a2ea159a0520224114f5a36c1da918acda8dd6d41a",
+            "source_row_mapping.npy": "d4d0c01a49a6e6a0128886dfae08ad099ebce7b432de9a15f489d3ef4a074080",
+            "timestamps.npy": "27fbcad21671c0856cab3fdb1a64c5bd1700f92b119408ceddf6763e8b28f9f8",
+            "valid_mask.npy": "ffe06bfc4e437572760538f3c8ad1e3119ff13b44f2e4bd44627753124d23d89",
+            "values.npy": "b001c54257f53f8b2fd7ecbec5fb52f4e238b116dbbdfd1e188de848592c6e69"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "0e90e39d46bbdbc0ff97e9e9dde9e485443af862f08e2df42425922299207149",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/occupancy_detection/asts/models/occupancy_detection/asts/4548650091887198167_9191dc84871b.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection/models/occupancy_detection/joint/11567699852511931821_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 0
+      },
+      "sample_id": "occupancy_detection_0019072",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.009903951478468431,
+        "columns_1": 0.007217745698338645,
+        "columns_2": 0.025345115285961874,
+        "columns_3": 0.012364647170928101,
+        "default": 0.015214051746244312,
+        "global": 0.015214051746244312,
+        "rows_0": 0.011951199251445213,
+        "rows_1": 0.00878513369129176,
+        "rows_2": 0.016521599997403696,
+        "rows_3": 0.015417457492963742
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/occupancy_detection/asts/models/occupancy_detection/asts/4548650091887198167_9191dc84871b.checkpoint",
+      "asts_checkpoint_hash": "d078efa42a6abd6a964684860889bf84023522e109bb782fb5e51f69213588ab",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "occupancy_detection"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "occupancy_detection": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "occupancy_detection",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection/models/occupancy_detection/joint/11567699852511931821_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+      "layout": "current",
+      "master_seed": 1,
+      "provenance": {
+        "asts_protocol_hash": "3bdcb57c60b075736ddbaf22f5c8064d8d3d2dc31454623f0c83436ce0cfdd3c",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+          "dataset": "occupancy_detection",
+          "files": {
+            "humidity_ratio.npy": "25d70c8232c325e741f4ce449e7105693c24c6d4a12a516466d82a4122bbab17",
+            "index.jsonl": "fc105a4f28e84a2606ac0a0c79c46f9f18f59f20f2fef2dac279715ad793a07f",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "efe5075137a702f2a32343fbb55ffae1b50eeb8234d122d0e391b5f1277fd2cf",
+            "masks/observed_masks.npy": "0affa0fb7bf39ea82863508ccaf7cf7202be60b34de928f14016f8a40ce25603",
+            "masks/unit_counts.npy": "d1f2af92fb6ac7783fa61928b0042d47c2e07747ccc2cdaecc11685640a4cec4",
+            "metadata.json": "3656ed37e85467fa1a4a0a310729c723b57aa9e2391baf5ab313ceaedae3317b",
+            "normalization.json": "67bfd4728235e9424a6d026a9fc18ddc2f969fc17b38aa4be721df214d2a9f54",
+            "occupancy_labels.npy": "85210048d7fd71e02b0cb3a2ea159a0520224114f5a36c1da918acda8dd6d41a",
+            "source_row_mapping.npy": "d4d0c01a49a6e6a0128886dfae08ad099ebce7b432de9a15f489d3ef4a074080",
+            "timestamps.npy": "27fbcad21671c0856cab3fdb1a64c5bd1700f92b119408ceddf6763e8b28f9f8",
+            "valid_mask.npy": "ffe06bfc4e437572760538f3c8ad1e3119ff13b44f2e4bd44627753124d23d89",
+            "values.npy": "b001c54257f53f8b2fd7ecbec5fb52f4e238b116dbbdfd1e188de848592c6e69"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "0e90e39d46bbdbc0ff97e9e9dde9e485443af862f08e2df42425922299207149",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/occupancy_detection/asts/models/occupancy_detection/asts/4548650091887198167_9191dc84871b.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection/models/occupancy_detection/joint/11567699852511931821_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 1
+      },
+      "sample_id": "occupancy_detection_0019072",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.009903951478468431,
+        "columns_1": 0.007217745698338645,
+        "columns_2": 0.025345115285961874,
+        "columns_3": 0.012364647170928101,
+        "default": 0.015214051746244312,
+        "global": 0.015214051746244312,
+        "rows_0": 0.011951199251445213,
+        "rows_1": 0.00878513369129176,
+        "rows_2": 0.016521599997403696,
+        "rows_3": 0.015417457492963742
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/occupancy_detection/asts/models/occupancy_detection/asts/4548650091887198167_9191dc84871b.checkpoint",
+      "asts_checkpoint_hash": "d078efa42a6abd6a964684860889bf84023522e109bb782fb5e51f69213588ab",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "occupancy_detection"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "occupancy_detection": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "occupancy_detection",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection/models/occupancy_detection/joint/11567699852511931821_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+      "layout": "current",
+      "master_seed": 2,
+      "provenance": {
+        "asts_protocol_hash": "3bdcb57c60b075736ddbaf22f5c8064d8d3d2dc31454623f0c83436ce0cfdd3c",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+          "dataset": "occupancy_detection",
+          "files": {
+            "humidity_ratio.npy": "25d70c8232c325e741f4ce449e7105693c24c6d4a12a516466d82a4122bbab17",
+            "index.jsonl": "fc105a4f28e84a2606ac0a0c79c46f9f18f59f20f2fef2dac279715ad793a07f",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "efe5075137a702f2a32343fbb55ffae1b50eeb8234d122d0e391b5f1277fd2cf",
+            "masks/observed_masks.npy": "0affa0fb7bf39ea82863508ccaf7cf7202be60b34de928f14016f8a40ce25603",
+            "masks/unit_counts.npy": "d1f2af92fb6ac7783fa61928b0042d47c2e07747ccc2cdaecc11685640a4cec4",
+            "metadata.json": "3656ed37e85467fa1a4a0a310729c723b57aa9e2391baf5ab313ceaedae3317b",
+            "normalization.json": "67bfd4728235e9424a6d026a9fc18ddc2f969fc17b38aa4be721df214d2a9f54",
+            "occupancy_labels.npy": "85210048d7fd71e02b0cb3a2ea159a0520224114f5a36c1da918acda8dd6d41a",
+            "source_row_mapping.npy": "d4d0c01a49a6e6a0128886dfae08ad099ebce7b432de9a15f489d3ef4a074080",
+            "timestamps.npy": "27fbcad21671c0856cab3fdb1a64c5bd1700f92b119408ceddf6763e8b28f9f8",
+            "valid_mask.npy": "ffe06bfc4e437572760538f3c8ad1e3119ff13b44f2e4bd44627753124d23d89",
+            "values.npy": "b001c54257f53f8b2fd7ecbec5fb52f4e238b116dbbdfd1e188de848592c6e69"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "0e90e39d46bbdbc0ff97e9e9dde9e485443af862f08e2df42425922299207149",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/occupancy_detection/asts/models/occupancy_detection/asts/4548650091887198167_9191dc84871b.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection/models/occupancy_detection/joint/11567699852511931821_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 2
+      },
+      "sample_id": "occupancy_detection_0019072",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.009903951478468431,
+        "columns_1": 0.007217745698338645,
+        "columns_2": 0.025345115285961874,
+        "columns_3": 0.012364647170928101,
+        "default": 0.015214051746244312,
+        "global": 0.015214051746244312,
+        "rows_0": 0.011951199251445213,
+        "rows_1": 0.00878513369129176,
+        "rows_2": 0.016521599997403696,
+        "rows_3": 0.015417457492963742
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/occupancy_detection/asts/models/occupancy_detection/asts/4548650091887198167_9191dc84871b.checkpoint",
+      "asts_checkpoint_hash": "d078efa42a6abd6a964684860889bf84023522e109bb782fb5e51f69213588ab",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "occupancy_detection"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "occupancy_detection": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "occupancy_detection",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection/models/occupancy_detection/joint/11567699852511931821_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+      "layout": "current",
+      "master_seed": 0,
+      "provenance": {
+        "asts_protocol_hash": "3bdcb57c60b075736ddbaf22f5c8064d8d3d2dc31454623f0c83436ce0cfdd3c",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+          "dataset": "occupancy_detection",
+          "files": {
+            "humidity_ratio.npy": "25d70c8232c325e741f4ce449e7105693c24c6d4a12a516466d82a4122bbab17",
+            "index.jsonl": "fc105a4f28e84a2606ac0a0c79c46f9f18f59f20f2fef2dac279715ad793a07f",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "efe5075137a702f2a32343fbb55ffae1b50eeb8234d122d0e391b5f1277fd2cf",
+            "masks/observed_masks.npy": "0affa0fb7bf39ea82863508ccaf7cf7202be60b34de928f14016f8a40ce25603",
+            "masks/unit_counts.npy": "d1f2af92fb6ac7783fa61928b0042d47c2e07747ccc2cdaecc11685640a4cec4",
+            "metadata.json": "3656ed37e85467fa1a4a0a310729c723b57aa9e2391baf5ab313ceaedae3317b",
+            "normalization.json": "67bfd4728235e9424a6d026a9fc18ddc2f969fc17b38aa4be721df214d2a9f54",
+            "occupancy_labels.npy": "85210048d7fd71e02b0cb3a2ea159a0520224114f5a36c1da918acda8dd6d41a",
+            "source_row_mapping.npy": "d4d0c01a49a6e6a0128886dfae08ad099ebce7b432de9a15f489d3ef4a074080",
+            "timestamps.npy": "27fbcad21671c0856cab3fdb1a64c5bd1700f92b119408ceddf6763e8b28f9f8",
+            "valid_mask.npy": "ffe06bfc4e437572760538f3c8ad1e3119ff13b44f2e4bd44627753124d23d89",
+            "values.npy": "b001c54257f53f8b2fd7ecbec5fb52f4e238b116dbbdfd1e188de848592c6e69"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "0e90e39d46bbdbc0ff97e9e9dde9e485443af862f08e2df42425922299207149",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/occupancy_detection/asts/models/occupancy_detection/asts/4548650091887198167_9191dc84871b.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection/models/occupancy_detection/joint/11567699852511931821_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 0
+      },
+      "sample_id": "occupancy_detection_0020480",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.009903951478468431,
+        "columns_1": 0.007217745698338645,
+        "columns_2": 0.025345115285961874,
+        "columns_3": 0.012364647170928101,
+        "default": 0.015214051746244312,
+        "global": 0.015214051746244312,
+        "rows_0": 0.011951199251445213,
+        "rows_1": 0.00878513369129176,
+        "rows_2": 0.016521599997403696,
+        "rows_3": 0.015417457492963742
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/occupancy_detection/asts/models/occupancy_detection/asts/4548650091887198167_9191dc84871b.checkpoint",
+      "asts_checkpoint_hash": "d078efa42a6abd6a964684860889bf84023522e109bb782fb5e51f69213588ab",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "occupancy_detection"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "occupancy_detection": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "occupancy_detection",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection/models/occupancy_detection/joint/11567699852511931821_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+      "layout": "current",
+      "master_seed": 1,
+      "provenance": {
+        "asts_protocol_hash": "3bdcb57c60b075736ddbaf22f5c8064d8d3d2dc31454623f0c83436ce0cfdd3c",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+          "dataset": "occupancy_detection",
+          "files": {
+            "humidity_ratio.npy": "25d70c8232c325e741f4ce449e7105693c24c6d4a12a516466d82a4122bbab17",
+            "index.jsonl": "fc105a4f28e84a2606ac0a0c79c46f9f18f59f20f2fef2dac279715ad793a07f",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "efe5075137a702f2a32343fbb55ffae1b50eeb8234d122d0e391b5f1277fd2cf",
+            "masks/observed_masks.npy": "0affa0fb7bf39ea82863508ccaf7cf7202be60b34de928f14016f8a40ce25603",
+            "masks/unit_counts.npy": "d1f2af92fb6ac7783fa61928b0042d47c2e07747ccc2cdaecc11685640a4cec4",
+            "metadata.json": "3656ed37e85467fa1a4a0a310729c723b57aa9e2391baf5ab313ceaedae3317b",
+            "normalization.json": "67bfd4728235e9424a6d026a9fc18ddc2f969fc17b38aa4be721df214d2a9f54",
+            "occupancy_labels.npy": "85210048d7fd71e02b0cb3a2ea159a0520224114f5a36c1da918acda8dd6d41a",
+            "source_row_mapping.npy": "d4d0c01a49a6e6a0128886dfae08ad099ebce7b432de9a15f489d3ef4a074080",
+            "timestamps.npy": "27fbcad21671c0856cab3fdb1a64c5bd1700f92b119408ceddf6763e8b28f9f8",
+            "valid_mask.npy": "ffe06bfc4e437572760538f3c8ad1e3119ff13b44f2e4bd44627753124d23d89",
+            "values.npy": "b001c54257f53f8b2fd7ecbec5fb52f4e238b116dbbdfd1e188de848592c6e69"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "0e90e39d46bbdbc0ff97e9e9dde9e485443af862f08e2df42425922299207149",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/occupancy_detection/asts/models/occupancy_detection/asts/4548650091887198167_9191dc84871b.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection/models/occupancy_detection/joint/11567699852511931821_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 1
+      },
+      "sample_id": "occupancy_detection_0020480",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.009903951478468431,
+        "columns_1": 0.007217745698338645,
+        "columns_2": 0.025345115285961874,
+        "columns_3": 0.012364647170928101,
+        "default": 0.015214051746244312,
+        "global": 0.015214051746244312,
+        "rows_0": 0.011951199251445213,
+        "rows_1": 0.00878513369129176,
+        "rows_2": 0.016521599997403696,
+        "rows_3": 0.015417457492963742
+      }
+    },
+    {
+      "asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/occupancy_detection/asts/models/occupancy_detection/asts/4548650091887198167_9191dc84871b.checkpoint",
+      "asts_checkpoint_hash": "d078efa42a6abd6a964684860889bf84023522e109bb782fb5e51f69213588ab",
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "occupancy_detection"
+        ],
+        "device": "cpu",
+        "diagnostic_inla": {
+          "inla_threads": 2,
+          "inla_timeout": 600
+        },
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "acquisition_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "occupancy_detection": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "test",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": true,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "occupancy_detection",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection/models/occupancy_detection/joint/11567699852511931821_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+      "layout": "current",
+      "master_seed": 2,
+      "provenance": {
+        "asts_protocol_hash": "3bdcb57c60b075736ddbaf22f5c8064d8d3d2dc31454623f0c83436ce0cfdd3c",
+        "checkpoint_training_master_seed": 0,
+        "expected_data_identity": {
+          "data_hash": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+          "dataset": "occupancy_detection",
+          "files": {
+            "humidity_ratio.npy": "25d70c8232c325e741f4ce449e7105693c24c6d4a12a516466d82a4122bbab17",
+            "index.jsonl": "fc105a4f28e84a2606ac0a0c79c46f9f18f59f20f2fef2dac279715ad793a07f",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "efe5075137a702f2a32343fbb55ffae1b50eeb8234d122d0e391b5f1277fd2cf",
+            "masks/observed_masks.npy": "0affa0fb7bf39ea82863508ccaf7cf7202be60b34de928f14016f8a40ce25603",
+            "masks/unit_counts.npy": "d1f2af92fb6ac7783fa61928b0042d47c2e07747ccc2cdaecc11685640a4cec4",
+            "metadata.json": "3656ed37e85467fa1a4a0a310729c723b57aa9e2391baf5ab313ceaedae3317b",
+            "normalization.json": "67bfd4728235e9424a6d026a9fc18ddc2f969fc17b38aa4be721df214d2a9f54",
+            "occupancy_labels.npy": "85210048d7fd71e02b0cb3a2ea159a0520224114f5a36c1da918acda8dd6d41a",
+            "source_row_mapping.npy": "d4d0c01a49a6e6a0128886dfae08ad099ebce7b432de9a15f489d3ef4a074080",
+            "timestamps.npy": "27fbcad21671c0856cab3fdb1a64c5bd1700f92b119408ceddf6763e8b28f9f8",
+            "valid_mask.npy": "ffe06bfc4e437572760538f3c8ad1e3119ff13b44f2e4bd44627753124d23d89",
+            "values.npy": "b001c54257f53f8b2fd7ecbec5fb52f4e238b116dbbdfd1e188de848592c6e69"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "0e90e39d46bbdbc0ff97e9e9dde9e485443af862f08e2df42425922299207149",
+        "original_asts_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/occupancy_detection/asts/models/occupancy_detection/asts/4548650091887198167_9191dc84871b.checkpoint",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection/models/occupancy_detection/joint/11567699852511931821_0ce047cb7cec.npz",
+        "original_result_source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+        "seed_interpretation": "selection repetitions with the SAME trained checkpoint; not retraining seeds",
+        "selection_seed": 2
+      },
+      "sample_id": "occupancy_detection_0020480",
+      "split": "test",
+      "thresholds": {
+        "columns_0": 0.009903951478468431,
+        "columns_1": 0.007217745698338645,
+        "columns_2": 0.025345115285961874,
+        "columns_3": 0.012364647170928101,
+        "default": 0.015214051746244312,
+        "global": 0.015214051746244312,
+        "rows_0": 0.011951199251445213,
+        "rows_1": 0.00878513369129176,
+        "rows_2": 0.016521599997403696,
+        "rows_3": 0.015417457492963742
+      }
+    }
+  ],
+  "thresholds_changed": false
+}

@@ -1,0 +1,3622 @@
+{
+  "completed": 0,
+  "failed": 7,
+  "results": [
+    {
+      "dataset": "room_occupancy",
+      "independent_unit": "week_block_2505",
+      "master_seed": 0,
+      "paired_contrasts": [
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.010487259240805374,
+            "mse": 3.8450196243185353,
+            "rho": 138478.7220044249
+          },
+          "right": [
+            "asts",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.24546873967669997,
+            "mse": -95.37148635469708,
+            "rho": 533942.4797548398
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "asts",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.2559559989175053,
+            "mse": -99.21650597901562,
+            "rho": 395463.7577504149
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": true,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.0,
+            "mse": 0.0,
+            "rho": 0.0
+          },
+          "right": [
+            "jar_myopic",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.0051136110295126325,
+            "mse": 12.71326431661042,
+            "rho": 6090.155004834203
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_myopic",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.0051136110295126325,
+            "mse": 12.71326431661042,
+            "rho": 6090.155004834203
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "cache_read_seconds": null,
+          "cost_total": 192.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.41402383500826545,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+              "asts_manifest": "393cc2823e144aaec81f0db6a2eb75bdb09df053bd2361a82107ba8d7aa765d6",
+              "jar": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+              "jar_metadata": "df44e5e98e96851e3ea992ea548470667eba1dde6635ebd47de557eb6b0d916d"
+            },
+            "config_hash": "d399d7caaf592604b16ad721c71d6a7cee127bd569c4193e7c699927564f1d43",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2505",
+            "master_seed": 0,
+            "reference_hash": "2452ce1489cbb0b887cc6e8260697f2187a2e02a15b636d7514f3d3124e5a501",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "f2a917f110a64babae32c84ea830a949c723c32c3de6dbd0190c1d0a57dfdf7e",
+            "task_spec_hash": "4c5672f8e979e8fc464d2da8e88e20d3601366a36d73665fd5e0bc144dd58212"
+          },
+          "mask_hash": "1fca9867eaa1c9bf21e1eb3474631cc56cc51623c5bc5bd356819d7364403277",
+          "metrics": {
+            "column_mae": {
+              "0": 0.014712880733305567,
+              "1": 0.07894326748951619,
+              "10": 0.06645283435315433,
+              "11": 0.02544407618328292,
+              "12": 7.699897329162486,
+              "13": 0.2698372119101168,
+              "14": 0.3280122709730128,
+              "2": 0.01688512186421154,
+              "3": 0.00646133322959519,
+              "4": 3.3496984478001566,
+              "5": 1.8135438037433298,
+              "6": 2.9122936350566073,
+              "7": 0.49013248228841433,
+              "8": 0.10902844006964005,
+              "9": 0.10827249390382
+            },
+            "fixed_nmae": 0.23009033359394404,
+            "group_losses": {
+              "columns_0": 0.05455973949287759,
+              "columns_1": 0.0378706143249148,
+              "columns_2": 0.2466427132453043,
+              "columns_3": 0.6983542452189245,
+              "global": 0.23009033359394404,
+              "rows_0": 0.16911691972759807,
+              "rows_1": 0.2171759118868111,
+              "rows_2": 0.2619191890433213,
+              "rows_3": 0.2721493137180456
+            },
+            "mse": 14.915795350268555,
+            "remaining_mae": 1.9210684031956278,
+            "remaining_nmae": 0.38348388932324,
+            "rho": 698354.2452189246,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "6682242d716b5adcea3349f6a87f4437b173af3bd231948db52e93f5f99dbaff",
+          "prediction_file_hash": "c0a234a24c3628b3bb9d4800585ef72724955907bf026f10a485d70e98df400e",
+          "prediction_hash": "2b9768183acb549b8bc8d31b83c7ba15bb7a25e65db34daf7545b70e87f1cdd3",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "random",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "random",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 192.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.002549055003328249,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+              "asts_manifest": "393cc2823e144aaec81f0db6a2eb75bdb09df053bd2361a82107ba8d7aa765d6",
+              "jar": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+              "jar_metadata": "df44e5e98e96851e3ea992ea548470667eba1dde6635ebd47de557eb6b0d916d"
+            },
+            "config_hash": "d399d7caaf592604b16ad721c71d6a7cee127bd569c4193e7c699927564f1d43",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2505",
+            "master_seed": 0,
+            "reference_hash": "2452ce1489cbb0b887cc6e8260697f2187a2e02a15b636d7514f3d3124e5a501",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "f2a917f110a64babae32c84ea830a949c723c32c3de6dbd0190c1d0a57dfdf7e",
+            "task_spec_hash": "4c5672f8e979e8fc464d2da8e88e20d3601366a36d73665fd5e0bc144dd58212"
+          },
+          "mask_hash": "e57ac4eb9430844d800a1df90862ae56af1ce5463fdf5e60ab80442841c9d7de",
+          "metrics": {
+            "column_mae": {
+              "0": 0.0209940259510194,
+              "1": 0.10408462606824853,
+              "10": 0.08166677205432085,
+              "11": 0.01905447508515399,
+              "12": 7.291845458824451,
+              "13": 0.14782425869529572,
+              "14": 0.3241088703631224,
+              "2": 0.014044789168837224,
+              "3": 0.011157319154579959,
+              "4": 3.2462795708752195,
+              "5": 1.9705864184920703,
+              "6": 1.7470258456779961,
+              "7": 0.5784201881593123,
+              "8": 0.07016651054759357,
+              "9": 0.20529416410453502
+            },
+            "fixed_nmae": 0.21960307435313867,
+            "group_losses": {
+              "columns_0": 0.07036191372468362,
+              "columns_1": 0.03444530289371416,
+              "columns_2": 0.29879766979499744,
+              "columns_3": 0.5598755232144996,
+              "global": 0.21960307435313867,
+              "rows_0": 0.17020834579419036,
+              "rows_1": 0.24892263093839972,
+              "rows_2": 0.18492070570988384,
+              "rows_3": 0.27436061497008074
+            },
+            "mse": 11.07077572595002,
+            "remaining_mae": 1.7591725881357505,
+            "remaining_nmae": 0.36600512392189777,
+            "rho": 559875.5232144997,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "4efefd0c6d24c56f2cd6f724b7e800172e83be9f2a478c2dec719aebf17a14ba",
+          "prediction_file_hash": "cd3d0b9eaabff56ebbd25e0bfc7ac1e99e84373a3e13c76cf91cf7910fcb2f30",
+          "prediction_hash": "17fa24c787528b3661426b84533d9f73181a71c6bfd2bf8cd1b71b80f801158b",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "asts",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "asts",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 192.0,
+          "decoder": "jar",
+          "decoding_seconds": 5.264399806037545e-05,
+          "diagnostic_groups": [
+            "crossover",
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+              "asts_manifest": "393cc2823e144aaec81f0db6a2eb75bdb09df053bd2361a82107ba8d7aa765d6",
+              "jar": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+              "jar_metadata": "df44e5e98e96851e3ea992ea548470667eba1dde6635ebd47de557eb6b0d916d"
+            },
+            "config_hash": "d399d7caaf592604b16ad721c71d6a7cee127bd569c4193e7c699927564f1d43",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2505",
+            "master_seed": 0,
+            "reference_hash": "2452ce1489cbb0b887cc6e8260697f2187a2e02a15b636d7514f3d3124e5a501",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "f2a917f110a64babae32c84ea830a949c723c32c3de6dbd0190c1d0a57dfdf7e",
+            "task_spec_hash": "4c5672f8e979e8fc464d2da8e88e20d3601366a36d73665fd5e0bc144dd58212"
+          },
+          "mask_hash": "a06c136c279bdc0c295750e1e744f0aec16b39df71634c63d69cc61e9bdbe720",
+          "metrics": {
+            "column_mae": {
+              "0": 0.09724829175103,
+              "1": 0.8446843920296478,
+              "10": 0.36646336939273094,
+              "11": 0.125342315773371,
+              "12": 0.0,
+              "13": 0.0,
+              "14": 0.0,
+              "2": 0.3705667640294179,
+              "3": 0.2011944450097024,
+              "4": 29.87739694826764,
+              "5": 0.0,
+              "6": 8.27965735956602,
+              "7": 0.0,
+              "8": 0.332189269297828,
+              "9": 0.2664413214033268
+            },
+            "fixed_nmae": 0.475559073270644,
+            "group_losses": {
+              "columns_0": 0.7527246361981585,
+              "columns_1": 0.1644117654640848,
+              "columns_2": 0.8662101231026715,
+              "columns_3": 0.0,
+              "global": 0.475559073270644,
+              "rows_0": 0.3953706058978817,
+              "rows_1": 0.48146229163088233,
+              "rows_2": 0.6245275617585804,
+              "rows_3": 0.40087583379523145
+            },
+            "mse": 110.28728170496564,
+            "remaining_mae": 4.5290204973911905,
+            "remaining_nmae": 0.7925984554510733,
+            "rho": 164411.76546408483,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "90d29d062940e44b4aca4aaba86c08bd473dd41b701ae20988492689c280b762",
+          "prediction_file_hash": "187e28498cc9bf3e23eda3c82bce60bed183b7e1b92d640d90ad32fe9cec3e20",
+          "prediction_hash": "73d3d43c733a79427c73f96b8eef9da127557fc9c75ad738769b48a77ec7f678",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_full",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "jar_full",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 192.0,
+          "decoder": "jar",
+          "decoding_seconds": 5.52500132471323e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+              "asts_manifest": "393cc2823e144aaec81f0db6a2eb75bdb09df053bd2361a82107ba8d7aa765d6",
+              "jar": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+              "jar_metadata": "df44e5e98e96851e3ea992ea548470667eba1dde6635ebd47de557eb6b0d916d"
+            },
+            "config_hash": "d399d7caaf592604b16ad721c71d6a7cee127bd569c4193e7c699927564f1d43",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2505",
+            "master_seed": 0,
+            "reference_hash": "2452ce1489cbb0b887cc6e8260697f2187a2e02a15b636d7514f3d3124e5a501",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "f2a917f110a64babae32c84ea830a949c723c32c3de6dbd0190c1d0a57dfdf7e",
+            "task_spec_hash": "4c5672f8e979e8fc464d2da8e88e20d3601366a36d73665fd5e0bc144dd58212"
+          },
+          "mask_hash": "a06c136c279bdc0c295750e1e744f0aec16b39df71634c63d69cc61e9bdbe720",
+          "metrics": {
+            "column_mae": {
+              "0": 0.09724829175103,
+              "1": 0.8446843920296478,
+              "10": 0.36646336939273094,
+              "11": 0.125342315773371,
+              "12": 0.0,
+              "13": 0.0,
+              "14": 0.0,
+              "2": 0.3705667640294179,
+              "3": 0.2011944450097024,
+              "4": 29.87739694826764,
+              "5": 0.0,
+              "6": 8.27965735956602,
+              "7": 0.0,
+              "8": 0.332189269297828,
+              "9": 0.2664413214033268
+            },
+            "fixed_nmae": 0.475559073270644,
+            "group_losses": {
+              "columns_0": 0.7527246361981585,
+              "columns_1": 0.1644117654640848,
+              "columns_2": 0.8662101231026715,
+              "columns_3": 0.0,
+              "global": 0.475559073270644,
+              "rows_0": 0.3953706058978817,
+              "rows_1": 0.48146229163088233,
+              "rows_2": 0.6245275617585804,
+              "rows_3": 0.40087583379523145
+            },
+            "mse": 110.28728170496564,
+            "remaining_mae": 4.5290204973911905,
+            "remaining_nmae": 0.7925984554510733,
+            "rho": 164411.76546408483,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "90d29d062940e44b4aca4aaba86c08bd473dd41b701ae20988492689c280b762",
+          "prediction_file_hash": "187e28498cc9bf3e23eda3c82bce60bed183b7e1b92d640d90ad32fe9cec3e20",
+          "prediction_hash": "73d3d43c733a79427c73f96b8eef9da127557fc9c75ad738769b48a77ec7f678",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_myopic",
+          "status": "completed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 192.0,
+          "decoder": "jar",
+          "decoding_seconds": 5.425102426670492e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "f76813846d74b648615cae25bb8f2ab3c6d7c23d276016e0bd115fbaaa4eeacc",
+              "asts_manifest": "393cc2823e144aaec81f0db6a2eb75bdb09df053bd2361a82107ba8d7aa765d6",
+              "jar": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+              "jar_metadata": "df44e5e98e96851e3ea992ea548470667eba1dde6635ebd47de557eb6b0d916d"
+            },
+            "config_hash": "d399d7caaf592604b16ad721c71d6a7cee127bd569c4193e7c699927564f1d43",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2505",
+            "master_seed": 0,
+            "reference_hash": "2452ce1489cbb0b887cc6e8260697f2187a2e02a15b636d7514f3d3124e5a501",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "f2a917f110a64babae32c84ea830a949c723c32c3de6dbd0190c1d0a57dfdf7e",
+            "task_spec_hash": "4c5672f8e979e8fc464d2da8e88e20d3601366a36d73665fd5e0bc144dd58212"
+          },
+          "mask_hash": "e7c2f261485b969fd962af76c67ab32d3e6e22a3621fdac696e925158815e65c",
+          "metrics": {
+            "column_mae": {
+              "0": 0.09118134418198132,
+              "1": 0.8387996457290459,
+              "10": 0.36399863538499166,
+              "11": 0.12473839791848614,
+              "12": 0.0,
+              "13": 0.0,
+              "14": 0.0,
+              "2": 0.3562378711503267,
+              "3": 0.21107613742324527,
+              "4": 20.584929086912986,
+              "5": 0.0,
+              "6": 17.333428589572414,
+              "7": 0.0,
+              "8": 0.3239677414548859,
+              "9": 0.2685450277420139
+            },
+            "fixed_nmae": 0.4704454622411314,
+            "group_losses": {
+              "columns_0": 0.7458893762280562,
+              "columns_1": 0.1583216104592506,
+              "columns_2": 0.8599594967169357,
+              "columns_3": 0.0,
+              "global": 0.4704454622411314,
+              "rows_0": 0.39400614233014775,
+              "rows_1": 0.49320229278018185,
+              "rows_2": 0.5982303003424175,
+              "rows_3": 0.3963431135117782
+            },
+            "mse": 97.57401738835522,
+            "remaining_mae": 4.499655830830042,
+            "remaining_nmae": 0.7840757704018855,
+            "rho": 158321.61045925063,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "0d33c76279ba5c5d406e22767cd5760a236fd90508f6ab2b97e466c6c89f51f5",
+          "prediction_file_hash": "16e7e1e469da199997f80e4dccaba396e615d287055cd05c61fa51f54fb4725c",
+          "prediction_hash": "fdf756e769bba2d18960bd5eecf46d12864e185c54aea6fca391712a4e3f8295",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_frozen_order",
+          "status": "completed"
+        }
+      ],
+      "sample_id": "room_occupancy_0008096",
+      "schema": "acquisition-diagnostics-v1",
+      "status": "failed",
+      "task_directory": "/data4/ybwang/jar-diagnostics-20261023/smoke/room_occupancy/803a922814d7378d176de123"
+    },
+    {
+      "dataset": "occupancy_detection",
+      "independent_unit": "week_block_2354",
+      "master_seed": 0,
+      "paired_contrasts": [
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.005082261089212267,
+            "mse": 40.345172749124885,
+            "rho": 0.1511323835232452
+          },
+          "right": [
+            "asts",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.0024126270740900124,
+            "mse": -68.13707980411945,
+            "rho": -0.6578516002123651
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "asts",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.00749488816330228,
+            "mse": -108.48225255324434,
+            "rho": -0.8089839837356103
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.0068993225454183765,
+            "mse": -73.43110037185204,
+            "rho": 0.0243543467523617
+          },
+          "right": [
+            "jar_myopic",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.006941079467758078,
+            "mse": 7.080147874874115,
+            "rho": -1.1003698398723536
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_myopic",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -4.1756922339701574e-05,
+            "mse": 80.51124824672615,
+            "rho": -1.1247241866247153
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "cache_read_seconds": null,
+          "cost_total": 204.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.003491424984531477,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "d078efa42a6abd6a964684860889bf84023522e109bb782fb5e51f69213588ab",
+              "asts_manifest": "a5a4c927db58e2f79d4c4f10de2aed6f98570c962d88d652506332961372b9c0",
+              "jar": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+              "jar_metadata": "1fb8b9ba31df1ecd6396488a72b155a025a8cf7011f004b6ace69c3bba007319"
+            },
+            "config_hash": "bdc598484fda58eaaa9ae64e3b85f81f43c2ce895df91be90ad2559d071fb2bc",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2354",
+            "master_seed": 0,
+            "reference_hash": "e4df8dd3521e2ff4e53d59f4efbc4659321d8b53dd0d53d6c8b0e6544212bc9b",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "5a96f978ec062468e108b915fb52bf0c44df38b99f9ba7e7ecf51e285be24fdc",
+            "task_spec_hash": "5d899cc22f7fa8528e7fea291b0225e866529f2c14c38dcdd390a4c57de6cf83"
+          },
+          "mask_hash": "fdc5bbc1cc1575085d07d6ce582bc7ccc1fab57e9c779b90c387c6c47cf1b8c9",
+          "metrics": {
+            "column_mae": {
+              "0": 0.04096923599116531,
+              "1": 0.0660466099573053,
+              "2": 13.82574339601478,
+              "3": 3.7731478354772605
+            },
+            "fixed_nmae": 0.031333949260272026,
+            "group_losses": {
+              "columns_0": 0.03566995288383415,
+              "columns_1": 0.01429175413823506,
+              "columns_2": 0.06182895403542854,
+              "columns_3": 0.013545135983590334,
+              "global": 0.031333949260272026,
+              "rows_0": 0.019525063230766793,
+              "rows_1": 0.036075686936048734,
+              "rows_2": 0.05414891975113792,
+              "rows_3": 0.015586127123134643
+            },
+            "mse": 186.1839333172077,
+            "remaining_mae": 7.3582990451700825,
+            "remaining_nmae": 0.05208760396512752,
+            "rho": 4.106447118933279,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "638c2d6b4d33d0ba09b1b654d24445f77d1b0f432a5cb8780dfe7d7df29e7de4",
+          "prediction_file_hash": "db8251f1fffbc8ec4c3e3e7ae904c2bc080977df7ee210d1b7b23f4894450fae",
+          "prediction_hash": "3d5a5751b2b6db59a54c4062d8d5240420a6e9f1bdff5297158224ffb90c363f",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "random",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "random",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 204.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.0032097130024340004,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "d078efa42a6abd6a964684860889bf84023522e109bb782fb5e51f69213588ab",
+              "asts_manifest": "a5a4c927db58e2f79d4c4f10de2aed6f98570c962d88d652506332961372b9c0",
+              "jar": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+              "jar_metadata": "1fb8b9ba31df1ecd6396488a72b155a025a8cf7011f004b6ace69c3bba007319"
+            },
+            "config_hash": "bdc598484fda58eaaa9ae64e3b85f81f43c2ce895df91be90ad2559d071fb2bc",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2354",
+            "master_seed": 0,
+            "reference_hash": "e4df8dd3521e2ff4e53d59f4efbc4659321d8b53dd0d53d6c8b0e6544212bc9b",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "5a96f978ec062468e108b915fb52bf0c44df38b99f9ba7e7ecf51e285be24fdc",
+            "task_spec_hash": "5d899cc22f7fa8528e7fea291b0225e866529f2c14c38dcdd390a4c57de6cf83"
+          },
+          "mask_hash": "a61d42e15600af035ee303c99f55c06ebb2fcff3a765cc7aa550fceea9ebb623",
+          "metrics": {
+            "column_mae": {
+              "0": 0.027647058559819,
+              "1": 0.05273245903832782,
+              "2": 12.958972635661276,
+              "3": 3.223598556245454
+            },
+            "fixed_nmae": 0.02625168817105976,
+            "group_losses": {
+              "columns_0": 0.024070970628254012,
+              "columns_1": 0.011410719492908263,
+              "columns_2": 0.05795274080290191,
+              "columns_3": 0.011572321760174854,
+              "global": 0.02625168817105976,
+              "rows_0": 0.02099748284639553,
+              "rows_1": 0.034747968741713445,
+              "rows_2": 0.034505848121112515,
+              "rows_3": 0.014755452975017545
+            },
+            "mse": 145.83876056808282,
+            "remaining_mae": 6.758628866287742,
+            "remaining_nmae": 0.04363916994669675,
+            "rho": 3.955314735410034,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "7372a6bf06b9bb779dec90e2ba2b243c9e3f5c37f26d67bcf82ca478f4d12d2d",
+          "prediction_file_hash": "8835e7d8e81d53c15d697cb972aaa5224da625e7e3cbcd6f4b3a2e934126fade",
+          "prediction_hash": "5a31a83efae7ff936a02565f953db9ad259511d6227a5ee2431ff8c2c3970bc0",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "asts",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "asts",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 204.0,
+          "decoder": "jar",
+          "decoding_seconds": 5.9156998759135604e-05,
+          "diagnostic_groups": [
+            "crossover",
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "d078efa42a6abd6a964684860889bf84023522e109bb782fb5e51f69213588ab",
+              "asts_manifest": "a5a4c927db58e2f79d4c4f10de2aed6f98570c962d88d652506332961372b9c0",
+              "jar": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+              "jar_metadata": "1fb8b9ba31df1ecd6396488a72b155a025a8cf7011f004b6ace69c3bba007319"
+            },
+            "config_hash": "bdc598484fda58eaaa9ae64e3b85f81f43c2ce895df91be90ad2559d071fb2bc",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2354",
+            "master_seed": 0,
+            "reference_hash": "e4df8dd3521e2ff4e53d59f4efbc4659321d8b53dd0d53d6c8b0e6544212bc9b",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "5a96f978ec062468e108b915fb52bf0c44df38b99f9ba7e7ecf51e285be24fdc",
+            "task_spec_hash": "5d899cc22f7fa8528e7fea291b0225e866529f2c14c38dcdd390a4c57de6cf83"
+          },
+          "mask_hash": "8aba14d03d88edc776dbbd347672578a917d66a41e5f1a51aa507f2fbf446e79",
+          "metrics": {
+            "column_mae": {
+              "0": 0.01905343436440554,
+              "1": 0.15891524248438282,
+              "2": 15.902904575312121,
+              "3": 3.5911655734540897
+            },
+            "fixed_nmae": 0.03374657633436204,
+            "group_losses": {
+              "columns_0": 0.016588913354404024,
+              "columns_1": 0.034387496585713793,
+              "columns_2": 0.07111805331930293,
+              "columns_3": 0.012891842078027415,
+              "global": 0.03374657633436204,
+              "rows_0": 0.031822804596961345,
+              "rows_1": 0.03800401483723785,
+              "rows_2": 0.04203352290741191,
+              "rows_3": 0.023125962995837065
+            },
+            "mse": 254.32101312132716,
+            "remaining_mae": 8.175392758697143,
+            "remaining_nmae": 0.056098204815562866,
+            "rho": 4.7642987191456445,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "4fe89cbaf557ca1bdd214fc50c761bb4a99a6e17f8e75be8d18c8ebc7585b3cf",
+          "prediction_file_hash": "3bdc202be50a1d13c20a275fed9cad803ced1f74af054986223cb6af661c50c9",
+          "prediction_hash": "c06b4e2b2e7e0cac1159949d749c8e2fd5843d41024b2757256a14dbeb3174fd",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_full",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "jar_full",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 204.0,
+          "decoder": "jar",
+          "decoding_seconds": 6.223400123417377e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "d078efa42a6abd6a964684860889bf84023522e109bb782fb5e51f69213588ab",
+              "asts_manifest": "a5a4c927db58e2f79d4c4f10de2aed6f98570c962d88d652506332961372b9c0",
+              "jar": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+              "jar_metadata": "1fb8b9ba31df1ecd6396488a72b155a025a8cf7011f004b6ace69c3bba007319"
+            },
+            "config_hash": "bdc598484fda58eaaa9ae64e3b85f81f43c2ce895df91be90ad2559d071fb2bc",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2354",
+            "master_seed": 0,
+            "reference_hash": "e4df8dd3521e2ff4e53d59f4efbc4659321d8b53dd0d53d6c8b0e6544212bc9b",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "5a96f978ec062468e108b915fb52bf0c44df38b99f9ba7e7ecf51e285be24fdc",
+            "task_spec_hash": "5d899cc22f7fa8528e7fea291b0225e866529f2c14c38dcdd390a4c57de6cf83"
+          },
+          "mask_hash": "aa1d3c0c1a2a1c9e17d2b3c4150f0076fd157f929149dcfc7f538f3a5b02f4ee",
+          "metrics": {
+            "column_mae": {
+              "0": 0.04373403784406596,
+              "1": 0.04621856010262404,
+              "2": 20.744703453899803,
+              "3": 6.054419343911377
+            },
+            "fixed_nmae": 0.040645898879780415,
+            "group_losses": {
+              "columns_0": 0.03807713352658204,
+              "columns_1": 0.010001183982598662,
+              "columns_2": 0.09277065829960929,
+              "columns_3": 0.02173461971033168,
+              "global": 0.040645898879780415,
+              "rows_0": 0.05664801963523855,
+              "rows_1": 0.03696237674909557,
+              "rows_2": 0.045830252395056496,
+              "rows_3": 0.023142946739731038
+            },
+            "mse": 327.7521134931792,
+            "remaining_mae": 11.17468068395132,
+            "remaining_nmae": 0.06756720852742719,
+            "rho": 4.739944372393283,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "c9bde0e32eb6e3291512776f425cb01e5fc5d587784976c8ef8dd9f2017f93c5",
+          "prediction_file_hash": "3a9b16a1792dc9786be005f860aed6f383b36bb7ea288f8e0357eb7e2342b8ca",
+          "prediction_hash": "d4845bdeb06f74c474a815bd1641d4082302ee464ea456d104e5671b9e9bce4d",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_myopic",
+          "status": "completed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 204.0,
+          "decoder": "jar",
+          "decoding_seconds": 6.0713995480909944e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "d078efa42a6abd6a964684860889bf84023522e109bb782fb5e51f69213588ab",
+              "asts_manifest": "a5a4c927db58e2f79d4c4f10de2aed6f98570c962d88d652506332961372b9c0",
+              "jar": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+              "jar_metadata": "1fb8b9ba31df1ecd6396488a72b155a025a8cf7011f004b6ace69c3bba007319"
+            },
+            "config_hash": "bdc598484fda58eaaa9ae64e3b85f81f43c2ce895df91be90ad2559d071fb2bc",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2354",
+            "master_seed": 0,
+            "reference_hash": "e4df8dd3521e2ff4e53d59f4efbc4659321d8b53dd0d53d6c8b0e6544212bc9b",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "5a96f978ec062468e108b915fb52bf0c44df38b99f9ba7e7ecf51e285be24fdc",
+            "task_spec_hash": "5d899cc22f7fa8528e7fea291b0225e866529f2c14c38dcdd390a4c57de6cf83"
+          },
+          "mask_hash": "85bcb0b5b1b164bcc06486f4f6c36ef904944a0e520513986752da8d194eff89",
+          "metrics": {
+            "column_mae": {
+              "0": 0.06671251393062999,
+              "1": 0.07365005943214023,
+              "2": 16.51798230773221,
+              "3": 4.139830868074353
+            },
+            "fixed_nmae": 0.040687655802120117,
+            "group_losses": {
+              "columns_0": 0.058083392845813625,
+              "columns_1": 0.01593705630540275,
+              "columns_2": 0.07386869115169459,
+              "columns_3": 0.014861482905569514,
+              "global": 0.040687655802120117,
+              "rows_0": 0.03435165589430231,
+              "rows_1": 0.04651367381706463,
+              "rows_2": 0.0555648955095376,
+              "rows_3": 0.026320397987575926
+            },
+            "mse": 247.24086524645304,
+            "remaining_mae": 8.643397713940503,
+            "remaining_nmae": 0.06763662263209577,
+            "rho": 5.864668559017998,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "955036c3fe220befec622c946cf63d6d4ea75b7944751de585b3c44e0d31bc5d",
+          "prediction_file_hash": "d5dade1fd0b99a244df0039922fdfa194f93e42b4881b80b5cfae6a57ea7e4f1",
+          "prediction_hash": "b9291901d29b62847569aefaf92a1a112fd652d067e139cfdbc53f58072dc742",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_frozen_order",
+          "status": "completed"
+        }
+      ],
+      "sample_id": "occupancy_detection_0016384",
+      "schema": "acquisition-diagnostics-v1",
+      "status": "failed",
+      "task_directory": "/data4/ybwang/jar-diagnostics-20261023/smoke/occupancy_detection/c38715162f23d317eef5b678"
+    },
+    {
+      "dataset": "movement_rss",
+      "independent_unit": "3",
+      "master_seed": 0,
+      "paired_contrasts": [
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.08671919406064951,
+            "mse": -0.0348035125327836,
+            "rho": -1.5644574140126952
+          },
+          "right": [
+            "asts",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.018246673250129575,
+            "mse": -0.009668243411757878,
+            "rho": -0.4835835411939873
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "asts",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.06847252081051994,
+            "mse": 0.02513526912102572,
+            "rho": 1.080873872818708
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.005348332752550311,
+            "mse": 0.001320671319650156,
+            "rho": 0.412097933673258
+          },
+          "right": [
+            "jar_myopic",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.021379882734834516,
+            "mse": -0.006619726456877403,
+            "rho": 0.5271665892996289
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_myopic",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.016031549982284204,
+            "mse": -0.00794039777652756,
+            "rho": 0.11506865562637092
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "cache_read_seconds": null,
+          "cost_total": 24.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.002719348995015025,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "d4b4b9447d7086780ac810eef4bd454a4aa8ddd185218bb4805a961e81b62e85",
+              "asts_manifest": "840e97466c6e378c569e33428876842c24c0d15834af72b1f92e5080d8902fa7",
+              "jar": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+              "jar_metadata": "bd2591355f815cf564c517896dc0a4f41f7f8dad831cfafdf7142581f1206661"
+            },
+            "config_hash": "d876ac9c7de199d83db5aa7381f2d6c975293a53aca89e25e85e3e4e66a2f4e8",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "3",
+            "master_seed": 0,
+            "reference_hash": "8b5d89af0c0d7e6df320c863bd35ca7ac63e3f767e995d4f9c8ae44c9cfd4b92",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "713b627b1a6ea35233d1667a88dbe1a7b18b429085ed88e1f587ce965ddfe939",
+            "task_spec_hash": "0c54fbcedcffa4ee17bc3f4dbcbaa50335c414c3d9d63b949c579c7ad1278181"
+          },
+          "mask_hash": "b518499c5cc33eb5e8a22d819cbb3f0de629cde065a71370da2a4e5489e86be1",
+          "metrics": {
+            "column_mae": {
+              "0": 0.12537186862130562,
+              "1": 0.11903927052607165,
+              "2": 0.10984343703251367,
+              "3": 0.09772867380010278
+            },
+            "fixed_nmae": 0.2245796534057712,
+            "group_losses": {
+              "columns_0": 0.22673743058379353,
+              "columns_1": 0.2640481026642506,
+              "columns_2": 0.22342870534820872,
+              "columns_3": 0.18410437502683216,
+              "global": 0.2245796534057712,
+              "rows_0": 0.25246520145310253,
+              "rows_1": 0.2314433176531749,
+              "rows_2": 0.23736796374408192,
+              "rows_3": 0.1770421307727255
+            },
+            "mse": 0.03215160654748735,
+            "remaining_mae": 0.1883263541583307,
+            "remaining_nmae": 0.37429942234295205,
+            "rho": 2.0503240533280165,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "3a304ed1eb09b978302e1b4cc84697c338075d692d8fdde4d7287e1d554cd414",
+          "prediction_file_hash": "7107edca14943f94c133abad267848b1f8cb4113863d38be366184c7402078d0",
+          "prediction_hash": "fa7bebf4530d6ed370abaaef861059a14ded4557215fd253d449aa005032def0",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "random",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.1d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_1d()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "random",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 24.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.004264938004780561,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "d4b4b9447d7086780ac810eef4bd454a4aa8ddd185218bb4805a961e81b62e85",
+              "asts_manifest": "840e97466c6e378c569e33428876842c24c0d15834af72b1f92e5080d8902fa7",
+              "jar": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+              "jar_metadata": "bd2591355f815cf564c517896dc0a4f41f7f8dad831cfafdf7142581f1206661"
+            },
+            "config_hash": "d876ac9c7de199d83db5aa7381f2d6c975293a53aca89e25e85e3e4e66a2f4e8",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "3",
+            "master_seed": 0,
+            "reference_hash": "8b5d89af0c0d7e6df320c863bd35ca7ac63e3f767e995d4f9c8ae44c9cfd4b92",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "713b627b1a6ea35233d1667a88dbe1a7b18b429085ed88e1f587ce965ddfe939",
+            "task_spec_hash": "0c54fbcedcffa4ee17bc3f4dbcbaa50335c414c3d9d63b949c579c7ad1278181"
+          },
+          "mask_hash": "3f1ef57d38efa40c42775d8b034c2f23393119c1a3d07396ee027d770562b891",
+          "metrics": {
+            "column_mae": {
+              "0": 0.21526506852842736,
+              "1": 0.14141957791819543,
+              "2": 0.14412754741768724,
+              "3": 0.13219246951513416
+            },
+            "fixed_nmae": 0.3112988474664207,
+            "group_losses": {
+              "columns_0": 0.3893110078785676,
+              "columns_1": 0.31369119672738754,
+              "columns_2": 0.2931648188959578,
+              "columns_3": 0.24902836636376982,
+              "global": 0.3112988474664207,
+              "rows_0": 0.02062751843305369,
+              "rows_1": 0.09983215853517928,
+              "rows_2": 0.48174440008865904,
+              "rows_3": 0.6429913128087908
+            },
+            "mse": 0.06695511908027095,
+            "remaining_mae": 0.2637519430747684,
+            "remaining_nmae": 0.5188314124440345,
+            "rho": 3.6147814673407117,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "17415a17b277a93be080ef79cd2d2cf499a6d0cfc52990c9b9176e45f91f2433",
+          "prediction_file_hash": "53c87b2ff52618a1a76f4b0aae9add92e67b9dab4ac279f3fcf15ea516087809",
+          "prediction_hash": "b31b103b92d29065cdd468e8212481654f6462a31bd18424913b5679a4cc444e",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "asts",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.1d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_1d()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "asts",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 24.0,
+          "decoder": "jar",
+          "decoding_seconds": 4.960398655384779e-05,
+          "diagnostic_groups": [
+            "crossover",
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "d4b4b9447d7086780ac810eef4bd454a4aa8ddd185218bb4805a961e81b62e85",
+              "asts_manifest": "840e97466c6e378c569e33428876842c24c0d15834af72b1f92e5080d8902fa7",
+              "jar": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+              "jar_metadata": "bd2591355f815cf564c517896dc0a4f41f7f8dad831cfafdf7142581f1206661"
+            },
+            "config_hash": "d876ac9c7de199d83db5aa7381f2d6c975293a53aca89e25e85e3e4e66a2f4e8",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "3",
+            "master_seed": 0,
+            "reference_hash": "8b5d89af0c0d7e6df320c863bd35ca7ac63e3f767e995d4f9c8ae44c9cfd4b92",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "713b627b1a6ea35233d1667a88dbe1a7b18b429085ed88e1f587ce965ddfe939",
+            "task_spec_hash": "0c54fbcedcffa4ee17bc3f4dbcbaa50335c414c3d9d63b949c579c7ad1278181"
+          },
+          "mask_hash": "288188752256ea85b2a2f8d7a29ed4fc11a808acf85909bab225642e881272e6",
+          "metrics": {
+            "column_mae": {
+              "0": 0.15494171739501006,
+              "1": 0.10897760714460995,
+              "2": 0.1003734952335285,
+              "3": 0.13015721152518703
+            },
+            "fixed_nmae": 0.2428263266559008,
+            "group_losses": {
+              "columns_0": 0.2802150696062506,
+              "columns_1": 0.24172972727619366,
+              "columns_2": 0.20416622692408712,
+              "columns_3": 0.24519428281707173,
+              "global": 0.2428263266559008,
+              "rows_0": 0.24076127099547817,
+              "rows_1": 0.2791428473427407,
+              "rows_2": 0.2716325295099971,
+              "rows_3": 0.17976865877538714
+            },
+            "mse": 0.04181984995924523,
+            "remaining_mae": 0.20602084637430645,
+            "remaining_nmae": 0.40471054442650123,
+            "rho": 2.5339075945220038,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "a3f8df43c3f248c725bf73cf4ea91d4a7cabce922ae20abd5b698b93cd638352",
+          "prediction_file_hash": "d98dc4942b7874bc5beb17abbd5eda3a8439b664ea9091e14f1aaaa36e150d77",
+          "prediction_hash": "45f6e5a1bdb7bdd2e163cc11e4e64a492de8527c9f4fd3cce1b624f1b17f21ca",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_full",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.1d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_1d()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "jar_full",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 24.0,
+          "decoder": "jar",
+          "decoding_seconds": 5.2544986829161644e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "d4b4b9447d7086780ac810eef4bd454a4aa8ddd185218bb4805a961e81b62e85",
+              "asts_manifest": "840e97466c6e378c569e33428876842c24c0d15834af72b1f92e5080d8902fa7",
+              "jar": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+              "jar_metadata": "bd2591355f815cf564c517896dc0a4f41f7f8dad831cfafdf7142581f1206661"
+            },
+            "config_hash": "d876ac9c7de199d83db5aa7381f2d6c975293a53aca89e25e85e3e4e66a2f4e8",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "3",
+            "master_seed": 0,
+            "reference_hash": "8b5d89af0c0d7e6df320c863bd35ca7ac63e3f767e995d4f9c8ae44c9cfd4b92",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "713b627b1a6ea35233d1667a88dbe1a7b18b429085ed88e1f587ce965ddfe939",
+            "task_spec_hash": "0c54fbcedcffa4ee17bc3f4dbcbaa50335c414c3d9d63b949c579c7ad1278181"
+          },
+          "mask_hash": "2533f3777c551c56a334627c4ad9e4649214094d94c619fb1385aa424e73b8c3",
+          "metrics": {
+            "column_mae": {
+              "0": 0.12974302360037138,
+              "1": 0.13708411297322964,
+              "2": 0.10583426100100982,
+              "3": 0.12671390125965382
+            },
+            "fixed_nmae": 0.2481746594084511,
+            "group_losses": {
+              "columns_0": 0.2346427482562183,
+              "columns_1": 0.3040744434675055,
+              "columns_2": 0.21527378017077792,
+              "columns_3": 0.23870766573930274,
+              "global": 0.2481746594084511,
+              "rows_0": 0.22234972135245382,
+              "rows_1": 0.15341888718880284,
+              "rows_2": 0.3681808642336328,
+              "rows_3": 0.248749164858915
+            },
+            "mse": 0.040499178639595075,
+            "remaining_mae": 0.2080730411809436,
+            "remaining_nmae": 0.4136244323474185,
+            "rho": 2.121809660848746,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "24378722ebca46deae2b225031d58d18b5c879c3c8388f8c76c70cb5ae8c9201",
+          "prediction_file_hash": "e956723151184bf36f850565fab2844e498eea9fc04640cb94dccfee328cdf2a",
+          "prediction_hash": "f8e8c7c80e12135d581ec6926eb609bfcf57a49c97f5a19ab60bc4267caee6b2",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_myopic",
+          "status": "completed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 24.0,
+          "decoder": "jar",
+          "decoding_seconds": 4.90749953314662e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "d4b4b9447d7086780ac810eef4bd454a4aa8ddd185218bb4805a961e81b62e85",
+              "asts_manifest": "840e97466c6e378c569e33428876842c24c0d15834af72b1f92e5080d8902fa7",
+              "jar": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+              "jar_metadata": "bd2591355f815cf564c517896dc0a4f41f7f8dad831cfafdf7142581f1206661"
+            },
+            "config_hash": "d876ac9c7de199d83db5aa7381f2d6c975293a53aca89e25e85e3e4e66a2f4e8",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "3",
+            "master_seed": 0,
+            "reference_hash": "8b5d89af0c0d7e6df320c863bd35ca7ac63e3f767e995d4f9c8ae44c9cfd4b92",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "713b627b1a6ea35233d1667a88dbe1a7b18b429085ed88e1f587ce965ddfe939",
+            "task_spec_hash": "0c54fbcedcffa4ee17bc3f4dbcbaa50335c414c3d9d63b949c579c7ad1278181"
+          },
+          "mask_hash": "66fad33a7cb59984d12525f606c0309b90969258e07360309142856924a7e540",
+          "metrics": {
+            "column_mae": {
+              "0": 0.12019309942563307,
+              "1": 0.1683736825067765,
+              "2": 0.10091522827479112,
+              "3": 0.1383910560311024
+            },
+            "fixed_nmae": 0.2642062093907353,
+            "group_losses": {
+              "columns_0": 0.21737152710061178,
+              "columns_1": 0.37347970302598626,
+              "columns_2": 0.20526814721467151,
+              "columns_3": 0.2607054602216717,
+              "global": 0.2642062093907353,
+              "rows_0": 0.12786498499701054,
+              "rows_1": 0.3197310680295421,
+              "rows_2": 0.3846431951958241,
+              "rows_3": 0.22458558934056466
+            },
+            "mse": 0.048439576416122634,
+            "remaining_mae": 0.2199471109326263,
+            "remaining_nmae": 0.44034368231789217,
+            "rho": 2.006741005222375,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "3bbb149f45b3b78d20c9d6e46a881384391a879a6eab3c0d315c14bc063189fe",
+          "prediction_file_hash": "5d974132259aeda5d214185099e7a41de8b695d5ee643acd106fa9521d055263",
+          "prediction_hash": "f6066151b053fdc4667e02fb6330a5d75ec14098c72d5433bb443fe3d6baed1c",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_frozen_order",
+          "status": "completed"
+        }
+      ],
+      "sample_id": "movement_rss_213",
+      "schema": "acquisition-diagnostics-v1",
+      "status": "failed",
+      "task_directory": "/data4/ybwang/jar-diagnostics-20261023/smoke/movement_rss/780c56fc1607973c094efcbf"
+    },
+    {
+      "dataset": "metro_traffic",
+      "independent_unit": "week_block_2490",
+      "master_seed": 0,
+      "paired_contrasts": [
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.05572988324810246,
+            "mse": 6498.341700060708,
+            "rho": -8053.826837874609
+          },
+          "right": [
+            "asts",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.07143477638814319,
+            "mse": -54355.73995555833,
+            "rho": 9815.238624541127
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "asts",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.12716465963624565,
+            "mse": -60854.08165561904,
+            "rho": 17869.065462415736
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.09089945537622375,
+            "mse": -90874.79109263432,
+            "rho": -8629.683264757721
+          },
+          "right": [
+            "jar_myopic",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.020946896032544654,
+            "mse": 43233.958664498234,
+            "rho": 96.07586889942357
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_myopic",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.1118463514087684,
+            "mse": 134108.74975713255,
+            "rho": 8725.759133657146
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "cache_read_seconds": null,
+          "cost_total": 334.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.0047846689994912595,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "f535bef3da78947d05b205848576fffd83c538bae9a8a8f9c6557b16bdbc7d79",
+              "asts_manifest": "45ba0a85f6858930ab8c5555f959c4fa354649a44b7925ebf6f9aa209c5eae2c",
+              "jar": "42345d69ab6ab0524950363d0e96ec69b2e5fa8ea42e0f298b87f47c1ef0d346",
+              "jar_metadata": "4ed80beb231a2430213f88d4ea53b908dabc8b0d3dd244da6dc7fbcfc0d90268"
+            },
+            "config_hash": "3103f8bcef920d10383e221e6f2205c5f33ccb4b858250da991e0f5d10a800b5",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2490",
+            "master_seed": 0,
+            "reference_hash": "2860a402958fede03b97de52eebdc18856c115ded54e7d9304844f934220bf8d",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "30162491802f5377869350d6cced4275341540b0130f0d4517554e857645dd32",
+            "task_spec_hash": "57bd2ee0ec34a27512ba68b7a152ae9c65d7b38dd02781c9aecf520db4c515c4"
+          },
+          "mask_hash": "2adff8066b301c4e0bb3137660c61c4f88424ecc3e7fdf9374fd7c930040ecc3",
+          "metrics": {
+            "column_mae": {
+              "0": 0.9956775025468438,
+              "1": 0.40789633274852805,
+              "2": 7.208499159161239e-05,
+              "3": 16.16858503580771,
+              "4": 284.2887773941463
+            },
+            "fixed_nmae": 0.13131054195969974,
+            "group_losses": {
+              "columns_0": 0.041468434010067765,
+              "columns_1": 0.009914841344597747,
+              "columns_2": 0.4208180017892133,
+              "columns_3": 0.14288299864455206,
+              "global": 0.13131054195969974,
+              "rows_0": 0.12995069647830307,
+              "rows_1": 0.14123024023560643,
+              "rows_2": 0.15249790671171426,
+              "rows_3": 0.10153094713980855
+            },
+            "mse": 51839.11912353598,
+            "remaining_mae": 100.62033611674697,
+            "remaining_nmae": 0.2188509032661662,
+            "rho": 9914.841344597748,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "e709483f079d5c5154bfdf4f61710d722b952bb430f1c06a4de55cefbad5573a",
+          "prediction_file_hash": "c46232a9cdf8c6af67426623b241a7efe870d25e74720afd741748a1ffaa9a2e",
+          "prediction_hash": "e28cd228f979a508cf6ec8e4d51508baec784661f8af5bda5e0b06181810061c",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "random",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "random",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 334.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.002588227012893185,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "f535bef3da78947d05b205848576fffd83c538bae9a8a8f9c6557b16bdbc7d79",
+              "asts_manifest": "45ba0a85f6858930ab8c5555f959c4fa354649a44b7925ebf6f9aa209c5eae2c",
+              "jar": "42345d69ab6ab0524950363d0e96ec69b2e5fa8ea42e0f298b87f47c1ef0d346",
+              "jar_metadata": "4ed80beb231a2430213f88d4ea53b908dabc8b0d3dd244da6dc7fbcfc0d90268"
+            },
+            "config_hash": "3103f8bcef920d10383e221e6f2205c5f33ccb4b858250da991e0f5d10a800b5",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2490",
+            "master_seed": 0,
+            "reference_hash": "2860a402958fede03b97de52eebdc18856c115ded54e7d9304844f934220bf8d",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "30162491802f5377869350d6cced4275341540b0130f0d4517554e857645dd32",
+            "task_spec_hash": "57bd2ee0ec34a27512ba68b7a152ae9c65d7b38dd02781c9aecf520db4c515c4"
+          },
+          "mask_hash": "955104f5fa6fcfa6945846ef2ee21bd526067bd12b3c6b5192549cf3dde7568a",
+          "metrics": {
+            "column_mae": {
+              "0": 1.2312479101160458,
+              "1": 0.9822485417312016,
+              "2": 0.00013063963908527298,
+              "3": 4.851035778304279,
+              "4": 245.67863697483497
+            },
+            "fixed_nmae": 0.07558065871159728,
+            "group_losses": {
+              "columns_0": 0.05509981498874806,
+              "columns_1": 0.017968668182472357,
+              "columns_2": 0.1262573798704711,
+              "columns_3": 0.12347761552754688,
+              "global": 0.07558065871159728,
+              "rows_0": 0.06932478798998742,
+              "rows_1": 0.07720934855491211,
+              "rows_2": 0.08565024992622701,
+              "rows_3": 0.06998929907236712
+            },
+            "mse": 45340.77742347527,
+            "remaining_mae": 84.24776661487519,
+            "remaining_nmae": 0.1259677645193288,
+            "rho": 17968.668182472356,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "1b22ce520a0c83e6944b2ead71a3d9f73ef199b90ac397c50ff7ae9ed5b243d6",
+          "prediction_file_hash": "a38600979fdaf53eeaa29858e00a317eaca5ac1964ff626646011b927358953e",
+          "prediction_hash": "fa04aa75c23db1ef8a2399b3bb32e2a880a737d439f6ef04f553064dca6c2a8c",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "asts",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "asts",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 334.0,
+          "decoder": "jar",
+          "decoding_seconds": 6.207701517269015e-05,
+          "diagnostic_groups": [
+            "crossover",
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "f535bef3da78947d05b205848576fffd83c538bae9a8a8f9c6557b16bdbc7d79",
+              "asts_manifest": "45ba0a85f6858930ab8c5555f959c4fa354649a44b7925ebf6f9aa209c5eae2c",
+              "jar": "42345d69ab6ab0524950363d0e96ec69b2e5fa8ea42e0f298b87f47c1ef0d346",
+              "jar_metadata": "4ed80beb231a2430213f88d4ea53b908dabc8b0d3dd244da6dc7fbcfc0d90268"
+            },
+            "config_hash": "3103f8bcef920d10383e221e6f2205c5f33ccb4b858250da991e0f5d10a800b5",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2490",
+            "master_seed": 0,
+            "reference_hash": "2860a402958fede03b97de52eebdc18856c115ded54e7d9304844f934220bf8d",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "30162491802f5377869350d6cced4275341540b0130f0d4517554e857645dd32",
+            "task_spec_hash": "57bd2ee0ec34a27512ba68b7a152ae9c65d7b38dd02781c9aecf520db4c515c4"
+          },
+          "mask_hash": "52cc1becc47350220eb2a8a01a88ccdc164902bde2305ba31570f935339d71d4",
+          "metrics": {
+            "column_mae": {
+              "0": 0.7029770483669959,
+              "1": 0.3905793947874324,
+              "2": 7.241529126126904e-07,
+              "3": 26.452680236253837,
+              "4": 527.1602606717606
+            },
+            "fixed_nmae": 0.20274531834784293,
+            "group_losses": {
+              "columns_0": 0.03009810871751379,
+              "columns_1": 9.960272005662012e-05,
+              "columns_2": 0.6884810275195031,
+              "columns_3": 0.2649497440646274,
+              "global": 0.20274531834784293,
+              "rows_0": 0.18151777097400978,
+              "rows_1": 0.1815148089425937,
+              "rows_2": 0.18391557216670895,
+              "rows_3": 0.2635277035134443
+            },
+            "mse": 106194.85907909431,
+            "remaining_mae": 184.90216602510725,
+            "remaining_nmae": 0.33790886391307157,
+            "rho": 99.60272005662013,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "89f3fc436560c56049e3b7d15ad51e0fc6165770774efb5af46f3a1b440f27e4",
+          "prediction_file_hash": "6219307ee7217c9c76d655f0578f6d1b3e08255a40afe541690cc1ac8fc5ea5f",
+          "prediction_hash": "7af906f7153e140e83c41b94e6dc1269627ffae9b8fb1246ff44447bc672ee6d",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_full",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "jar_full",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 334.0,
+          "decoder": "jar",
+          "decoding_seconds": 6.275498890317976e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "f535bef3da78947d05b205848576fffd83c538bae9a8a8f9c6557b16bdbc7d79",
+              "asts_manifest": "45ba0a85f6858930ab8c5555f959c4fa354649a44b7925ebf6f9aa209c5eae2c",
+              "jar": "42345d69ab6ab0524950363d0e96ec69b2e5fa8ea42e0f298b87f47c1ef0d346",
+              "jar_metadata": "4ed80beb231a2430213f88d4ea53b908dabc8b0d3dd244da6dc7fbcfc0d90268"
+            },
+            "config_hash": "3103f8bcef920d10383e221e6f2205c5f33ccb4b858250da991e0f5d10a800b5",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2490",
+            "master_seed": 0,
+            "reference_hash": "2860a402958fede03b97de52eebdc18856c115ded54e7d9304844f934220bf8d",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "30162491802f5377869350d6cced4275341540b0130f0d4517554e857645dd32",
+            "task_spec_hash": "57bd2ee0ec34a27512ba68b7a152ae9c65d7b38dd02781c9aecf520db4c515c4"
+          },
+          "mask_hash": "64d1ce3f457cc11b041eb23a18aad80826de953180cf9458ebab4896ae75ff7a",
+          "metrics": {
+            "column_mae": {
+              "0": 0.509957308920556,
+              "1": 0.495944725979657,
+              "2": 6.34655144692737e-05,
+              "3": 5.679025142104283,
+              "4": 707.5739564916739
+            },
+            "fixed_nmae": 0.11184586297161918,
+            "group_losses": {
+              "columns_0": 0.023533667835416574,
+              "columns_1": 0.008729285984814341,
+              "columns_2": 0.1478073688648935,
+              "columns_3": 0.3556253243375549,
+              "global": 0.11184586297161918,
+              "rows_0": 0.13592996342207153,
+              "rows_1": 0.10929041580046688,
+              "rows_2": 0.09582000382774356,
+              "rows_3": 0.10691649979930076
+            },
+            "mse": 197069.65017172863,
+            "remaining_mae": 238.08631571139767,
+            "remaining_nmae": 0.1864097716193653,
+            "rho": 8729.285984814342,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "4dcddb5c4f514943f0788679efc5ce8812842284e55410a5641aeda1d6aac325",
+          "prediction_file_hash": "0afb7e9a5200ad353709a8183cab96c04e0d188f4f7dd9f7fa8a3f672e3f6586",
+          "prediction_hash": "b9e168b3a6c1df8c8e21fb2791ae5f407e2d9cf7ff5f0e29a10dd7285c7da892",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_myopic",
+          "status": "completed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 334.0,
+          "decoder": "jar",
+          "decoding_seconds": 9.399498230777681e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "f535bef3da78947d05b205848576fffd83c538bae9a8a8f9c6557b16bdbc7d79",
+              "asts_manifest": "45ba0a85f6858930ab8c5555f959c4fa354649a44b7925ebf6f9aa209c5eae2c",
+              "jar": "42345d69ab6ab0524950363d0e96ec69b2e5fa8ea42e0f298b87f47c1ef0d346",
+              "jar_metadata": "4ed80beb231a2430213f88d4ea53b908dabc8b0d3dd244da6dc7fbcfc0d90268"
+            },
+            "config_hash": "3103f8bcef920d10383e221e6f2205c5f33ccb4b858250da991e0f5d10a800b5",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2490",
+            "master_seed": 0,
+            "reference_hash": "2860a402958fede03b97de52eebdc18856c115ded54e7d9304844f934220bf8d",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "30162491802f5377869350d6cced4275341540b0130f0d4517554e857645dd32",
+            "task_spec_hash": "57bd2ee0ec34a27512ba68b7a152ae9c65d7b38dd02781c9aecf520db4c515c4"
+          },
+          "mask_hash": "21d7cd3de79aba4c26a9a8dd375fc902afdb9d784af8de005a611a647bf25f61",
+          "metrics": {
+            "column_mae": {
+              "0": 1.6882362152030579,
+              "1": 0.19795490368580898,
+              "2": 0.0,
+              "3": 30.13687450912933,
+              "4": 400.6389272405118
+            },
+            "fixed_nmae": 0.22369221438038758,
+            "group_losses": {
+              "columns_0": 0.06636577934825429,
+              "columns_1": 0.0,
+              "columns_2": 0.7843691506101259,
+              "columns_3": 0.20136036259530357,
+              "global": 0.22369221438038758,
+              "rows_0": 0.17144285081419333,
+              "rows_1": 0.21017819737065996,
+              "rows_2": 0.20186350080367793,
+              "rows_3": 0.31004027606715745
+            },
+            "mse": 62960.90041459608,
+            "remaining_mae": 144.22066428951,
+            "remaining_nmae": 0.37282035730064594,
+            "rho": 3.5268511571965537,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "33ab2fde8ae548fc8038ea9e4a4fdc638bb79f85720d9e719b9fd6786fbdeb18",
+          "prediction_file_hash": "3e0a3530ac736ea48fade757bb16fcbd8c9cb8630f7fb113a490eaa7f54d4ae6",
+          "prediction_hash": "83b7a9b5a14a3d6941875055f0cab381745db13d50ca1aa5d6fd6ed1b08494dd",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_frozen_order",
+          "status": "completed"
+        }
+      ],
+      "sample_id": "metro_traffic_metro_traffic_0043680",
+      "schema": "acquisition-diagnostics-v1",
+      "status": "failed",
+      "task_directory": "/data4/ybwang/jar-diagnostics-20261023/smoke/metro_traffic/1d84af5e57e37c1354acc42d"
+    },
+    {
+      "dataset": "tetouan_power",
+      "independent_unit": "week_block_2498",
+      "master_seed": 0,
+      "paired_contrasts": [
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.005620423192710805,
+            "mse": 74964.17315240967,
+            "rho": 0.1255268972183563
+          },
+          "right": [
+            "asts",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.07643603719717204,
+            "mse": -1483958.0606981826,
+            "rho": -13.371670643475873
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "asts",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.08205646038988285,
+            "mse": -1558922.2338505923,
+            "rho": -13.49719754069423
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.08621099765116555,
+            "mse": -4642755.636561628,
+            "rho": -5.376734412767327
+          },
+          "right": [
+            "jar_myopic",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.006443738422743095,
+            "mse": 873258.082965859,
+            "rho": 3.633489815006854
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_myopic",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.09265473607390864,
+            "mse": 5516013.719527487,
+            "rho": 9.01022422777418
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "cache_read_seconds": null,
+          "cost_total": 460.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.005528876994503662,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "2e3fbcb77f32ffb9b843ae7653642928a89f79f46b45a684178acaa71acfe347",
+              "asts_manifest": "074551c9f0ef477c9432c9f2c7e08a384ff50bad698f966f7612383677d6a67a",
+              "jar": "74567a767322227632e9fc4060af33e0f7caa76f225110c5874021cfbdbf998d",
+              "jar_metadata": "39b1badfa9b400f92afe91356b58a323fe53562fa2ee518c47272ab752f223f2"
+            },
+            "config_hash": "90cc27d9b19d9f1c457c5ce9aae0ca65b9a837f68d3634b1af5ff808f8925b01",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2498",
+            "master_seed": 0,
+            "reference_hash": "fd1f74233e7a0642e5798da6b6cd143a5d3465092f5abcc84e083b9479f59b3a",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "bc8bcf712c3a7fd3d7396a5878feeab126afefc6c9b7a8bc9368b8d410806d30",
+            "task_spec_hash": "7603cbf2ff46c95ed83a356c12c09b76728c9668955d4c573013c73670fbbd45"
+          },
+          "mask_hash": "8f8b71da74a466a8101e2e87027c0cc5bfb25f300facd46d1efe2d701834606c",
+          "metrics": {
+            "column_mae": {
+              "0": 0.4039578678308016,
+              "1": 1.7357570915044225,
+              "2": 0.04867156421718388,
+              "3": 20.674803055885107,
+              "4": 10.671970051679311,
+              "5": 543.5383178215939,
+              "6": 559.9076927910975,
+              "7": 377.0294190111006
+            },
+            "fixed_nmae": 0.07353854646062266,
+            "group_losses": {
+              "columns_0": 0.08663164124004259,
+              "columns_1": 0.04650916306776771,
+              "columns_2": 0.07664832500356147,
+              "columns_3": 0.08436505653111885,
+              "global": 0.07353854646062266,
+              "rows_0": 0.04183960626613454,
+              "rows_1": 0.07299208286670338,
+              "rows_2": 0.1131663068392616,
+              "rows_3": 0.06615618987039112
+            },
+            "mse": 368423.3675423703,
+            "remaining_mae": 315.05422666576135,
+            "remaining_nmae": 0.1224225513332909,
+            "rho": 4.770798484172275,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "8e30f40d085ff69e80d66024c1966931e80ddfea596c22bb6fcb6f5a6e6874c2",
+          "prediction_file_hash": "da8eba21109d2e36782cad46e22e926527f5a3ffc02e186601dd96f7ffc8030b",
+          "prediction_hash": "cb901c94a8d5a975f631465cf16fa1af7ba8bc6a23dc3b3b9bdc4e23a9fb3b00",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "random",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "random",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 460.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.0046575189917348325,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "2e3fbcb77f32ffb9b843ae7653642928a89f79f46b45a684178acaa71acfe347",
+              "asts_manifest": "074551c9f0ef477c9432c9f2c7e08a384ff50bad698f966f7612383677d6a67a",
+              "jar": "74567a767322227632e9fc4060af33e0f7caa76f225110c5874021cfbdbf998d",
+              "jar_metadata": "39b1badfa9b400f92afe91356b58a323fe53562fa2ee518c47272ab752f223f2"
+            },
+            "config_hash": "90cc27d9b19d9f1c457c5ce9aae0ca65b9a837f68d3634b1af5ff808f8925b01",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2498",
+            "master_seed": 0,
+            "reference_hash": "fd1f74233e7a0642e5798da6b6cd143a5d3465092f5abcc84e083b9479f59b3a",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "bc8bcf712c3a7fd3d7396a5878feeab126afefc6c9b7a8bc9368b8d410806d30",
+            "task_spec_hash": "7603cbf2ff46c95ed83a356c12c09b76728c9668955d4c573013c73670fbbd45"
+          },
+          "mask_hash": "ed3ea55b3af810d7132c0c9d272c8284987628c0b2621dd8252626e23d17741a",
+          "metrics": {
+            "column_mae": {
+              "0": 0.33154374524469976,
+              "1": 1.850684165200492,
+              "2": 0.029750743438306797,
+              "3": 21.884147387698206,
+              "4": 8.443052069789982,
+              "5": 525.4644298208563,
+              "6": 427.84263010431596,
+              "7": 430.6428159653417
+            },
+            "fixed_nmae": 0.06791812326791186,
+            "group_losses": {
+              "columns_0": 0.08435223221409564,
+              "columns_1": 0.04461616989465252,
+              "columns_2": 0.06721247226989241,
+              "columns_3": 0.07549161869300684,
+              "global": 0.06791812326791186,
+              "rows_0": 0.036886653707126085,
+              "rows_1": 0.06757956374310525,
+              "rows_2": 0.10759957262507963,
+              "rows_3": 0.05960670299633644
+            },
+            "mse": 293459.1943899606,
+            "remaining_mae": 294.76072800039236,
+            "remaining_nmae": 0.11306600867721742,
+            "rho": 4.6452715869539185,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "c75156d372fbfecea138f517bac9632bd5d5d3b038fc7f880cd16520bfb5d707",
+          "prediction_file_hash": "05205c6bf5630e12bc1a8bf73941498fbf246806947dd99a8a504b79f25027d4",
+          "prediction_hash": "185bf3ea72257a5ddf1a6717c15f7b52d1feeaf99ba1e6d3c71ec1d8fd456fa4",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "asts",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "asts",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 460.0,
+          "decoder": "jar",
+          "decoding_seconds": 6.737199146300554e-05,
+          "diagnostic_groups": [
+            "crossover",
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "2e3fbcb77f32ffb9b843ae7653642928a89f79f46b45a684178acaa71acfe347",
+              "asts_manifest": "074551c9f0ef477c9432c9f2c7e08a384ff50bad698f966f7612383677d6a67a",
+              "jar": "74567a767322227632e9fc4060af33e0f7caa76f225110c5874021cfbdbf998d",
+              "jar_metadata": "39b1badfa9b400f92afe91356b58a323fe53562fa2ee518c47272ab752f223f2"
+            },
+            "config_hash": "90cc27d9b19d9f1c457c5ce9aae0ca65b9a837f68d3634b1af5ff808f8925b01",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2498",
+            "master_seed": 0,
+            "reference_hash": "fd1f74233e7a0642e5798da6b6cd143a5d3465092f5abcc84e083b9479f59b3a",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "bc8bcf712c3a7fd3d7396a5878feeab126afefc6c9b7a8bc9368b8d410806d30",
+            "task_spec_hash": "7603cbf2ff46c95ed83a356c12c09b76728c9668955d4c573013c73670fbbd45"
+          },
+          "mask_hash": "8687ffd48a189ce631aa7c34c3d403680fa2b2504d36e4024813f502081e9b84",
+          "metrics": {
+            "column_mae": {
+              "0": 0.7455110516316026,
+              "1": 5.421876443379562,
+              "2": 0.0347320577926766,
+              "3": 11.380469202832286,
+              "4": 16.111370845518206,
+              "5": 1519.2780850528663,
+              "6": 1054.6847890981346,
+              "7": 981.6608088358846
+            },
+            "fixed_nmae": 0.1499745836577947,
+            "group_losses": {
+              "columns_0": 0.22887145040514487,
+              "columns_1": 0.02728398860086855,
+              "columns_2": 0.16382908447929048,
+              "columns_3": 0.1799138111458749,
+              "global": 0.1499745836577947,
+              "rows_0": 0.04444496360548811,
+              "rows_1": 0.06378656288503057,
+              "rows_2": 0.11844675413245204,
+              "rows_3": 0.37322005400820807
+            },
+            "mse": 1852381.4282405528,
+            "remaining_mae": 746.9100296714997,
+            "remaining_nmae": 0.24966867106037496,
+            "rho": 18.14246912764815,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "1d07e7366e3a4bbd6165d536fa709a6b39dd80da7016074aedf765dff8f6e886",
+          "prediction_file_hash": "ef4f504ba0c4e7b13f96abd23721fc4584b1bd8c2fd3f48cd165f61ece830593",
+          "prediction_hash": "312cdee94d56faf2e725793b38773eaf2ab0d50c55dd4709889351694e7bc1a8",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_full",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "jar_full",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 460.0,
+          "decoder": "jar",
+          "decoding_seconds": 6.393599323928356e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "2e3fbcb77f32ffb9b843ae7653642928a89f79f46b45a684178acaa71acfe347",
+              "asts_manifest": "074551c9f0ef477c9432c9f2c7e08a384ff50bad698f966f7612383677d6a67a",
+              "jar": "74567a767322227632e9fc4060af33e0f7caa76f225110c5874021cfbdbf998d",
+              "jar_metadata": "39b1badfa9b400f92afe91356b58a323fe53562fa2ee518c47272ab752f223f2"
+            },
+            "config_hash": "90cc27d9b19d9f1c457c5ce9aae0ca65b9a837f68d3634b1af5ff808f8925b01",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2498",
+            "master_seed": 0,
+            "reference_hash": "fd1f74233e7a0642e5798da6b6cd143a5d3465092f5abcc84e083b9479f59b3a",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "bc8bcf712c3a7fd3d7396a5878feeab126afefc6c9b7a8bc9368b8d410806d30",
+            "task_spec_hash": "7603cbf2ff46c95ed83a356c12c09b76728c9668955d4c573013c73670fbbd45"
+          },
+          "mask_hash": "24c5fc14308201a6613c29f3a126888eb13acf961c239b47d78f54a4d138d1f8",
+          "metrics": {
+            "column_mae": {
+              "0": 0.13830132045386567,
+              "1": 2.893166813601081,
+              "2": 0.0683303998137767,
+              "3": 5.429261397809626,
+              "4": 44.060052529312,
+              "5": 1983.8194644719235,
+              "6": 966.0966822098259,
+              "7": 5505.202110557008
+            },
+            "fixed_nmae": 0.23618558130896025,
+            "group_losses": {
+              "columns_0": 0.10115114848078403,
+              "columns_1": 0.023986556441178985,
+              "columns_2": 0.2985293312452908,
+              "columns_3": 0.521075289068587,
+              "global": 0.23618558130896025,
+              "rows_0": 0.10080496953831378,
+              "rows_1": 0.24510614317371138,
+              "rows_2": 0.416384831981884,
+              "rows_3": 0.18244638054193177
+            },
+            "mse": 6495137.064802181,
+            "remaining_mae": 1770.389972885497,
+            "remaining_nmae": 0.393187557323587,
+            "rho": 23.519203540415475,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "eff341a235a2ceb41572cf42a9bf86623167c6cef14cecb22a8e1b72a173d459",
+          "prediction_file_hash": "198f0c29bf61ff53f0e786a966f89f86b740ffe6493f365d6840cbbf9533fc04",
+          "prediction_hash": "03eedeba3800b54b4ba26d3337bb83d6b08536acb0118a64f9ad0a033b57c38c",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_myopic",
+          "status": "completed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 460.0,
+          "decoder": "jar",
+          "decoding_seconds": 7.109399302862585e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "2e3fbcb77f32ffb9b843ae7653642928a89f79f46b45a684178acaa71acfe347",
+              "asts_manifest": "074551c9f0ef477c9432c9f2c7e08a384ff50bad698f966f7612383677d6a67a",
+              "jar": "74567a767322227632e9fc4060af33e0f7caa76f225110c5874021cfbdbf998d",
+              "jar_metadata": "39b1badfa9b400f92afe91356b58a323fe53562fa2ee518c47272ab752f223f2"
+            },
+            "config_hash": "90cc27d9b19d9f1c457c5ce9aae0ca65b9a837f68d3634b1af5ff808f8925b01",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2498",
+            "master_seed": 0,
+            "reference_hash": "fd1f74233e7a0642e5798da6b6cd143a5d3465092f5abcc84e083b9479f59b3a",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "bc8bcf712c3a7fd3d7396a5878feeab126afefc6c9b7a8bc9368b8d410806d30",
+            "task_spec_hash": "7603cbf2ff46c95ed83a356c12c09b76728c9668955d4c573013c73670fbbd45"
+          },
+          "mask_hash": "f3aad88077a192e36a9d75436011e865a4488d228e5f93ee7682f8a63915df3c",
+          "metrics": {
+            "column_mae": {
+              "0": 0.6607506734904436,
+              "1": 6.754582541851051,
+              "2": 0.02915950359880767,
+              "3": 7.678702560360097,
+              "4": 23.663180464320984,
+              "5": 1300.6667474791227,
+              "6": 712.3305611483966,
+              "7": 572.4479679796045
+            },
+            "fixed_nmae": 0.1435308452350516,
+            "group_losses": {
+              "columns_0": 0.2634646369453638,
+              "columns_1": 0.01962255921255746,
+              "columns_2": 0.17652799743247624,
+              "columns_3": 0.11450818734980893,
+              "global": 0.1435308452350516,
+              "rows_0": 0.03192473176389657,
+              "rows_1": 0.15168122129549513,
+              "rows_2": 0.16732344182801773,
+              "rows_3": 0.223193986052797
+            },
+            "mse": 979123.3452746938,
+            "remaining_mae": 546.0828871943747,
+            "remaining_nmae": 0.23894152270343852,
+            "rho": 14.508979312641294,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "267e6d5cd3af415d52f9e43cce3f991a47d425fa9b712178ab298ce3f77e20cd",
+          "prediction_file_hash": "af41b904e1c50398877a7e755732363ab8315254ab2ce3efe2871e5ffccb89fc",
+          "prediction_hash": "b469aa0218daa0830fc2a13288cb9d697319358f1abc335ce1a3186ec803918a",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_frozen_order",
+          "status": "completed"
+        }
+      ],
+      "sample_id": "tetouan_power_tetouan_power_0046512",
+      "schema": "acquisition-diagnostics-v1",
+      "status": "failed",
+      "task_directory": "/data4/ybwang/jar-diagnostics-20261023/smoke/tetouan_power/19df0c04ae8221cc8b069d54"
+    },
+    {
+      "dataset": "seoul_bike",
+      "independent_unit": "week_block_2541",
+      "master_seed": 0,
+      "paired_contrasts": [
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.013251374483097572,
+            "mse": -4084.780176571523,
+            "rho": -0.872923602041447
+          },
+          "right": [
+            "asts",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.04255018253441867,
+            "mse": -1808.280612786355,
+            "rho": -0.6849814248817796
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "asts",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.05580155701751624,
+            "mse": 2276.499563785168,
+            "rho": 0.18794217715966743
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.12320844183041199,
+            "mse": -32322.29703963011,
+            "rho": -2.937708019009414
+          },
+          "right": [
+            "jar_myopic",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.008257455830587845,
+            "mse": -4535.307749532094,
+            "rho": -0.7310211382781517
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_myopic",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.11495098599982415,
+            "mse": 27786.989290098016,
+            "rho": 2.206686880731262
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "cache_read_seconds": null,
+          "cost_total": 604.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.006362404994433746,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "90954ba3fe69bef690a0c6e7db0f91aaac943b6542b791d3eeffd7e8c694c2fe",
+              "asts_manifest": "6be4757f42290725330fe5d9cd0634880b3cae6ef0bf14a0ec8883c0e6e94a1f",
+              "jar": "1e5e23a8c322a9d0da6f9d543beaf020eaaa55e21edb6851c32887959984e79d",
+              "jar_metadata": "a4dc437970cfbb4a6eabce259ec2fd29d879259cda167132e4c93b1edcc0ccaf"
+            },
+            "config_hash": "5c32d0f2a8eec2bc3e30700424a2988e87edc0bfca4fde7e393b19a001ff6ec9",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2541",
+            "master_seed": 0,
+            "reference_hash": "55218e1396458e406dc9f7aabf6854e545eba6a5e4df05e4d3a1b4eb174951e7",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "cd6fa27e69b833a45c9dd2ff4c20860ab77939347d9f7334991b614c8bc1f6bc",
+            "task_spec_hash": "3856b0e15574ec0e40d9a943bc5e4468942c9b9f3f9c49582eec8e6237c14078"
+          },
+          "mask_hash": "a5282fb32b59a7e1631f0384e0c628bdf928e2f4eda08baf01e9cd694c1713c3",
+          "metrics": {
+            "column_mae": {
+              "0": 235.7770580495311,
+              "1": 0.5983143287484922,
+              "2": 3.68467668376039,
+              "3": 0.2743328158906869,
+              "4": 151.55479170304113,
+              "5": 1.1745613026108643,
+              "6": 0.1591620092837211,
+              "7": 0.1242356353965214,
+              "8": 0.013831775681001232
+            },
+            "fixed_nmae": 0.16717346198334818,
+            "group_losses": {
+              "columns_0": 0.19735238996237064,
+              "columns_1": 0.25080379336912534,
+              "columns_2": 0.13148196466650372,
+              "columns_3": 0.07396623594588171,
+              "global": 0.16717346198334818,
+              "rows_0": 0.15079428377092452,
+              "rows_1": 0.15420383351846506,
+              "rows_2": 0.13922821085119896,
+              "rows_3": 0.22446751979280416
+            },
+            "mse": 22306.851057968353,
+            "remaining_mae": 72.7804427346504,
+            "remaining_nmae": 0.2783769543158837,
+            "rho": 1.9065943774819445,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "a11b3816afc46e41a67e13c8863c87bcffb25996a5dc81fe7b069519e04bec4c",
+          "prediction_file_hash": "e04a296e3d6d8c467c2a0cc3c5f64933fb30901e3cf31447b96c71a1ef5e82b1",
+          "prediction_hash": "eaf97a76c7a8f8ea3c69ce1c904e65b4d99f1efe2e526ad9083d7862e3a098ba",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "random",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "random",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 604.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.004626851005014032,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "90954ba3fe69bef690a0c6e7db0f91aaac943b6542b791d3eeffd7e8c694c2fe",
+              "asts_manifest": "6be4757f42290725330fe5d9cd0634880b3cae6ef0bf14a0ec8883c0e6e94a1f",
+              "jar": "1e5e23a8c322a9d0da6f9d543beaf020eaaa55e21edb6851c32887959984e79d",
+              "jar_metadata": "a4dc437970cfbb4a6eabce259ec2fd29d879259cda167132e4c93b1edcc0ccaf"
+            },
+            "config_hash": "5c32d0f2a8eec2bc3e30700424a2988e87edc0bfca4fde7e393b19a001ff6ec9",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2541",
+            "master_seed": 0,
+            "reference_hash": "55218e1396458e406dc9f7aabf6854e545eba6a5e4df05e4d3a1b4eb174951e7",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "cd6fa27e69b833a45c9dd2ff4c20860ab77939347d9f7334991b614c8bc1f6bc",
+            "task_spec_hash": "3856b0e15574ec0e40d9a943bc5e4468942c9b9f3f9c49582eec8e6237c14078"
+          },
+          "mask_hash": "51b7bf458be74090ba4b8cdd396aa01a2d985c035852e56c5631a9f31ea22552",
+          "metrics": {
+            "column_mae": {
+              "0": 259.31495720806515,
+              "1": 0.7302413609081891,
+              "2": 3.0419522800421355,
+              "3": 0.09550842841548599,
+              "4": 122.93337291813486,
+              "5": 0.7437829763607036,
+              "6": 0.19540653480170922,
+              "7": 0.17699823995575706,
+              "8": 0.02183314386228787
+            },
+            "fixed_nmae": 0.1539220875002506,
+            "group_losses": {
+              "columns_0": 0.20286082733817773,
+              "columns_1": 0.1439003098192401,
+              "columns_2": 0.1366265783843507,
+              "columns_3": 0.10783126454027034,
+              "global": 0.1539220875002506,
+              "rows_0": 0.12052373628412227,
+              "rows_1": 0.13966165100309375,
+              "rows_2": 0.14847508631088865,
+              "rows_3": 0.20702787640289774
+            },
+            "mse": 26391.631234539876,
+            "remaining_mae": 71.650529646709,
+            "remaining_nmae": 0.25631078887706926,
+            "rho": 2.7795179795233915,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "5659a91dba4ed243e06c7d2715785e2cda83af6d32bb2d53a026f1dbc9b48de6",
+          "prediction_file_hash": "472094074c01754ebdfacd73c0151daa2743221eadce210211c7ced21049aa38",
+          "prediction_hash": "0a95d0d0fe3d5a5180f130f75b376ee786298c3b657314a6945e7bca05e85cad",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "asts",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "asts",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 604.0,
+          "decoder": "jar",
+          "decoding_seconds": 7.591699250042439e-05,
+          "diagnostic_groups": [
+            "crossover",
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "90954ba3fe69bef690a0c6e7db0f91aaac943b6542b791d3eeffd7e8c694c2fe",
+              "asts_manifest": "6be4757f42290725330fe5d9cd0634880b3cae6ef0bf14a0ec8883c0e6e94a1f",
+              "jar": "1e5e23a8c322a9d0da6f9d543beaf020eaaa55e21edb6851c32887959984e79d",
+              "jar_metadata": "a4dc437970cfbb4a6eabce259ec2fd29d879259cda167132e4c93b1edcc0ccaf"
+            },
+            "config_hash": "5c32d0f2a8eec2bc3e30700424a2988e87edc0bfca4fde7e393b19a001ff6ec9",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2541",
+            "master_seed": 0,
+            "reference_hash": "55218e1396458e406dc9f7aabf6854e545eba6a5e4df05e4d3a1b4eb174951e7",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "cd6fa27e69b833a45c9dd2ff4c20860ab77939347d9f7334991b614c8bc1f6bc",
+            "task_spec_hash": "3856b0e15574ec0e40d9a943bc5e4468942c9b9f3f9c49582eec8e6237c14078"
+          },
+          "mask_hash": "9a16fdd9c034452f0f762c8308f34ce4582c3bf783bffa2f3cd3f3313b0f2ca5",
+          "metrics": {
+            "column_mae": {
+              "0": 101.53493232379171,
+              "1": 1.6766721634272617,
+              "2": 3.250684292534077,
+              "3": 0.4509282964541751,
+              "4": 334.7527228785807,
+              "5": 2.8190344892855705,
+              "6": 0.19873100023268084,
+              "7": 0.04078807510634871,
+              "8": 0.0075780182627145235
+            },
+            "fixed_nmae": 0.20972364451776684,
+            "group_losses": {
+              "columns_0": 0.1483089383818404,
+              "columns_1": 0.4813096296136845,
+              "columns_2": 0.212198898985254,
+              "columns_3": 0.027784464158251632,
+              "global": 0.20972364451776684,
+              "rows_0": 0.2163154846337664,
+              "rows_1": 0.23138176777813357,
+              "rows_2": 0.1750521012386549,
+              "rows_3": 0.21614522442051246
+            },
+            "mse": 24115.13167075471,
+            "remaining_mae": 82.28522909507646,
+            "remaining_nmae": 0.3492314432939025,
+            "rho": 2.591575802363724,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "1708934ad6ae9a0b3299ec6e0ebeb187a9b4f859564de602b06a3c49ed43fd8e",
+          "prediction_file_hash": "c8530eba401c194d394132b54fe662247e224de68f4cffe178eefbda046cae29",
+          "prediction_hash": "998d915a5cc179fa15b310548936e5a931fbc829026d530d03be843fb30dac71",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_full",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.2d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_2d_inla()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "jar_full",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 604.0,
+          "decoder": "jar",
+          "decoding_seconds": 6.99689844623208e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "90954ba3fe69bef690a0c6e7db0f91aaac943b6542b791d3eeffd7e8c694c2fe",
+              "asts_manifest": "6be4757f42290725330fe5d9cd0634880b3cae6ef0bf14a0ec8883c0e6e94a1f",
+              "jar": "1e5e23a8c322a9d0da6f9d543beaf020eaaa55e21edb6851c32887959984e79d",
+              "jar_metadata": "a4dc437970cfbb4a6eabce259ec2fd29d879259cda167132e4c93b1edcc0ccaf"
+            },
+            "config_hash": "5c32d0f2a8eec2bc3e30700424a2988e87edc0bfca4fde7e393b19a001ff6ec9",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2541",
+            "master_seed": 0,
+            "reference_hash": "55218e1396458e406dc9f7aabf6854e545eba6a5e4df05e4d3a1b4eb174951e7",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "cd6fa27e69b833a45c9dd2ff4c20860ab77939347d9f7334991b614c8bc1f6bc",
+            "task_spec_hash": "3856b0e15574ec0e40d9a943bc5e4468942c9b9f3f9c49582eec8e6237c14078"
+          },
+          "mask_hash": "14301efaa1fc9fcb6da72aa7b118271d385c411f652682e9d589055a913886af",
+          "metrics": {
+            "column_mae": {
+              "0": 132.93545616600605,
+              "1": 6.453915461169722,
+              "2": 6.638999206077223,
+              "3": 0.42959212952312936,
+              "4": 534.7219118644947,
+              "5": 6.75824187053786,
+              "6": 0.15553606482073004,
+              "7": 0.03233938498608556,
+              "8": 0.007594492744817605
+            },
+            "fixed_nmae": 0.33293208634817884,
+            "group_losses": {
+              "columns_0": 0.34270043728220845,
+              "columns_1": 0.6325591402346319,
+              "columns_2": 0.32772702044354346,
+              "columns_3": 0.023857571965316744,
+              "global": 0.33293208634817884,
+              "rows_0": 0.5766629589014994,
+              "rows_1": 0.2179952081392566,
+              "rows_2": 0.3184845534786788,
+              "rows_3": 0.21858562487328048
+            },
+            "mse": 56437.42871038482,
+            "remaining_mae": 127.3198706559257,
+            "remaining_nmae": 0.5543979235225182,
+            "rho": 5.529283821373138,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "c7d2d3b3683c74b6d4cdda5cfb93becc66ee71554c8bd58dae8fb73d564718eb",
+          "prediction_file_hash": "8c7758771e63633e225c0feaaff09e68c062b48c24470093c16dde2907aa87d1",
+          "prediction_hash": "dc0146dc202848763687ddf96140da9fe8e74a00ecba14529fa66892cb046ef8",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_myopic",
+          "status": "completed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 604.0,
+          "decoder": "jar",
+          "decoding_seconds": 7.665899465791881e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "90954ba3fe69bef690a0c6e7db0f91aaac943b6542b791d3eeffd7e8c694c2fe",
+              "asts_manifest": "6be4757f42290725330fe5d9cd0634880b3cae6ef0bf14a0ec8883c0e6e94a1f",
+              "jar": "1e5e23a8c322a9d0da6f9d543beaf020eaaa55e21edb6851c32887959984e79d",
+              "jar_metadata": "a4dc437970cfbb4a6eabce259ec2fd29d879259cda167132e4c93b1edcc0ccaf"
+            },
+            "config_hash": "5c32d0f2a8eec2bc3e30700424a2988e87edc0bfca4fde7e393b19a001ff6ec9",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "week_block_2541",
+            "master_seed": 0,
+            "reference_hash": "55218e1396458e406dc9f7aabf6854e545eba6a5e4df05e4d3a1b4eb174951e7",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "cd6fa27e69b833a45c9dd2ff4c20860ab77939347d9f7334991b614c8bc1f6bc",
+            "task_spec_hash": "3856b0e15574ec0e40d9a943bc5e4468942c9b9f3f9c49582eec8e6237c14078"
+          },
+          "mask_hash": "2edb9a0deb5a61e965aa699b16575b51b54ccb607216c405adf87f3e451b5d0d",
+          "metrics": {
+            "column_mae": {
+              "0": 231.86361071419222,
+              "1": 1.2801069483139007,
+              "2": 5.095179941885751,
+              "3": 0.3288206251393306,
+              "4": 218.70584715748979,
+              "5": 5.654535675093026,
+              "6": 0.12632320193348262,
+              "7": 0.04125435582016247,
+              "8": 0.0051425153885869285
+            },
+            "fixed_nmae": 0.2179811003483547,
+            "group_losses": {
+              "columns_0": 0.23544721478247374,
+              "columns_1": 0.3304940676956416,
+              "columns_2": 0.2720550994236465,
+              "columns_3": 0.025194962274597298,
+              "global": 0.2179811003483547,
+              "rows_0": 0.267194053240867,
+              "rows_1": 0.2579477099732618,
+              "rows_2": 0.16217617528372957,
+              "rows_3": 0.1846064628955604
+            },
+            "mse": 28650.439420286802,
+            "remaining_mae": 85.68385236863772,
+            "remaining_nmae": 0.36298174419241436,
+            "rho": 3.322596940641876,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "51782adae2cee5f119d53ec4b1cb37f7bc0deb048948f08fdbd8fcdff7a84c19",
+          "prediction_file_hash": "1ec985f41dc4c73acff13c00dcef21afeb032a2c812cbdf97fd6dc2a9c79407c",
+          "prediction_hash": "b26f0ad3e77035d7bf1bff360531e1efaab9ea6e1e6a388aa7aad454dda6ad44",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_frozen_order",
+          "status": "completed"
+        }
+      ],
+      "sample_id": "seoul_bike_0006888",
+      "schema": "acquisition-diagnostics-v1",
+      "status": "failed",
+      "task_directory": "/data4/ybwang/jar-diagnostics-20261023/smoke/seoul_bike/63fa1d4538b61b3ae2728c63"
+    },
+    {
+      "dataset": "har",
+      "independent_unit": "2",
+      "master_seed": 0,
+      "paired_contrasts": [
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.0003117738859638314,
+            "mse": -9.793462241903628e-06,
+            "rho": -0.09767324157302437
+          },
+          "right": [
+            "asts",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "random",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.009421568124639824,
+            "mse": -0.0004677017014667681,
+            "rho": -0.03030647352742144
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "asts",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.009733342010603656,
+            "mse": -0.00045790823922486445,
+            "rho": 0.06736676804560293
+          },
+          "right": [
+            "jar_full",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.04146618813634102,
+            "mse": -0.002027602146044959,
+            "rho": -1.5628122607558592
+          },
+          "right": [
+            "jar_myopic",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_full",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": -0.009538562102291516,
+            "mse": -0.0003447803768574392,
+            "rho": -0.5467363238491905
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        },
+        {
+          "diagnostic_groups": [
+            "online"
+          ],
+          "identical_cost": true,
+          "identical_paid_mask": false,
+          "left": [
+            "jar_myopic",
+            "jar"
+          ],
+          "left_minus_right": {
+            "fixed_nmae": 0.03192762603404951,
+            "mse": 0.0016828217691875196,
+            "rho": 1.0160759369066688
+          },
+          "right": [
+            "jar_frozen_order",
+            "jar"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "cache_read_seconds": null,
+          "cost_total": 51.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.004792166000697762,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "abee587adcc8c660a46adad3d56cb7132e06c4e4bcdb609cd76632c2eaaf448f",
+              "asts_manifest": "64050b5af5e334c58649198a8612d6d9de1cf126a862c4d7e73b8a5bdfa16479",
+              "jar": "9e43d58fe8be1e47fb89bf87fd537eb1833803a5e65f8242c7595e5b2fd4ff9b",
+              "jar_metadata": "2ef034ed54e1990338e991c5410f227d19946b2c84e17615c8932c8020d4556e"
+            },
+            "config_hash": "d1975e19df21623f8e5603c52a000aef41b647fca5eefc52d5c7fa761294464f",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "2",
+            "master_seed": 0,
+            "reference_hash": "759a4c88903d7c174cba849a7e7ee7a7a45e4095037a6b6d5d0e7e02abc6ec92",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "fa6c8a6970c70f16e2a188f2aa6a6efbeae4901624e41bb6a6ffb004412bf7ec",
+            "task_spec_hash": "9748c8a421fdc85a112efef8b7e12313b617492f7e4b1a600f39a4f9de231685"
+          },
+          "mask_hash": "2ea348ead8231d486ecbebc304eb23d6cc74a88ee34533e30af562f89134513a",
+          "metrics": {
+            "column_mae": {
+              "0": 0.01591506622417171,
+              "1": 0.010226582068286992,
+              "2": 0.008725769332217932,
+              "3": 0.017808676060878718,
+              "4": 0.025932683777550588,
+              "5": 0.015244194937400948
+            },
+            "fixed_nmae": 0.04309900326610241,
+            "group_losses": {
+              "columns_0": 0.03236169607502362,
+              "columns_1": 0.033585696780004635,
+              "columns_2": 0.06846059732753992,
+              "columns_3": 0.05823863655901799,
+              "global": 0.04309900326610241,
+              "rows_0": 0.03801281333142307,
+              "rows_1": 0.04063235578585953,
+              "rows_2": 0.04519916778702069,
+              "rows_3": 0.048551676160106326
+            },
+            "mse": 0.0007052790457083726,
+            "remaining_mae": 0.026002555123949958,
+            "remaining_nmae": 0.07164509633845595,
+            "rho": 1.0516200610930453,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "071a88a61ce141aec90a0ed9d3cb27f09676ed2906139ce23df1a99ce94b736b",
+          "prediction_file_hash": "a339b93896da57b3ec63e6e272c29b3b404499d99b9969df1a9e36f2258a0c66",
+          "prediction_hash": "50958e4d4afa01211f7ff3eba45056a45bdbe8c26a59b306e216553f1e60d277",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "random",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.1d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_1d()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "random",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 51.0,
+          "decoder": "jar",
+          "decoding_seconds": 0.00512038599117659,
+          "diagnostic_groups": [
+            "crossover"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "abee587adcc8c660a46adad3d56cb7132e06c4e4bcdb609cd76632c2eaaf448f",
+              "asts_manifest": "64050b5af5e334c58649198a8612d6d9de1cf126a862c4d7e73b8a5bdfa16479",
+              "jar": "9e43d58fe8be1e47fb89bf87fd537eb1833803a5e65f8242c7595e5b2fd4ff9b",
+              "jar_metadata": "2ef034ed54e1990338e991c5410f227d19946b2c84e17615c8932c8020d4556e"
+            },
+            "config_hash": "d1975e19df21623f8e5603c52a000aef41b647fca5eefc52d5c7fa761294464f",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "2",
+            "master_seed": 0,
+            "reference_hash": "759a4c88903d7c174cba849a7e7ee7a7a45e4095037a6b6d5d0e7e02abc6ec92",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "fa6c8a6970c70f16e2a188f2aa6a6efbeae4901624e41bb6a6ffb004412bf7ec",
+            "task_spec_hash": "9748c8a421fdc85a112efef8b7e12313b617492f7e4b1a600f39a4f9de231685"
+          },
+          "mask_hash": "9dd207bcbb043e50faa725b1e9d06477231646afda76b4adcbf9fc191ac27372",
+          "metrics": {
+            "column_mae": {
+              "0": 0.015753535171827832,
+              "1": 0.009255799057260004,
+              "2": 0.008537499737876868,
+              "3": 0.01740844620997842,
+              "4": 0.02511664652336946,
+              "5": 0.016459173399846958
+            },
+            "fixed_nmae": 0.042787229380138576,
+            "group_losses": {
+              "columns_0": 0.03092672726355251,
+              "columns_1": 0.03284164608246483,
+              "columns_2": 0.06630631208880469,
+              "columns_3": 0.0628803174999921,
+              "global": 0.042787229380138576,
+              "rows_0": 0.0352167438393918,
+              "rows_1": 0.046617782344626546,
+              "rows_2": 0.04216379030211422,
+              "rows_3": 0.04715060103442175
+            },
+            "mse": 0.0007150725079502762,
+            "remaining_mae": 0.025636322105671912,
+            "remaining_nmae": 0.07112682286568489,
+            "rho": 1.1492933026660697,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "14fe587482a86efa4a2cd09dd4045f7d409abc65444ac2c59e347c2156075418",
+          "prediction_file_hash": "8e6875afb6c39765977709730f3f3ed357d4396f30dd8073bc696f84fb8259b5",
+          "prediction_hash": "2a9adae0c5d92b72ef2d2766faf3be73b164e4add1d80c70475b142f9002ff47",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "asts",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.1d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_1d()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "asts",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 51.0,
+          "decoder": "jar",
+          "decoding_seconds": 5.264198989607394e-05,
+          "diagnostic_groups": [
+            "crossover",
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "abee587adcc8c660a46adad3d56cb7132e06c4e4bcdb609cd76632c2eaaf448f",
+              "asts_manifest": "64050b5af5e334c58649198a8612d6d9de1cf126a862c4d7e73b8a5bdfa16479",
+              "jar": "9e43d58fe8be1e47fb89bf87fd537eb1833803a5e65f8242c7595e5b2fd4ff9b",
+              "jar_metadata": "2ef034ed54e1990338e991c5410f227d19946b2c84e17615c8932c8020d4556e"
+            },
+            "config_hash": "d1975e19df21623f8e5603c52a000aef41b647fca5eefc52d5c7fa761294464f",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "2",
+            "master_seed": 0,
+            "reference_hash": "759a4c88903d7c174cba849a7e7ee7a7a45e4095037a6b6d5d0e7e02abc6ec92",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "fa6c8a6970c70f16e2a188f2aa6a6efbeae4901624e41bb6a6ffb004412bf7ec",
+            "task_spec_hash": "9748c8a421fdc85a112efef8b7e12313b617492f7e4b1a600f39a4f9de231685"
+          },
+          "mask_hash": "189f11bad55a61d01395a2b73a6e4dac9a566b70eb9b42d52b85bf1888ea4979",
+          "metrics": {
+            "column_mae": {
+              "0": 0.019294173142975338,
+              "1": 0.01670495115029702,
+              "2": 0.008426741571718719,
+              "3": 0.019829625200678887,
+              "4": 0.030428994903970937,
+              "5": 0.019390295117111676
+            },
+            "fixed_nmae": 0.05252057139074223,
+            "group_losses": {
+              "columns_0": 0.04472973504465079,
+              "columns_1": 0.035627536119820585,
+              "columns_2": 0.08033056605602437,
+              "columns_3": 0.07407831995948627,
+              "global": 0.05252057139074223,
+              "rows_0": 0.08240989551319469,
+              "rows_1": 0.036295149076745685,
+              "rows_2": 0.046346559571830724,
+              "rows_3": 0.04503068140119784
+            },
+            "mse": 0.0011729807471751407,
+            "remaining_mae": 0.03160513415390548,
+            "remaining_nmae": 0.08730692387032475,
+            "rho": 1.0819265346204667,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "9b690ec960103d812c0139d0b620c239ebc3efed34c4511825c20cda9c426a65",
+          "prediction_file_hash": "6c9b1e9c156a0aec3182d0e6ad04f0bbe48a8607c21b2577f351dff54900b781",
+          "prediction_hash": "1159490bd49c4ce4ba6ee1af21717c1c3d8b2cd43afc495db7510260e9b5a5c4",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_full",
+          "status": "completed"
+        },
+        {
+          "decoder": "inla",
+          "error": "RuntimeError: R-INLA failed: Warning message:\npackage \u2018INLA\u2019 was built under R version 4.6.1 \nWarning message:\n`inla.mesh.1d()` was deprecated in INLA 23.08.18.\n\u2139 Please use `fmesher::fm_mesh_1d()` instead.\n\u2139 For more information, see\n  https://inlabru-org.github.io/fmesher/articles/inla_conversion.html\n\u2139 To silence these deprecation messages in old legacy code, set\n  `inla.setOption(fmesher.evolution.warn = FALSE)`.\n\u2139 To ensure visibility of these messages in package tests, also set\n  `inla.setOption(fmesher.evolution.verbosity = 'warn')`. \n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\n/data4/ltfeng/qmix/r-env/lib/R/library/INLA/bin/linux/64bit/inla.mkl: error while loading shared libraries: libpardiso8.so: cannot open shared object file: No such file or directory\nError in inla.core.safe(formula = formula, family = family, contrasts = contrasts,  : \n  The inla-program exited with an error. Unless you interupted it yourself, please rerun with verbose=TRUE and check the output carefully.\n  If this does not help, please contact the developers at <help@r-inla.org>.\nThe inla program failed and the maximum number of tries has been reached.\nCalls: inla -> inla.core.safe\nExecution halted\n",
+          "selector": "jar_full",
+          "stage": "decoding",
+          "status": "failed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 51.0,
+          "decoder": "jar",
+          "decoding_seconds": 5.639297887682915e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "abee587adcc8c660a46adad3d56cb7132e06c4e4bcdb609cd76632c2eaaf448f",
+              "asts_manifest": "64050b5af5e334c58649198a8612d6d9de1cf126a862c4d7e73b8a5bdfa16479",
+              "jar": "9e43d58fe8be1e47fb89bf87fd537eb1833803a5e65f8242c7595e5b2fd4ff9b",
+              "jar_metadata": "2ef034ed54e1990338e991c5410f227d19946b2c84e17615c8932c8020d4556e"
+            },
+            "config_hash": "d1975e19df21623f8e5603c52a000aef41b647fca5eefc52d5c7fa761294464f",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "2",
+            "master_seed": 0,
+            "reference_hash": "759a4c88903d7c174cba849a7e7ee7a7a45e4095037a6b6d5d0e7e02abc6ec92",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "fa6c8a6970c70f16e2a188f2aa6a6efbeae4901624e41bb6a6ffb004412bf7ec",
+            "task_spec_hash": "9748c8a421fdc85a112efef8b7e12313b617492f7e4b1a600f39a4f9de231685"
+          },
+          "mask_hash": "7764b590c5bdaa35cec149f51ce24690190a541c9d589e3e42abdeeb30871d53",
+          "metrics": {
+            "column_mae": {
+              "0": 0.041993242380912205,
+              "1": 0.04575048209712315,
+              "2": 0.020652400546908686,
+              "3": 0.04311737443259994,
+              "4": 0.031511169339213975,
+              "5": 0.026364212245612032
+            },
+            "fixed_nmae": 0.09398675952708326,
+            "group_losses": {
+              "columns_0": 0.10934057146587162,
+              "columns_1": 0.08066531794055037,
+              "columns_2": 0.08318743613105557,
+              "columns_3": 0.10072134221860002,
+              "global": 0.09398675952708326,
+              "rows_0": 0.2080873500713343,
+              "rows_1": 0.020609379608166657,
+              "rows_2": 0.0730162521776383,
+              "rows_3": 0.07423405625119377
+            },
+            "mse": 0.0032005828932200994,
+            "remaining_mae": 0.0580125038385787,
+            "remaining_nmae": 0.1562377301229436,
+            "rho": 2.644738795376326,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "355cf2e4be3a6af2ad142c1ea2b9b462c1307240bb1659b260deb15485100330",
+          "prediction_file_hash": "af34159aa3391141629c2113660bfce8fcfc05e1d622a9dc39c5bbe5055def4c",
+          "prediction_hash": "db1771b3164fdb5dec0e408d7b2d34b44d3d57a7ec73f048dcfaee30d879be38",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_myopic",
+          "status": "completed"
+        },
+        {
+          "cache_read_seconds": null,
+          "cost_total": 51.0,
+          "decoder": "jar",
+          "decoding_seconds": 5.450297612696886e-05,
+          "diagnostic_groups": [
+            "online"
+          ],
+          "evaluation": "offline_only",
+          "experimental_scope": "diagnostic_decoder_crossover_not_retrained_effect_model",
+          "identity": {
+            "checkpoint_hashes": {
+              "asts": "abee587adcc8c660a46adad3d56cb7132e06c4e4bcdb609cd76632c2eaaf448f",
+              "asts_manifest": "64050b5af5e334c58649198a8612d6d9de1cf126a862c4d7e73b8a5bdfa16479",
+              "jar": "9e43d58fe8be1e47fb89bf87fd537eb1833803a5e65f8242c7595e5b2fd4ff9b",
+              "jar_metadata": "2ef034ed54e1990338e991c5410f227d19946b2c84e17615c8932c8020d4556e"
+            },
+            "config_hash": "d1975e19df21623f8e5603c52a000aef41b647fca5eefc52d5c7fa761294464f",
+            "device": "cuda",
+            "groups": [
+              "crossover",
+              "online"
+            ],
+            "independent_unit": "2",
+            "master_seed": 0,
+            "reference_hash": "759a4c88903d7c174cba849a7e7ee7a7a45e4095037a6b6d5d0e7e02abc6ec92",
+            "schema": "acquisition-diagnostics-v1",
+            "source": {
+              "code_hash": "948123c8f5a2307ad4f71942897eee73afed316b9ec63a30fd45b4ccb924be30",
+              "source_commit": "3500035e21c2cef3be51494371f9d6cb95de61ce"
+            },
+            "task_hash": "fa6c8a6970c70f16e2a188f2aa6a6efbeae4901624e41bb6a6ffb004412bf7ec",
+            "task_spec_hash": "9748c8a421fdc85a112efef8b7e12313b617492f7e4b1a600f39a4f9de231685"
+          },
+          "mask_hash": "d9179cec8ec1d4c0d6bdc1fdc36082de306b8e7e1dadad103033628ee589535b",
+          "metrics": {
+            "column_mae": {
+              "0": 0.02038525149892921,
+              "1": 0.021281793552276537,
+              "2": 0.011191227494894812,
+              "3": 0.026507968112154914,
+              "4": 0.03257308053267184,
+              "5": 0.02290958435739783
+            },
+            "fixed_nmae": 0.06205913349303375,
+            "group_losses": {
+              "columns_0": 0.05189483733102107,
+              "columns_1": 0.047525483565933065,
+              "columns_2": 0.08599081256661989,
+              "columns_3": 0.08752334659767436,
+              "global": 0.06205913349303375,
+              "rows_0": 0.0690296546543968,
+              "rows_1": 0.062245360840041564,
+              "rows_2": 0.041768666416446804,
+              "rows_3": 0.07519285206124986
+            },
+            "mse": 0.0015177611240325798,
+            "remaining_mae": 0.0373607357363325,
+            "remaining_nmae": 0.10316323489751066,
+            "rho": 1.6286628584696572,
+            "true_quality_pass": false
+          },
+          "paid_state_hash": "99837bd9934bbe69b2761f7a1839a418088c40b7963e0913d886e51ce8260bc0",
+          "prediction_file_hash": "7162abe3a1566d775fe0d2b13a23bd4ea810f52ddb524236f98cea63e7ea0794",
+          "prediction_hash": "a16dd192cb24a47dbeb1a78f484f62351f590a750ba0ad08ab58c0aa95863adf",
+          "reused_from": null,
+          "runtime_scope": "diagnostic_only_not_a_runtime_benchmark",
+          "schema": "acquisition-diagnostics-v1",
+          "selector": "jar_frozen_order",
+          "status": "completed"
+        }
+      ],
+      "sample_id": "har_07360",
+      "schema": "acquisition-diagnostics-v1",
+      "status": "failed",
+      "task_directory": "/data4/ybwang/jar-diagnostics-20261023/smoke/har/86cbd9e40ba7a15666926a77"
+    }
+  ],
+  "schema": "acquisition-diagnostics-v1"
+}

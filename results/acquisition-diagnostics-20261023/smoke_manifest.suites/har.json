@@ -1,0 +1,148 @@
+{
+  "budget_fraction": 0.4,
+  "budget_fractions": [
+    0.4
+  ],
+  "candidates": {
+    "count": 16,
+    "max_regenerations": 1,
+    "observation_tolerance": 3.0
+  },
+  "cost_model": "unit",
+  "cost_ratio": 1.0,
+  "data_layout": "current",
+  "data_release": "source-completion-20261020",
+  "data_root": "/data4/ltfeng/collection-20261021/datasets",
+  "datasets": [
+    "har"
+  ],
+  "device": "cpu",
+  "diagnostic_inla": {
+    "inla_threads": 2,
+    "inla_timeout": 600
+  },
+  "environment_paths": {
+    "shared": "/data4/ltfeng/qmix/venv/bin/python"
+  },
+  "evaluation_scope": "diagnostic_smoke",
+  "evaluation_time_policy": {
+    "asts_inla_seconds": null,
+    "schema": "collectbench-evaluation-time-policy-v1",
+    "task_seconds_by_method": {
+      "asts": null,
+      "sgp_aipp": null
+    }
+  },
+  "execution": {
+    "memory_mb": 16384,
+    "preserve_failure_runs": true,
+    "prohibit_test_feedback": true,
+    "task_seconds": 180,
+    "training_seconds": 3600
+  },
+  "groups": {
+    "column_groups": 4,
+    "columns": true,
+    "minimum_size": 1,
+    "time_segments": 4
+  },
+  "initial_fraction": 0.0,
+  "loss": "nmae",
+  "manifest_name": "run_manifest.json",
+  "master_seeds": [
+    0
+  ],
+  "measurement_kind": "measured",
+  "methods": [
+    "joint_acquisition"
+  ],
+  "minimum_threshold": "1e-06",
+  "mode": "fixed_budget",
+  "native_stages": [
+    0.2,
+    0.4
+  ],
+  "native_training_rates": [
+    0.2,
+    0.4
+  ],
+  "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/har",
+  "policy": {
+    "action_limit": 3,
+    "batch_fraction": 0.1,
+    "batch_size": 4,
+    "cost_weight": 1.0,
+    "exploration_slot": true,
+    "impact_chunk_size": 512,
+    "lookahead_depth": 2,
+    "max_plan_evaluations": 4096,
+    "outcome_samples": 2
+  },
+  "protocol": "quality-acquisition-v1",
+  "quality_level": "medium",
+  "quality_levels": [
+    "medium"
+  ],
+  "queries": {
+    "har": [
+      {
+        "column": 0,
+        "group": "global",
+        "op": "AVG"
+      },
+      {
+        "column": 0,
+        "group": "rows_0",
+        "op": "SUM"
+      },
+      {
+        "column": 0,
+        "group": "global",
+        "op": "COUNT",
+        "threshold": 0.0
+      }
+    ]
+  },
+  "reconstructors": [
+    "joint"
+  ],
+  "record_limit": null,
+  "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+  "scope_revision": "fastcore40-seven-s0-r11",
+  "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+  "split": "test",
+  "strict": false,
+  "threshold_reference": "interpolation",
+  "tolerance": 1.0,
+  "training_grid": [
+    {
+      "actions_per_state": 4,
+      "episodes_per_epoch": 64,
+      "epochs": 40,
+      "hidden": 64,
+      "history_fraction": 1.0,
+      "image_bins": 16,
+      "impact_weight": 1.0,
+      "learning_rate": 0.001,
+      "max_history_records": 24,
+      "max_train_units": 256,
+      "minimum_noise": 0.05,
+      "on_policy_steps": 3,
+      "rank": 8,
+      "time_bins": 64,
+      "torch_threads": 1,
+      "training_cost_model": "independent",
+      "training_cost_ratio": 4.0
+    }
+  ],
+  "tuning_records": 8,
+  "verifier": {
+    "allocation": "round_robin",
+    "alpha": 0.05,
+    "budget_share": 1.0,
+    "design": "sequential",
+    "enabled": true,
+    "max_draws": 512,
+    "on_unsupported_loss": "estimated_only"
+  }
+}
