@@ -81,3 +81,37 @@ def record_external_failure(spec, error, status="invalid_run",elapsed=None):
     (directory/"error.log").write_text(str(error), encoding="utf-8")
     atomic_json(directory/"run.json", row)
     return row
+
+
+def record_training_failure(spec):
+    """A registered evaluation that could not start; no prediction or metric."""
+    from .data import SparseDataset, build_task
+    from .utils import array_hash
+    source = SparseDataset(spec["dataset"], spec["split"], spec["data_root"], spec["layout"])
+    task, _, provenance = build_task(source, spec["sample_id"], spec["thresholds"],
+                                     spec["config"], spec["identity"]["master_seed"])
+    cfg = spec["config"]
+    directory = Path(spec["directory"]); directory.mkdir(parents=True, exist_ok=True)
+    summary = dict(spec["identity"], dataset=task.dataset, task_id=task.task_id, method=spec["method"],
+        implementation_label="reference-core direct-observation port; training unavailable",
+        task_hash=task.hash, data_release=task.dataset_release, protocol_version=task.protocol_version,
+        target_hash=array_hash(task.target_ids), unit_map_hash=array_hash(task.unit_of_entry),
+        group_hash=task.quality_contract.hash, thresholds={g.name:g.epsilon for g in task.quality_contract.groups},
+        normalization_hash=task.public_metadata.get("normalization_hash"),
+        cost_model=task.public_metadata.get("cost_model"), budget_cap=task.budget_cap, cost_full=task.cost_full,
+        alpha=task.quality_contract.alpha, loss_assumptions=dict(loss=task.quality_contract.loss,bounds=task.bounds),
+        measurement_kind="not-executed-training-failure", mode=cfg["mode"],
+        contract_scope="grouped" if len(task.quality_contract.groups)>1 else "global",
+        reconstructor=cfg["reconstructor"], variant_id=cfg.get("variant_id","base"),loss=task.quality_contract.loss,
+        independent_unit=provenance["independent_unit"],evaluation_scope=cfg.get("evaluation_scope","formal_test"),
+        sample_panel=cfg.get("sample_manifest"),quality_level=cfg["quality_level"],budget_fraction=cfg["budget_fraction"],
+        target_entries=task.n_entries)
+    atomic_json(directory/"task_summary.json",summary)
+    atomic_json(directory/"execution_spec.json",spec)
+    atomic_json(directory/"source_record.json",provenance)
+    atomic_json(directory/"training_failure.json",spec["training_failure"])
+    row=record_external_failure(spec,json.dumps(spec["training_failure"],sort_keys=True),"training_failed",0.)
+    row.update(failure_phase="offline_training",execution_started=False,
+               training_failure_evidence=spec["training_failure"],true_quality_pass=False)
+    atomic_json(directory/"run.json",row)
+    return row

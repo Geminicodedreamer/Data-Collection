@@ -9,7 +9,7 @@ from .data import DATASETS
 def merge(base, overlay):
     result = deepcopy(base)
     for key, value in overlay.items():
-        result[key] = merge(result[key], value) if key in result and isinstance(result[key], dict) and isinstance(value, dict) else deepcopy(value)
+        result[key] = merge(result[key], value) if key in result and isinstance(result[key], dict) and isinstance(value, dict) and value else deepcopy(value)
     return result
 
 def load_suite(path, _seen=None):
@@ -49,6 +49,8 @@ def set_dotted(mapping, key, value):
     target[pieces[-1]] = value
 
 def variants(config):
+    if config.get("_resolved_variant"):
+        return [deepcopy(config)]
     scans = config.get("scans", {})
     grid = config.get("cartesian_grid", {})
     base = deepcopy(config)
@@ -74,7 +76,7 @@ def variants(config):
                     item["scan"] = dict(parameter=name, value=value)
                     result.append(item)
     for overlay in config.get("joint_configs", []):
-        variant = merge(base, overlay); variant["variant_id"] = digest(overlay)[:12]
+        variant = merge(base, overlay); variant["variant_id"] = digest(overlay)[:12]; variant["joint_intervention"] = deepcopy(overlay)
         result.append(variant)
     return result
 

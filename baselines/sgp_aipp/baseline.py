@@ -36,14 +36,26 @@ class SGPAIPP:
                 y = tile.reference[valid, feature:feature+1].astype(np.float64)
                 if len(x) < 2:
                     continue
+                amplitude_before = float(self.kernels[feature]._free_amplitude.numpy()) if self.config["kernel"]=="attentive" else None
+                previous_noise = self.noises[feature]
+                initial_noise = engine.noise_for_new_likelihood(previous_noise)
                 losses, noise, kernel = engine.get_model_params(x, y,
-                    kernel=self.kernels[feature], noise_variance=self.noises[feature],
+                    kernel=self.kernels[feature], noise_variance=initial_noise,
                     max_steps=self.config["gp_fit_steps"],
                     num_inducing_pts=min(self.config["inducing_points"], len(x)),
                     verbose=False)
+                loss = float(np.ravel(losses)[-1])
+                if not np.isfinite(loss):
+                    raise FloatingPointError("Non-finite SGP prior training loss")
                 self.kernels[feature], self.noises[feature] = kernel, float(noise)
                 history.append(dict(field=field, feature=feature, samples=len(x),
-                    stage="reference_gpflow_prior_fit", loss=float(np.ravel(losses)[-1])))
+                    stage="reference_gpflow_prior_fit", loss=loss,
+                    previous_noise=float(previous_noise), initial_noise=initial_noise,
+                    noise_boundary_roundtrip=bool(initial_noise != previous_noise),
+                    amplitude_before=amplitude_before,
+                    amplitude_after=float(kernel._free_amplitude.numpy()) if self.config["kernel"]=="attentive" else None,
+                    attention_normalization="log_softplus_scaled_l2" if self.config["kernel"]=="attentive" else "reference",
+                    amplitude_parameterization="softplus_positive" if self.config["kernel"]=="attentive" else "reference"))
         if not history:
             raise ValueError("No valid training fields")
         return history
@@ -58,7 +70,7 @@ class SGPAIPP:
         coordinates = problem.coordinates.astype(np.float64)
         num_inducing = min(self.config["inducing_points"], len(candidates))
         online = [engine.init_osgpr(coordinates[candidates], num_inducing=num_inducing,
-            kernel=deepcopy(kernel), noise_variance=noise, ndim=1)
+            kernel=deepcopy(kernel), noise_variance=engine.noise_for_new_likelihood(noise), ndim=1)
             for kernel, noise in zip(self.kernels, self.noises)]
         selected, traces = [], []
         distance = 0.
@@ -127,7 +139,7 @@ class SGPAIPP:
     def save(self, path):
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(dict(format_version=2, method=self.name,
+        path.write_text(json.dumps(dict(format_version=3, method=self.name,
             layout=self.layout.as_dict(), config=self.config,
             kernels=[engine.kernel_state(kernel) for kernel in self.kernels], noises=self.noises),
             indent=2), encoding="utf-8")
@@ -135,7 +147,7 @@ class SGPAIPP:
     @classmethod
     def load(cls, path, device="cpu"):
         state = json.loads(Path(path).read_text(encoding="utf-8"))
-        if state.get("method") != cls.name or state.get("format_version") != 2:
+        if state.get("method") != cls.name or state.get("format_version") not in (2, 3):
             raise ValueError("Checkpoint method/format mismatch; refit the full-core implementation")
         instance = cls(Layout.from_dict(state["layout"]), state["config"], device)
         instance.kernels = [engine.restore_kernel(instance.config, values) for values in state["kernels"]]

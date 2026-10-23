@@ -81,7 +81,7 @@ def execute(request):
                    alpha=task.quality_contract.alpha, loss_assumptions=dict(loss=task.quality_contract.loss, bounds=task.bounds),
                    measurement_kind=config.get("measurement_kind", "measured"), mode=config.get("mode"),contract_scope="grouped" if len(task.quality_contract.groups)>1 else "global",
                    reconstructor=config.get("reconstructor","finite"),variant_id=config.get("variant_id","base"),loss=task.quality_contract.loss, independent_unit=provenance["independent_unit"],
-                   quality_level=config.get("quality_level"), budget_fraction=config.get("budget_fraction",task.budget_cap/task.cost_full))
+                   evaluation_scope=config.get("evaluation_scope","formal_test"),sample_panel=config.get("sample_manifest"),quality_level=config.get("quality_level"), budget_fraction=config.get("budget_fraction",task.budget_cap/task.cost_full))
     atomic_json(directory/"task_summary.json", summary)
     atomic_json(directory/"execution_spec.json", spec)
     atomic_json(directory/"source_record.json",provenance)

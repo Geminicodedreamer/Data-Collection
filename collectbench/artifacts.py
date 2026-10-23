@@ -10,7 +10,7 @@ from .traces import EventLog
 
 SCHEMA = "collectbench-run-v1"
 MEASURED = ("measured", "synthetic-instance-measured")
-TERMINAL = ("quality_estimated", "certified", "fully_observed", "budget_exhausted", "model_mismatch", "timeout", "numerical_error", "invalid_run")
+TERMINAL = ("quality_estimated", "certified", "fully_observed", "budget_exhausted", "model_mismatch", "timeout", "numerical_error", "invalid_run", "training_failed")
 
 REQUIRED = ("run_id", "task_id", "method", "implementation_label", "source_commit", "code_hash", "data_hash", "data_release", "protocol_version", "config_hash", "environment_id", "master_seed", "train_seed", "policy_seed", "audit_seed", "checkpoint_hash", "candidate_generator", "candidate_count", "target_hash", "unit_map_hash", "group_hash", "thresholds", "normalization_hash", "cost_model", "budget_cap", "loss_assumptions", "alpha", "cost_initial", "cost_acquisition", "cost_audit", "cost_total", "cost_full", "unique_units", "returned_entries", "offline_training_seconds", "stop_status", "stop_reason", "prediction_hash", "model_version", "certificate_version", "acquisition_rounds", "audit_draws", "planner_seconds", "reconstruction_seconds", "audit_seconds", "end_to_end_seconds", "peak_memory", "timeout", "oom", "solver_status", "budget_remaining", "failure_phase", "error_log_path")
 
@@ -18,7 +18,9 @@ def validate_run(directory, expected=None):
     directory = Path(directory)
     row = read_json(directory/"run.json")
     missing = set(REQUIRED)-set(row)
-    if missing or row.get("schema") != SCHEMA or row.get("measurement_kind") not in MEASURED:
+    registered_training_failure=(row.get("stop_status")=="training_failed" and
+        row.get("measurement_kind")=="not-executed-training-failure" and row.get("execution_started") is False)
+    if missing or row.get("schema") != SCHEMA or (row.get("measurement_kind") not in MEASURED and not registered_training_failure):
         raise ValueError(f"Incomplete or unmeasured run {directory}: {sorted(missing)}")
     if row["stop_status"] not in TERMINAL:
         raise ValueError("Run has no legal terminal state")
@@ -122,17 +124,19 @@ def aggregate(manifest_path, output=None):
         item=dict(zip(comparison_fields,key))
         evaluated=[r for r in group if r.get("fixed_nmae") is not None]
         rho_values=[r["rho"] for r in group if r.get("rho") is not None]
-        item.update(metric_coverage=len(evaluated)/len(group),
+        executed=[r for r in group if r["measurement_kind"] in MEASURED]
+        item.update(executed_tasks=len(executed),training_failed_tasks=len(group)-len(executed),
+                    metric_coverage=len(evaluated)/len(group),
                     mean_fixed_nmae=float(np.mean([r["fixed_nmae"] for r in evaluated])) if evaluated else None,
                     entry_weighted_fixed_nmae=sum(r["fixed_nmae"]*r["target_entries"] for r in evaluated)/sum(r["target_entries"] for r in evaluated) if evaluated else None,
                     mean_rho=float(np.mean(rho_values)) if rho_values else None,
                     p90_rho=float(np.quantile(rho_values,.9)) if rho_values else None,
-                    tasks=len(group),mean_total_cost=float(np.mean([r["cost_total"] for r in group])),
-                    mean_normalized_cost=float(np.mean([r["cost_total"]/r["cost_full"] for r in group])),
+                    tasks=len(group),mean_total_cost=float(np.mean([r["cost_total"] for r in executed])) if executed else None,
+                    mean_normalized_cost=float(np.mean([r["cost_total"]/r["cost_full"] for r in executed])) if executed else None,
                     success_rate=len(success)/len(group),
                     certification_rate=sum(r["stop_status"]=="certified" for r in group)/len(group),
                     false_delivery_rate=sum(not r.get("true_quality_pass",False) for r in delivered)/len(group),
-                    failed_spend=float(np.mean([r["cost_total"] if r["run_id"] not in success_ids else 0. for r in group])),
+                    failed_spend=float(np.mean([r["cost_total"] if r["run_id"] not in success_ids else 0. for r in executed])) if executed else None,
                     successful_cost_median=float(np.median([r["cost_total"] for r in success])) if success else None,
                     successful_cost_p90=float(np.quantile([r["cost_total"] for r in success],.9)) if success else None)
         summary.append(item)
@@ -141,7 +145,7 @@ def aggregate(manifest_path, output=None):
         key=tuple(item.get(k) for k in comparison_fields)
         group=cells[key]
         success_ci=cluster_interval(group,lambda r:float(r.get("true_quality_pass",False) and r["stop_status"] in ("quality_estimated","certified","fully_observed")))
-        cost_ci=cluster_interval(group,lambda r:r["cost_total"]/r["cost_full"])
+        cost_ci=cluster_interval(group,lambda r:r["cost_total"]/r["cost_full"] if r["measurement_kind"] in MEASURED else None)
         item.update(success_interval=success_ci["interval"],cost_interval=cost_ci["interval"],
                     independent_clusters=success_ci["clusters"],interval_interpretation=success_ci["interpretation"])
     write_csv(output/"summary.csv",summary)
@@ -151,8 +155,9 @@ def aggregate(manifest_path, output=None):
     macro_rows=[]
     for key,group in macro.items():
         item=dict(zip(macro_fields,key))
+        costs=[x["mean_normalized_cost"] for x in group if x["mean_normalized_cost"] is not None]
         item.update(datasets=len(group),success_rate=float(np.mean([x["success_rate"] for x in group])),
-                    mean_normalized_cost=float(np.mean([x["mean_normalized_cost"] for x in group])))
+                    mean_normalized_cost=float(np.mean(costs)) if costs else None)
         macro_rows.append(item)
     write_csv(output/"macro_summary.csv",macro_rows)
     curves=[]
@@ -223,7 +228,7 @@ def export_tex(manifest_path, output):
     aggregate_dir = aggregate(manifest_path)
     output = Path(output); output.mkdir(parents=True, exist_ok=True)
     import shutil
-    for name in ("delivery_curves.csv", "summary.csv", "macro_summary.csv", "trajectories.csv", "metrics.csv", "queries.csv", "exact_comparisons.csv", "paired_effects.csv", "common_success_ratios.csv"):
+    for name in ("delivery_curves.csv", "summary.csv", "macro_summary.csv", "trajectories.csv", "metrics.csv", "queries.csv", "exact_comparisons.csv", "paired_effects.csv", "common_success_ratios.csv", "failures.csv"):
         shutil.copy2(aggregate_dir/name, output/name)
     style = Path(__file__).resolve().parents[1]/"experiments/collection/figures/styles.tex"
     shutil.copy2(style, output/"styles.tex")

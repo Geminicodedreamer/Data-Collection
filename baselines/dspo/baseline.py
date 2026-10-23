@@ -4,6 +4,7 @@ Restores the reference MLP branch's multi-epoch inner training and location
 updates. Official train records are divided into disjoint inner/outer folds.
 Official test values are never used to learn a location.
 """
+from collections import Counter
 from copy import deepcopy
 import numpy as np
 import torch
@@ -35,6 +36,7 @@ class DSPO(TorchBaseline):
                     tile.reference[valid, feature:feature+1], positions)
                 readings[:k, feature] = values[:, 0]
                 derivative[:k, feature] = gradients[:, 0]
+        self.rbffd_order_counts.update(interpolator.effective_orders)
         return torch.as_tensor(readings, device=self.device), torch.as_tensor(derivative, device=self.device)
 
     def loss(self, tile, readings):
@@ -46,6 +48,7 @@ class DSPO(TorchBaseline):
     def fit(self, training_factory, outer_factory=None):
         if outer_factory is None:
             raise ValueError("DSPO requires disjoint training folds")
+        self.rbffd_order_counts = Counter()
         history, best, best_state, worse = [], float("inf"), None, 0
         location_optimizer = torch.optim.Adam([self.model.positions], lr=self.config["placement_lr"])
         for outer in range(self.config["placement_iterations"]):
@@ -113,6 +116,8 @@ class DSPO(TorchBaseline):
                 worse = 0
         self.model.load_state_dict(best_state)
         self.model.eval()
+        history.append(dict(stage="rbffd_stencil_geometry", configured_order=self.config["rbf_order"],
+                            effective_order_counts=dict(self.rbffd_order_counts)))
         return history
 
     @torch.no_grad()

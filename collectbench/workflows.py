@@ -9,7 +9,7 @@ import numpy as np
 from .config import load_suite, variants, protocol_hash, frozen_protocol, merge
 from .data import DATASETS, SparseDataset, default_data_root, build_task, preflight_dataset
 from .utils import ROOT, atomic_json, read_json, file_hash, digest, source_identity, seed_for, environment
-from .execution import WorkerClient, record_external_failure
+from .execution import WorkerClient, record_external_failure, record_training_failure
 from .oracle import ObservationOracle
 from .quality import evaluate, deliver
 from .artifacts import validate_run
@@ -44,7 +44,7 @@ def preflight(suite, data_root=None, full_hashes=True):
 
 def _client(suite, method, out, pool):
     python = suite.get("environment_paths", {}).get(method, sys.executable)
-    key = str(Path(python).resolve())
+    key = str(Path(python).absolute())
     if key not in pool:
         logs = out/"logs"; logs.mkdir(exist_ok=True)
         client = WorkerClient(python, logs/(digest(key)[:12]+".log"),device=suite.get("device","cpu"))
@@ -87,6 +87,7 @@ def train(suite, data_root=None):
                         request = dict(command="train", dataset=dataset, data_root=str(root),
                                        layout=suite.get("data_layout", "current"), data_hash=training_data_hash, training_source=training_source_version,deterministic_training=deterministic, model_config=parameters,
                                        train_seed=train_seed, output=str(path))
+                        print(f"TRAIN dataset={dataset} kind={kind} seed={master} config={config_hash[:12]}",flush=True)
                         try:
                             result = worker.call(request, suite.get("execution", {}).get("training_seconds", 86400.))
                             catalog["entries"].append(dict(dataset=dataset, kind=kind, master_seed=master,
@@ -111,6 +112,7 @@ def train(suite, data_root=None):
                         request = dict(command="train_native", method=method, dataset=dataset, data_root=str(root),layout=suite.get("data_layout","current"),
                                        config=parameters, data_hash=training_data_hash, training_source=training_source_version, output=str(path), limit=suite.get("native_training_limit"),
                                        tile_shape=suite.get("native_tile_shapes", {}).get(dataset), max_fields=suite.get("native_max_fields"), device=suite.get("device", "cpu"))
+                        print(f"TRAIN_NATIVE dataset={dataset} method={method} seed={master} rate={rate}",flush=True)
                         try:
                             result = worker.call(request, suite.get("execution", {}).get("training_seconds", 86400.))
                             catalog["entries"].append(dict(dataset=dataset, kind=method, master_seed=master, rate=rate,
@@ -125,20 +127,23 @@ def train(suite, data_root=None):
 
 def reference_reconstruction(task, state, kind="interpolation",prior=None):
     prediction = task.means.copy() if prior is None else np.array(prior,float,copy=True)
-    if kind=="mean" or not state.mask.any(): return deliver(prediction,state,task)
+    observed=state.mask
+    if kind=="mean" or not observed.any(): return deliver(prediction,state,task)
     if len(task.shape)==3:
         from scipy.spatial import cKDTree
         bought = np.flatnonzero(state.purchased)
         if len(bought):
-            nearest = cKDTree(task.coordinates[bought]).query(task.coordinates)[1]
+            nearest_bought=bought[cKDTree(task.coordinates[bought]).query(task.coordinates)[1]]
             for col in np.unique(task.columns):
-                ids = np.flatnonzero(task.columns==col)
-                by_unit = {int(task.unit_of_entry[i]):state.values[i] for i in ids if state.mask[i]}
-                for i in ids: prediction[i] = by_unit[int(bought[int(nearest[task.unit_of_entry[i]])])]
+                ids=np.flatnonzero(task.columns==col)
+                known=ids[observed[ids]]
+                by_unit=np.full(task.n_units,np.nan)
+                by_unit[task.unit_of_entry[known]]=state.values[known]
+                prediction[ids]=by_unit[nearest_bought[task.unit_of_entry[ids]]]
     else:
         row = np.unravel_index(task.target_ids, task.shape)[0]
         for col in np.unique(task.columns):
-            ids = np.flatnonzero(task.columns==col); known = ids[state.mask[ids]]
+            ids = np.flatnonzero(task.columns==col); known = ids[observed[ids]]
             if len(known): prediction[ids] = np.interp(row[ids],row[known],state.values[known])
     return deliver(prediction,state,task)
 
@@ -166,8 +171,11 @@ def tune(suite, freeze_output, data_root=None):
                 task, reference, _ = build_task(source,record["sample_id"],1.,cfg,tuning_seed)
                 oracle = ObservationOracle(task,reference)
                 order = np.random.default_rng(seed_for(tuning_seed,task.task_id,"reference")).permutation(task.n_units)
+                chosen=[]; remaining=oracle.remaining_budget
                 for u in order:
-                    if task.unit_costs[u] <= oracle.remaining_budget+1e-9: oracle.acquire(np.array([u]),"acquisition")
+                    if task.unit_costs[u] <= remaining+1e-9:
+                        chosen.append(int(u)); remaining-=task.unit_costs[u]
+                if chosen: oracle.acquire(np.asarray(chosen,dtype=int),"acquisition")
                 state = oracle.state()
                 p = reference_reconstruction(task,state,suite.get("threshold_reference","interpolation"))
                 metric = evaluate(p,reference,task,state)
@@ -198,7 +206,7 @@ def tune(suite, freeze_output, data_root=None):
     atomic_json(out/"tuning_log.json",dict(schema="collectbench-tuning-log-v1",selection_split="train_nested" if any(x["split"]=="train_nested" for x in selection_sources.values()) else "val",trials=log))
     manifest = dict(schema="collectbench-frozen-protocol-v1",selection_split="train_nested" if any(x["split"]=="train_nested" for x in selection_sources.values()) else "val",protocol=suite["protocol"],
                     selection_sources=selection_sources,
-                    source=source_identity(), thresholds=thresholds,models=selected,master_seeds=suite.get("master_seeds",[0]),
+                    source=source_identity(), thresholds=thresholds,models=selected,training_failures=catalog.get("failures",[]),master_seeds=suite.get("master_seeds",[0]),
                     data_identities={d:SparseDataset(d,None,root,suite.get("data_layout","current")).identity(True) for d in suite["datasets"]},
                     policy=suite.get("policy",{}),candidates=suite.get("candidates",{}),verifier=suite.get("verifier",{}),
                     queries=suite.get("queries",{}),quality_groups=suite.get("groups",{}),
@@ -241,10 +249,10 @@ def run(suite, protocol_path=None, data_root=None, resume=False):
         data_identity_cache={}; source_cache={}
         for variant in variants(suite):
             if variant["mode"]=="exact":
-                for instance in range(int(variant.get("synthetic",{}).get("instances",100))):
+                for instance in range(int(variant.get("synthetic",{}).get("instance_start",0)), int(variant.get("synthetic",{}).get("instance_start",0))+int(variant.get("synthetic",{}).get("instances",100))):
                     for master in variant.get("master_seeds",[0]):
                         instance_seed=seed_for(master,variant.get("variant_id","base"),instance,"instance")
-                        syn=dict(variant.get("synthetic",{})); syn["budget_fraction"]=variant.get("budget_fraction",1.)
+                        syn=dict(variant.get("synthetic",{})); syn.pop("instance_start",None); syn["budget_fraction"]=variant.get("budget_fraction",1.)
                         task,_,tables,prior,_=make_instance(syn,instance_seed)
                         instance_id=digest([syn,instance_seed])
                         hypotheses=range(len(tables)) if variant.get("evaluate_all_hypotheses",False) else [None]
@@ -294,10 +302,15 @@ def run(suite, protocol_path=None, data_root=None, resume=False):
                             if variant.get("scan"):
                                 from .config import set_dotted
                                 set_dotted(cfg,variant["scan"]["parameter"],variant["scan"]["value"])
+                            if variant.get("joint_intervention"):
+                                cfg=merge(cfg,variant["joint_intervention"])
                             cfg.update(resume=resume,quality_level=level,budget_fraction=budget,reconstructor=kind,
                                        frozen_protocol_hash=protocol["protocol_hash"],measurement_kind="measured")
-                            cfg["candidates"]["reconstructor"]=kind
+                            # Native Q outputs use the frozen shared probabilistic stopper.
+                            # "native" labels the decoder, not a historical candidate model.
+                            cfg["candidates"]["reconstructor"]=("probabilistic" if method in NATIVE and variant["mode"]=="fixed_quality" else kind)
                             if method=="global_only": cfg["groups"]=dict(columns=False,time_segments=0)
+                            training_failure=[]
                             if method in NATIVE:
                                 stages=[budget] if variant["mode"]=="fixed_budget" else protocol["declared_native_stage_rule"]
                                 cfg["native_stages"]=stages
@@ -307,7 +320,18 @@ def run(suite, protocol_path=None, data_root=None, resume=False):
                                     if not fallback: raise ValueError("Native endpoint requires a frozen decoder checkpoint")
                                     models=[min(fallback,key=lambda e:abs(e["rate"]-.2))]
                                 elif len(models)!=len(stages):
-                                    raise ValueError(f"Missing frozen native budget checkpoint for {dataset}/{method}")
+                                    missing=set(stages)-{e["rate"] for e in models}
+                                    for rate in sorted(missing):
+                                        failures=[f for f in protocol.get("training_failures",[])
+                                            if f.get("request",{}).get("method")==method
+                                            and f["request"]["dataset"]==dataset
+                                            and f["request"]["config"].get("rate")==rate
+                                            and f["request"]["config"].get("seed")==int(seed_for(master,dataset,method,rate,"train")%(2**31))]
+                                        if not failures:
+                                            raise ValueError(f"Missing frozen native checkpoint without registered training failure: {dataset}/{method}/{rate}")
+                                        training_failure.append(dict(dataset=dataset,method=method,rate=rate,
+                                            errors=[f["error"] for f in failures],evidence_hash=digest(failures)))
+                                    cfg["measurement_kind"]="not-executed-training-failure"
                                 checkpoint=None; native_checkpoints={str(e["rate"]):e["checkpoint"] for e in models}
                                 stopper=[e for e in protocol["models"] if e["dataset"]==dataset and e["kind"]=="probabilistic" and e["master_seed"]==master] if variant["mode"]=="fixed_quality" else []
                                 if variant["mode"]=="fixed_quality" and len(stopper)!=1:
@@ -320,11 +344,12 @@ def run(suite, protocol_path=None, data_root=None, resume=False):
                                     models=[e for e in models if e["metadata"]["training_config"]["history_fraction"]==cfg["model_history_fraction"]]
                                 if len(models)!=1: raise ValueError(f"Missing selected historical model for {dataset}/{kind}/seed {master}")
                                 checkpoint=models[0]["checkpoint"]; native_checkpoints=None; stopper_checkpoint=None; stopper=[]
-                            worker=_client(suite,method if method in NATIVE else "shared",out,pool)
+                            worker=None if training_failure else _client(suite,method if method in NATIVE else "shared",out,pool)
+                            environment_id=("unstarted:"+digest(suite.get("environment_paths",{}).get(method,"unknown"))) if training_failure else worker.ready["environment_id"]
                             identity=_base_identity(master,dataset,record["sample_id"],method,cfg,
-                                     dict(source,data_hash=data_id["data_hash"]),worker.ready["environment_id"],
+                                     dict(source,data_hash=data_id["data_hash"]),environment_id,
                                      digest([e["checkpoint_hash"] for e in models+stopper]),
-                                     sum(e["metadata"]["training_seconds"] for e in models+stopper),models[0]["train_seed"])
+                                     sum(e["metadata"]["training_seconds"] for e in models+stopper),models[0]["train_seed"] if models else None)
                             identity["model_references"]=[dict(checkpoint_hash=e["checkpoint_hash"],dataset=e["dataset"],kind=e["kind"],
                                 training_seconds=e["metadata"]["training_seconds"],environment_id=e["environment_id"],
                                 train_seed=e["train_seed"],deterministic_training=e["metadata"].get("deterministic_training",False)) for e in models+stopper]
@@ -335,6 +360,7 @@ def run(suite, protocol_path=None, data_root=None, resume=False):
                                       config=cfg,identity=identity,checkpoint=checkpoint,native_checkpoints=native_checkpoints,stopper_checkpoint=stopper_checkpoint,
                                       thresholds=({"default":protocol["thresholds"][dataset][level]["global"]} if cfg["groups"]!=protocol["quality_groups"] else protocol["thresholds"][dataset][level]),queries=protocol.get("queries",{}).get(dataset,[]),
                                       directory=str(out/"runs"/identity["run_id"]),data_root=str(root),layout=variant.get("data_layout","current"),device=variant.get("device","cpu"))
+                            if training_failure: spec["training_failure"]=training_failure
                             plan.append((spec,worker))
         plan.sort(key=lambda item:(item[0]["identity"]["environment_id"],item[0]["identity"]["checkpoint_hash"] or "",item[0]["method"],item[0]["sample_id"]))
         for spec,_ in plan:
@@ -352,6 +378,10 @@ def run(suite, protocol_path=None, data_root=None, resume=False):
             if (directory/"run.json").exists():
                 if not resume: raise FileExistsError(f"Run already exists: {directory}")
                 validate_run(directory,dict(run_id=spec["identity"]["run_id"])); continue
+            if spec.get("training_failure"):
+                record_training_failure(spec)
+                print("TRAINING_UNAVAILABLE",spec["dataset"],spec["method"],spec["identity"]["run_id"],flush=True)
+                continue
             call_begin=time.perf_counter()
             try:
                 worker.call(dict(command="run",spec=spec),spec["config"].get("execution",{}).get("task_seconds",3600.)+10.)
