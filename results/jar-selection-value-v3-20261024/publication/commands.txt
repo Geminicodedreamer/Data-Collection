@@ -1,0 +1,15 @@
+Fixed experiment worktree: /data4/ybwang/Data-Collection-selection-v3-20261024
+Results worktree: /data4/ybwang/Data-Collection-selection-results-v3-20261024
+
+Publication worktree command is recorded in provenance/publish-worktree.command.json.
+In the new results worktree:
+git sparse-checkout set results
+GIT_LFS_SKIP_SMUDGE=1 git read-tree -mu HEAD
+
+In the fixed experiment worktree after sourcing scripts/environment.sh:
+/data4/ltfeng/qmix/venv/bin/python artifacts/jar-selection-value-v3/scripts/export_evidence.py
+/data4/ltfeng/qmix/venv/bin/python artifacts/jar-selection-value-v3/scripts/verify_archive.py /data4/ybwang/Data-Collection-selection-results-v3-20261024/results/jar-selection-value-v3-20261024 /data4/ybwang/Data-Collection-selection-v3-20261024/artifacts/jar-selection-value-v3/restore-check
+
+Export copied all generated smoke evidence and logs, excluded only dependency binaries/caches/temp directories, and created raw-evidence.tar.gz. Restore verification passed all member hashes and byte-identical regenerated reports; the known scientific failure remains present.
+
+The original worktree still has the same 14 modified dataset index files. The fixed experiment worktree remains clean at c6c0971d12ea0ac32dd0fe159f6b8b1e036cbd2d. All previous worktrees and result branches were retained.

@@ -1,0 +1,54 @@
+{
+  "archive_integrity": "passed",
+  "restored_member_count": 55,
+  "restored_directory": "/data4/ybwang/Data-Collection-selection-v3-20261024/artifacts/jar-selection-value-v3/restore-check",
+  "verification_recomputed_exactly": true,
+  "reports_recomputed_byte_identically": [
+    "MATCHED_STATE_REPORT.md",
+    "REPORT.md",
+    "issues.csv",
+    "matched_state_source_means.csv",
+    "matched_state_summary.json",
+    "paired_vs_random.csv",
+    "source_means.csv",
+    "summary.json"
+  ],
+  "original_scientific_status": "verified_with_failed_runs",
+  "expected_failure_preserved": true,
+  "note": "The archive is intact and all available metrics/reports recompute. Exit 1 is expected because the original probe task failed; this does not turn the smoke gate into a pass.",
+  "commands": [
+    {
+      "label": "restored-verify",
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "collectbench.selection_value_diagnostics",
+        "--verify-only",
+        "--output",
+        "/data4/ybwang/Data-Collection-selection-v3-20261024/artifacts/jar-selection-value-v3/restore-check/smoke"
+      ],
+      "cwd": "/data4/ybwang/Data-Collection-selection-v3-20261024",
+      "started_at": "2026-10-23T23:23:45.855001+00:00",
+      "elapsed_seconds": 0.31153285200707614,
+      "exitcode": 1
+    },
+    {
+      "label": "restored-report",
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "collectbench.selection_value_report",
+        "--results",
+        "/data4/ybwang/Data-Collection-selection-v3-20261024/artifacts/jar-selection-value-v3/restore-check/smoke/results.json",
+        "--manifest",
+        "/data4/ybwang/Data-Collection-selection-v3-20261024/artifacts/jar-selection-value-v3/restore-check/smoke/manifest.json",
+        "--output",
+        "/data4/ybwang/Data-Collection-selection-v3-20261024/artifacts/jar-selection-value-v3/restore-check/smoke/recomputed-report"
+      ],
+      "cwd": "/data4/ybwang/Data-Collection-selection-v3-20261024",
+      "started_at": "2026-10-23T23:23:46.166748+00:00",
+      "elapsed_seconds": 0.3010929389856756,
+      "exitcode": 1
+    }
+  ]
+}

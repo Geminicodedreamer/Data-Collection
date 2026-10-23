@@ -1,0 +1,22 @@
+{
+  "experimental_failures": [
+    {
+      "dataset": "movement_rss",
+      "error": "ValueError: Probes must run immediately after their registered trajectory task",
+      "master_seed": 0,
+      "missing_sources": [],
+      "sample_id": "movement_rss_106",
+      "schema": "selection-value-probes-v1",
+      "states": [],
+      "status": "failed",
+      "traceback": "Traceback (most recent call last):\n  File \"/data4/ybwang/Data-Collection-selection-v3-20261024/collectbench/selection_value_diagnostics.py\", line 555, in run_manifest\n    probe_result = run_probes_for_task(spec, result, output, probe_settings, settings,\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data4/ybwang/Data-Collection-selection-v3-20261024/collectbench/selection_value_probes.py\", line 274, in run_probes_for_task\n    raise ValueError(\"Probes must run immediately after their registered trajectory task\")\nValueError: Probes must run immediately after their registered trajectory task\n"
+    }
+  ],
+  "failure_count_semantics": "One probe task failed before states/actions were created. failed_states=1 is the verifier sentinel for an empty failed task, not one enumerated state.",
+  "termination": "Pilot never built or started after the failed smoke gate.",
+  "operational_notes": [
+    "smoke-run and smoke-report returned 1 for the same preserved probe failure; they are not two independent scientific failures.",
+    "The first read-only audit helper invocations failed because their script directory did not expose the repository package. The helper import path was corrected; both attempts and logs are retained. No experimental code or output was changed or retried.",
+    "The generated matched-state report has no action-level issue rows because failure occurred before state construction. The authoritative task exception and traceback are retained in smoke/matched_state_probes/results.json."
+  ]
+}

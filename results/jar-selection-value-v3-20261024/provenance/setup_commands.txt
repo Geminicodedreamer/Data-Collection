@@ -1,0 +1,15 @@
+2026-10-24 Asia/Shanghai, cwd /data4/ybwang/Data-Collection
+git fetch origin refs/heads/fix/jar-selection-value-v3:refs/remotes/origin/fix/jar-selection-value-v3
+git rev-parse origin/fix/jar-selection-value-v3
+Fetched fixed commit: c6c0971d12ea0ac32dd0fe159f6b8b1e036cbd2d
+git status --short
+git worktree list
+git branch --list 'results/jar-selection-value-v3-*'
+nvidia-smi --query-gpu=index,uuid,name,utilization.gpu,memory.used,memory.free --format=csv
+GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach /data4/ybwang/Data-Collection-selection-v3-20261024 c6c0971d12ea0ac32dd0fe159f6b8b1e036cbd2d
+cwd /data4/ybwang/Data-Collection-selection-v3-20261024
+cat docs/JAR_SELECTION_VALUE_DIAGNOSIS.md
+cat docs/JAR_SELECTION_VALUE_SERVER_PROMPT.md
+cat requirements-collection.txt requirements-collection-dev.txt pyproject.toml
+
+Original worktree's 14 modified dataset index files and all prior worktrees/results retained. No reset, clean, index restoration, model/data substitution or source edit. Required Python dependencies installed to this run's runtime/python-deps with versions matching the existing experiment environment; shared environment remains unchanged. Physical GPU 1 selected (empty at initial check), exposed as cuda:0 via CUDA_VISIBLE_DEVICES=1. GPU 0 had 733 MiB in use and is not used by this run.

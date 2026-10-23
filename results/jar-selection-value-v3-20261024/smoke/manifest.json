@@ -1,0 +1,397 @@
+{
+  "candidate_protocol": "fresh_conditioned_worlds_no_rejection_gate",
+  "checkpoint_training_master_seed": 0,
+  "expected_task_count": 1,
+  "expected_trajectory_count": 9,
+  "frozen_protocol": "original thresholds, one checkpoint per dataset, development records only",
+  "matched_state_probes": {
+    "enabled": true,
+    "random_probes": 4,
+    "source_budget_fraction": 0.4,
+    "state_fractions": [
+      0.0,
+      0.2
+    ],
+    "state_selectors": [
+      "random",
+      "jar_full"
+    ]
+  },
+  "purpose": "diagnose selected-report value at identical decoder, state, price and budget; outcomes may favor random",
+  "questions": [
+    "Does full JAR beat random on NMAE, worst-group ratio, or neither at equal spending?",
+    "Does changing the objective or replacing learned-sigma scoring with sampled reconstruction error change this?",
+    "At the same paid state, do chosen reports help directly, improve unpurchased entries, or harm reconstruction?"
+  ],
+  "requested_profile": "smoke",
+  "schema": "selection-value-diagnostics-v1",
+  "selection_seeds": [
+    0
+  ],
+  "selection_value": {
+    "arms": [
+      "random",
+      "jar_full",
+      "jar_myopic",
+      "jar_global",
+      "jar_global_myopic",
+      "jar_variance",
+      "jar_no_impact",
+      "world_error_rho",
+      "world_error_global"
+    ],
+    "budget_fractions": [
+      0.4
+    ]
+  },
+  "source_files": {
+    "configuration/frozen_protocols.json": "86ddd749f0adf23bdbc91da804db4207de15d88400b12b4279bb669b4a1e7c63",
+    "configuration/jar_configs.json": "5452c8bcaea6eec77cc2ee3a31262e29f46345ecdd5beaa90b9cfa0455513956"
+  },
+  "tasks": [
+    {
+      "config": {
+        "budget_fraction": 0.4,
+        "budget_fractions": [
+          0.4
+        ],
+        "candidates": {
+          "count": 16,
+          "max_regenerations": 1,
+          "observation_tolerance": 3.0
+        },
+        "cost_model": "unit",
+        "cost_ratio": 1.0,
+        "data_layout": "current",
+        "data_release": "source-completion-20261020",
+        "data_root": "/data4/ltfeng/collection-20261021/datasets",
+        "datasets": [
+          "movement_rss"
+        ],
+        "device": "cpu",
+        "environment_paths": {
+          "shared": "/data4/ltfeng/qmix/venv/bin/python"
+        },
+        "evaluation_scope": "selection_value_development_diagnostics",
+        "evaluation_time_policy": {
+          "asts_inla_seconds": null,
+          "schema": "collectbench-evaluation-time-policy-v1",
+          "task_seconds_by_method": {
+            "asts": null,
+            "sgp_aipp": null
+          }
+        },
+        "execution": {
+          "memory_mb": 16384,
+          "preserve_failure_runs": true,
+          "prohibit_test_feedback": true,
+          "task_seconds": 180,
+          "training_seconds": 3600
+        },
+        "groups": {
+          "column_groups": 4,
+          "columns": true,
+          "minimum_size": 1,
+          "time_segments": 4
+        },
+        "initial_fraction": 0.0,
+        "loss": "nmae",
+        "manifest_name": "run_manifest.json",
+        "master_seeds": [
+          0
+        ],
+        "measurement_kind": "measured",
+        "methods": [
+          "joint_acquisition"
+        ],
+        "minimum_threshold": "1e-06",
+        "mode": "fixed_budget",
+        "native_stages": [
+          0.4
+        ],
+        "native_training_rates": [
+          0.4
+        ],
+        "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/movement_rss",
+        "policy": {
+          "action_limit": 3,
+          "batch_fraction": 0.1,
+          "batch_size": 4,
+          "cost_weight": 1.0,
+          "exploration_slot": true,
+          "impact_chunk_size": 512,
+          "lookahead_depth": 2,
+          "max_plan_evaluations": 4096,
+          "outcome_samples": 2
+        },
+        "protocol": "quality-acquisition-v1",
+        "quality_level": "medium",
+        "quality_levels": [
+          "medium"
+        ],
+        "queries": {
+          "movement_rss": [
+            {
+              "column": 0,
+              "group": "global",
+              "op": "AVG"
+            },
+            {
+              "column": 0,
+              "group": "rows_0",
+              "op": "SUM"
+            },
+            {
+              "column": 0,
+              "group": "global",
+              "op": "COUNT",
+              "threshold": 0.0
+            }
+          ]
+        },
+        "reconstructors": [
+          "joint"
+        ],
+        "record_limit": null,
+        "scope_revision": "fastcore40-seven-s0-r11",
+        "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+        "split": "val",
+        "strict": false,
+        "threshold_reference": "interpolation",
+        "tolerance": 1.0,
+        "training_grid": [
+          {
+            "actions_per_state": 4,
+            "episodes_per_epoch": 64,
+            "epochs": 40,
+            "hidden": 64,
+            "history_fraction": 1.0,
+            "image_bins": 16,
+            "impact_weight": 1.0,
+            "learning_rate": 0.001,
+            "max_history_records": 24,
+            "max_train_units": 256,
+            "minimum_noise": 0.05,
+            "on_policy_steps": 3,
+            "rank": 8,
+            "time_bins": 64,
+            "torch_threads": 1,
+            "training_cost_model": "independent",
+            "training_cost_ratio": 4.0
+          }
+        ],
+        "tuning_records": 8,
+        "verifier": {
+          "allocation": "round_robin",
+          "alpha": 0.05,
+          "budget_share": 1.0,
+          "design": "sequential",
+          "enabled": false,
+          "max_draws": 512,
+          "on_unsupported_loss": "estimated_only"
+        }
+      },
+      "data_root": "/data4/ltfeng/collection-20261021/datasets",
+      "dataset": "movement_rss",
+      "jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/movement_rss/models/movement_rss/joint/18174449551564679994_0ce047cb7cec.npz",
+      "jar_checkpoint_hash": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+      "jar_metadata_hash": "f279baabce24e1dad73e8d06d9ce8ee75b7f1707c92480bc8af4c56152cc5519",
+      "layout": "current",
+      "master_seed": 0,
+      "provenance": {
+        "checkpoint_training_master_seed": 0,
+        "checkpoint_training_records": {
+          "jar": [
+            "movement_rss_002",
+            "movement_rss_005",
+            "movement_rss_010",
+            "movement_rss_012",
+            "movement_rss_014",
+            "movement_rss_016",
+            "movement_rss_025",
+            "movement_rss_026",
+            "movement_rss_044",
+            "movement_rss_046",
+            "movement_rss_052",
+            "movement_rss_056",
+            "movement_rss_059",
+            "movement_rss_063",
+            "movement_rss_066",
+            "movement_rss_072",
+            "movement_rss_074",
+            "movement_rss_076",
+            "movement_rss_079",
+            "movement_rss_086",
+            "movement_rss_088",
+            "movement_rss_093",
+            "movement_rss_098",
+            "movement_rss_101"
+          ]
+        },
+        "development_source": {
+          "ids": [
+            "movement_rss_105",
+            "movement_rss_106",
+            "movement_rss_107",
+            "movement_rss_108",
+            "movement_rss_109",
+            "movement_rss_110",
+            "movement_rss_111",
+            "movement_rss_112",
+            "movement_rss_113",
+            "movement_rss_114",
+            "movement_rss_115",
+            "movement_rss_116",
+            "movement_rss_117",
+            "movement_rss_118",
+            "movement_rss_119",
+            "movement_rss_120",
+            "movement_rss_121",
+            "movement_rss_122",
+            "movement_rss_123",
+            "movement_rss_124",
+            "movement_rss_125",
+            "movement_rss_126",
+            "movement_rss_127",
+            "movement_rss_128",
+            "movement_rss_129",
+            "movement_rss_130",
+            "movement_rss_131",
+            "movement_rss_132",
+            "movement_rss_133",
+            "movement_rss_134",
+            "movement_rss_135",
+            "movement_rss_136",
+            "movement_rss_137",
+            "movement_rss_138",
+            "movement_rss_139",
+            "movement_rss_140",
+            "movement_rss_141",
+            "movement_rss_142",
+            "movement_rss_143",
+            "movement_rss_144",
+            "movement_rss_145",
+            "movement_rss_146",
+            "movement_rss_147",
+            "movement_rss_148",
+            "movement_rss_149",
+            "movement_rss_150",
+            "movement_rss_151",
+            "movement_rss_152",
+            "movement_rss_153",
+            "movement_rss_154",
+            "movement_rss_155",
+            "movement_rss_156",
+            "movement_rss_157",
+            "movement_rss_158",
+            "movement_rss_159",
+            "movement_rss_160",
+            "movement_rss_161",
+            "movement_rss_162",
+            "movement_rss_163",
+            "movement_rss_164",
+            "movement_rss_165",
+            "movement_rss_166",
+            "movement_rss_167",
+            "movement_rss_168",
+            "movement_rss_169",
+            "movement_rss_170",
+            "movement_rss_171",
+            "movement_rss_172",
+            "movement_rss_173",
+            "movement_rss_174",
+            "movement_rss_175",
+            "movement_rss_176",
+            "movement_rss_177",
+            "movement_rss_178",
+            "movement_rss_179",
+            "movement_rss_180",
+            "movement_rss_181",
+            "movement_rss_182",
+            "movement_rss_183",
+            "movement_rss_184",
+            "movement_rss_185",
+            "movement_rss_186",
+            "movement_rss_187",
+            "movement_rss_188",
+            "movement_rss_189",
+            "movement_rss_190",
+            "movement_rss_191",
+            "movement_rss_192",
+            "movement_rss_193",
+            "movement_rss_194",
+            "movement_rss_195",
+            "movement_rss_196",
+            "movement_rss_197",
+            "movement_rss_198",
+            "movement_rss_199",
+            "movement_rss_200",
+            "movement_rss_201",
+            "movement_rss_202",
+            "movement_rss_203",
+            "movement_rss_204",
+            "movement_rss_205",
+            "movement_rss_206",
+            "movement_rss_207",
+            "movement_rss_208",
+            "movement_rss_209",
+            "movement_rss_210"
+          ],
+          "split": "val"
+        },
+        "expected_data_identity": {
+          "data_hash": "6df22e62dbe03386e066bcc4d43acfff91219e4e53bfc373a4defd6246f845f8",
+          "dataset": "movement_rss",
+          "files": {
+            "index.jsonl": "86b6e634470f71b67226284d31018e48d8717ce98425c978194702ea35ba4d1a",
+            "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+            "masks/metadata.json": "21a28725884d0927f2c9887fc79aac8f0671bc7e763c2c328e484a8e1f3aa504",
+            "masks/observed_masks.npy": "c7f0838e3d7ed8cceca46c1cf305303f7f73ec6f2c2bf3b9723f52f05765e1a0",
+            "masks/unit_counts.npy": "530cf70eab060ceb96f12e407c8fd43fdeadfcc409482a3110c1f7529ec8ee5f",
+            "metadata.json": "426ced520c666cdf23ae1d9270418d5cc987437da1c12f0e3c5702b7cb0f6c66",
+            "normalization.json": "b7bf088cec339ade83f657d03d4c513530600e7b2435da037b0b09d0ee7d2273",
+            "valid_mask.npy": "c882e4720df25fd588c3053fdbce0cbc1f380c5d1d58dee72cac404e5f5e3035",
+            "values.npy": "409cecdb6a2010ae3dbcde39804fa6c86fa08afe42dcca9b2485eba25bdd83cd"
+          },
+          "hash_scope": "full",
+          "release": "source-completion-20261020"
+        },
+        "jar_protocol_hash": "aee6fcdb1b5ba46fef744445d9058ed87d9a73b6f5cf61aecbb2c8b0b41aefc4",
+        "original_jar_checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/movement_rss/models/movement_rss/joint/18174449551564679994_0ce047cb7cec.npz",
+        "seed_interpretation": "selection repeats with one frozen checkpoint, not independent training runs",
+        "selection_seed": 0,
+        "source_config_hash": "b940ff02452c733e11cc373c3c37b8dcaefce4c0c0043f2973498fff267db531",
+        "threshold_protocol_hash": "aee6fcdb1b5ba46fef744445d9058ed87d9a73b6f5cf61aecbb2c8b0b41aefc4"
+      },
+      "sample_id": "movement_rss_106",
+      "split": "val",
+      "thresholds": {
+        "columns_0": 0.1105861437931048,
+        "columns_1": 0.2557980064277961,
+        "columns_2": 0.24250109923575966,
+        "columns_3": 0.18713417022646833,
+        "default": 0.19858087561919757,
+        "global": 0.19858087561919757,
+        "rows_0": 0.15182779039961464,
+        "rows_1": 0.18211253815568418,
+        "rows_2": 0.19167555464049546,
+        "rows_3": 0.1778783361091592
+      }
+    }
+  ],
+  "test_records_evaluated": 0,
+  "thresholds_changed": false,
+  "validation_panel": {
+    "movement_rss": {
+      "available": 106,
+      "eligible": 106,
+      "excluded_training_overlap_ids": [],
+      "floored_groups": [],
+      "ids": [
+        "movement_rss_106"
+      ],
+      "selection_source_hash": "7af002e2858ad313e63c2f7bfd2c34bef4a67d97b5d87586aa39dc75a83f36d8",
+      "split": "val"
+    }
+  }
+}
