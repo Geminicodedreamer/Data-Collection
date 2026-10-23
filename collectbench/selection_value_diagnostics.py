@@ -435,8 +435,14 @@ def verify_output(output):
     return report
 
 
-def run_task(spec, output, *, settings=None, device="cpu", resume=False, source=None):
-    settings = checked_settings(settings or {})
+def _load_source(spec):
+    """Load and validate a held-out source; a warm runner cache is not required.
+
+    The documented ``python -m`` entry runs this file as ``__main__``. A replay
+    importing its canonical module name can therefore have a different cache.
+    Caching is an optimization only: either instance must validate and load the
+    registered source independently, including nested-development isolation.
+    """
     split = spec.get("split", spec["config"].get("split"))
     if split not in ("val", "train_nested"):
         raise ValueError("Selection-value development diagnosis requires val/train_nested, not test")
@@ -449,11 +455,13 @@ def run_task(spec, output, *, settings=None, device="cpu", resume=False, source=
         raise ValueError("Sample is outside the frozen development panel")
     if key not in _SOURCES:
         _SOURCES.clear()
-        _SOURCES[key] = SparseDataset(spec["dataset"], physical_split, spec["data_root"], spec.get("layout", "current"))
+        _DATA_IDENTITIES.clear()
+        dataset = SparseDataset(spec["dataset"], physical_split, spec["data_root"], spec.get("layout", "current"))
         if split == "train_nested":
-            _, heldout = partition_training(_SOURCES[key].records)
-            _SOURCES[key].records = heldout
-            _SOURCES[key].by_id = {record["sample_id"]: record for record in heldout}
+            _, heldout = partition_training(dataset.records)
+            dataset.records = heldout
+            dataset.by_id = {record["sample_id"]: record for record in heldout}
+        _SOURCES[key] = dataset
     if spec["sample_id"] not in _SOURCES[key].by_id:
         raise ValueError("Sample is outside the held-out development partition")
     expected = spec.get("provenance", {}).get("expected_data_identity")
@@ -462,6 +470,12 @@ def run_task(spec, output, *, settings=None, device="cpu", resume=False, source=
             _DATA_IDENTITIES[key] = _SOURCES[key].identity(full_hashes=True)
         if expected.get("hash_scope") != "full" or _DATA_IDENTITIES[key]["data_hash"] != expected.get("data_hash"):
             raise ValueError("Frozen development data identity changed")
+    return _SOURCES[key]
+
+
+def run_task(spec, output, *, settings=None, device="cpu", resume=False, source=None):
+    settings = checked_settings(settings or {})
+    dataset = _load_source(spec)
     seed = int(spec.get("master_seed", 0))
     directory = Path(output) / spec["dataset"] / digest([spec["sample_id"], seed])[:24]
     rows = []
@@ -470,7 +484,7 @@ def run_task(spec, output, *, settings=None, device="cpu", resume=False, source=
     for fraction in settings["budget_fractions"]:
         config = copy.deepcopy(spec["config"])
         config.update(mode="fixed_budget", budget_fraction=fraction, verifier={"enabled": False})
-        task, reference, provenance = build_task(_SOURCES[key], spec["sample_id"], spec["thresholds"], config, seed)
+        task, reference, provenance = build_task(dataset, spec["sample_id"], spec["thresholds"], config, seed)
         independent = provenance["independent_unit"]
         if not np.all(task.unit_costs == task.unit_costs[0]):
             raise ValueError("Strict paired-cost diagnosis requires equal unit prices")

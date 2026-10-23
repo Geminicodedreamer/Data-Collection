@@ -258,7 +258,7 @@ def verify_probe(directory):
 
 
 def run_probes_for_task(spec, trajectory_result, output, settings, trajectory_settings, *, device="cpu", source=None, resume=False):
-    from .selection_value_diagnostics import _SOURCES, _load_model, verify_trajectory
+    from .selection_value_diagnostics import _load_source, _load_model, verify_trajectory
     settings = checked_probe_settings(settings, trajectory_settings)
     if not settings["enabled"]:
         return None
@@ -268,11 +268,8 @@ def run_probes_for_task(spec, trajectory_result, output, settings, trajectory_se
     root = Path(output) / "matched_state_probes" / spec["dataset"] / task_id
     config = copy.deepcopy(spec["config"])
     config.update(mode="fixed_budget", budget_fraction=budget, verifier={"enabled": False})
-    split = spec.get("split", config.get("split"))
-    key = str(spec["data_root"]), spec["dataset"], split, spec.get("layout", "current")
-    if key not in _SOURCES:
-        raise ValueError("Probes must run immediately after their registered trajectory task")
-    task, reference, provenance = build_task(_SOURCES[key], spec["sample_id"], spec["thresholds"], config, seed)
+    dataset = _load_source(spec)
+    task, reference, provenance = build_task(dataset, spec["sample_id"], spec["thresholds"], config, seed)
     model, hashes = _load_model(spec, task, device)
     state_map, missing = {}, []
     for selector in settings["state_selectors"]:

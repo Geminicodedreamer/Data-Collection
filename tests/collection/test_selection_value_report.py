@@ -284,6 +284,19 @@ def test_probe_missing_registered_task_keeps_planned_counts():
     assert summary["groups"][0]["source_count"] == 1
 
 
+def test_failure_before_state_creation_is_visible_in_probe_report(tmp_path):
+    result = probe_task()
+    result.update(status="failed", states=[], error="Source loader failed before planning")
+    summary = write_probe_report([result], tmp_path, probe_manifest([result]))
+    assert summary["failed_task_count"] == 1
+    assert summary["unique_physical_states"] == 0
+    assert summary["issues"][0]["status"] == "failed_probe_task"
+    assert not summary["source_rows"]
+    text = (tmp_path / "MATCHED_STATE_REPORT.md").read_text(encoding="utf-8")
+    assert "Source loader failed before planning" in text
+    assert "失败任务 1" in text
+
+
 def test_real_runner_and_probe_archives_regenerate_reports(tmp_path, tmp_path_factory, monkeypatch):
     pytest.importorskip("torch")
     from test_joint_acquisition import trained

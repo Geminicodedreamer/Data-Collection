@@ -109,3 +109,25 @@ def test_unavailable_source_is_reported_not_dropped(trained, tmp_path, monkeypat
     assert saved["missing_sources"][0]["selector"] == "jar_full"
     report = diagnostic.verify_output(tmp_path / "out")
     assert report["matched_state_probes"]["missing_sources"] == 1
+
+
+def test_replay_loads_source_with_empty_caches_and_revalidates_identity(trained, tmp_path):
+    import copy
+    manifest = registered_manifest(trained, tmp_path)
+    settings = dict(arms=["random", "jar_full"], budget_fractions=[.5])
+    probe_settings = probes.checked_probe_settings(dict(enabled=True, source_budget_fraction=.5,
+        state_fractions=[0., .25], random_probes=1), settings)
+    spec = manifest["tasks"][0]
+    output = tmp_path / "out"
+    result = diagnostic.run_task(spec, output, settings=settings, source={"code": "fixture"})
+    diagnostic._SOURCES.clear()
+    diagnostic._DATA_IDENTITIES.clear()
+    diagnostic._MODELS.clear()
+    replay = probes.run_probes_for_task(spec, result, output, probe_settings, settings, source={"code": "fixture"})
+    assert replay["status"] == "completed"
+    assert sum(len(s["memberships"]) for s in replay["states"]) == 4
+    bad = copy.deepcopy(spec)
+    bad["provenance"]["expected_data_identity"]["data_hash"] = "wrong"
+    diagnostic._SOURCES.clear()
+    with pytest.raises(ValueError, match="data identity changed"):
+        probes.run_probes_for_task(bad, result, tmp_path / "wrong", probe_settings, settings)

@@ -396,6 +396,10 @@ def summarize_probes(results, manifest, *, evidence_binding=None):
         if key in seen or key not in expected_keys:
             raise ValueError("Duplicated or unregistered matched-state task")
         seen.add(key)
+        if result.get("status") == "failed" or not result.get("states"):
+            issues.append(dict(dataset=key[0], sample_id=key[1], selection_seed=key[2],
+                status="failed_probe_task" if result.get("status") == "failed" else "empty_probe_task",
+                reason=result.get("error", "Probe task has no complete matched-state panel")))
         for missing in result.get("missing_sources", []):
             issues.append(dict(dataset=key[0], sample_id=key[1], selection_seed=key[2],
                                status="missing_source_trajectory", reason=missing))
@@ -497,6 +501,7 @@ def summarize_probes(results, manifest, *, evidence_binding=None):
     return dict(schema="selection-value-probe-report-v1", evidence_binding=deepcopy(evidence_binding or {"status": "rows_only"}),
         manifest_hash=digest(manifest), settings=settings, recorded_task_count=len(seen),
         expected_task_count=len(expected_keys), missing_task_count=len(expected_keys - seen),
+        failed_task_count=sum(result.get("status") == "failed" for result in results),
         unique_physical_states=len(unique_states), complete_condition_seed_states=len(indexed),
         source_rows=source_rows, groups=groups, excluded_sources=excluded, issues=issues)
 
@@ -514,6 +519,7 @@ def write_probe_report(results, output, manifest, *, evidence_binding=None):
         "从 Random/JAR 轨迹冻结同一已购状态，先封存全部选点，再用离线真实返回值重放各个等价费用的根动作。"
         "所有策略共用当前已购值、模型、剩余预算和候选随机数流；重放结果不反馈给选点。", "",
         f"记录任务 {summary['recorded_task_count']}/{summary['expected_task_count']}；"
+        f"失败任务 {summary['failed_task_count']}；"
         f"唯一物理状态 {summary['unique_physical_states']}；缺失任务 {summary['missing_task_count']}；"
         f"核验状态 `{summary['evidence_binding'].get('status', 'unknown')}`。", "",
         "每个状态先平均预注册的随机动作，再在源记录内平均选择种子；源记录等权汇总。"
@@ -532,6 +538,11 @@ def write_probe_report(results, output, manifest, *, evidence_binding=None):
             group["selector"], f"{group['source_count']}/{group['planned_source_count']}"] + values) + " |")
     lines += ["", f"排除源记录-条件组合 {len(summary['excluded_sources'])}；记录问题 {len(summary['issues'])}。"
         "完整排除原因保存在 matched_state_summary.json。描述统计不提供显著性或泛化保证。", ""]
+    if summary["issues"]:
+        lines += ["| 数据集 | 源记录 | 选择种子 | 状态 | 原因 |", "|---|---|---:|---|---|"]
+        for issue in summary["issues"]:
+            lines.append("| " + " | ".join(_safe(issue.get(key, "")) for key in
+                ("dataset", "sample_id", "selection_seed", "status", "reason")) + " |")
     _atomic_text(output / "MATCHED_STATE_REPORT.md", "\n".join(lines))
     return summary
 
