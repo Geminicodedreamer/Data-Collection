@@ -5,7 +5,7 @@ import numpy as np
 
 from collectbench.contracts import Action
 from . import METHODS
-from .model import reveal_batch
+from .model import group_losses, reveal_batch
 
 
 class JointPolicy:
@@ -23,6 +23,14 @@ class JointPolicy:
         self.depth = 1 if method == "jar_myopic" else int(config.get("lookahead_depth", 2))
         self.width = int(config.get("action_limit", 4))
         self.outcomes = int(config.get("outcome_samples", 3))
+        self.planning_objective = config.get("planning_objective", "worst_group")
+        self.root_risk_mode = config.get("root_risk_mode", "learned_sigma")
+        if self.planning_objective not in ("worst_group", "global_nmae"):
+            raise ValueError("Unknown JAR planning_objective")
+        if self.root_risk_mode not in ("learned_sigma", "sampled_world"):
+            raise ValueError("Unknown JAR root_risk_mode")
+        if self.root_risk_mode == "sampled_world" and self.depth != 1:
+            raise ValueError("sampled_world requires lookahead depth=1; multistep world evaluation is not implemented")
         if min(self.depth, self.width, self.outcomes) < 1 or self.depth > 3:
             raise ValueError("JAR requires positive width/outcomes and depth in [1,3]")
         bound = sum((self.width * self.outcomes)**d for d in range(1, self.depth + 1))
@@ -34,11 +42,19 @@ class JointPolicy:
         self.task = task
         self.epsilon = np.array([g.epsilon for g in task.quality_contract.groups])
         self.plan_groups = np.arange(len(self.epsilon))
-        if self.method == "jar_global":
+        self.global_group_index = None
+        if self.method == "jar_global" or self.planning_objective == "global_nmae":
             names = [g.name for g in task.quality_contract.groups]
             if "global" not in names:
                 raise ValueError("Global-only ablation requires the global group")
             self.plan_groups = np.array([names.index("global")])
+            if self.planning_objective == "global_nmae":
+                self.global_group_index = names.index("global")
+                group = task.quality_contract.groups[self.global_group_index]
+                if not np.array_equal(np.sort(group.entries), np.arange(task.n_entries)):
+                    raise ValueError("global_nmae requires the global group to cover the full target table")
+                if task.quality_contract.loss != "nmae":
+                    raise ValueError("global_nmae requires an NMAE quality contract")
         self.prediction = None
         self.frozen_batches = None
         self.frozen_initial_state_hash = None
@@ -48,7 +64,16 @@ class JointPolicy:
     def _rho(self, risks):
         return np.max((np.asarray(risks) / self.epsilon)[..., self.plan_groups], axis=-1)
 
+    def _objective(self, risks):
+        if self.planning_objective == "global_nmae":
+            return np.asarray(risks)[..., self.global_group_index]
+        return self._rho(risks)
+
     def _loss(self, risks, mode):
+        if self.planning_objective == "global_nmae":
+            error = float(self._objective(risks))
+            threshold = self.epsilon[self.global_group_index]
+            return error if mode == "fixed_budget" else max(error - threshold, 0.) + 1e-6 * error
         rho = float(self._rho(risks))
         # Finite-horizon penalty formulation, not a proof of minimum cost.
         return rho if mode == "fixed_budget" else max(rho - 1., 0.) + 1e-6 * rho
@@ -80,7 +105,7 @@ class JointPolicy:
                 units = available[start:start + chunk]
                 impact = self.model.impacts(task, state, field, units)
                 after = np.maximum(0., field.group_risks[None] - impact)
-                parts.append((self._rho(field.group_risks) - self._rho(after)) / task.unit_costs[units])
+                parts.append((self._objective(field.group_risks) - self._objective(after)) / task.unit_costs[units])
             score = np.concatenate(parts)
         order = np.lexsort((available, -score))
         ordered = available[order]
@@ -108,6 +133,17 @@ class JointPolicy:
             tables = self.model.sample(self.task, state, field, self.outcomes, self.rng)
         elif len(tables) > self.outcomes:
             tables = tables[self.rng.choice(len(tables), self.outcomes, replace=False)]
+        if self.root_risk_mode == "sampled_world":
+            # The same prior-predictive worlds are used for every root action.
+            # The decoder receives only each batch's hypothetical paid payload;
+            # the unrevealed world is a scoring reference, never a decoder input.
+            tables = np.asarray(tables)
+            if tables.ndim != 2 or tables.shape[1] != self.task.n_entries or not len(tables):
+                raise ValueError("sampled_world needs nonempty full-table predictive samples")
+            if not np.isfinite(tables).all():
+                raise ValueError("sampled_world predictive samples must be finite")
+            if not np.all(tables[:, state.mask] == state.values[state.mask]):
+                raise ValueError("sampled_world predictive samples must preserve paid observations")
         choices = []
         for batch in batches:
             cost = float(self.task.unit_costs[list(batch)].sum())
@@ -116,7 +152,13 @@ class JointPolicy:
                 hypothetical = reveal_batch(self.task, state, batch, table)
                 child = self.model.infer(self.task, hypothetical)
                 self.evaluations += 1
-                value, next_unit, _ = self._search(hypothetical, child, max(0., remaining - cost), depth - 1, mode)
+                if self.root_risk_mode == "sampled_world":
+                    # Deliberately one-step: no future action may depend on an
+                    # unrevealed reference entry through a recursive policy call.
+                    value = self._loss(group_losses(self.task, child.prediction, table), mode)
+                    next_unit = None
+                else:
+                    value, next_unit, _ = self._search(hypothetical, child, max(0., remaining - cost), depth - 1, mode)
                 if mode == "fixed_quality":
                     value += float(self.config.get("cost_weight", 1.)) * cost / self.task.cost_full
                 values.append(value)
@@ -146,6 +188,16 @@ class JointPolicy:
             estimated_group_losses=field.group_risks.tolist(), gamma=gamma,
             lookahead_depth=self.depth, outcome_samples=self.outcomes, batch_size=self.batch_size,
             uncertainty_is_certificate=False, simulated_observations_are_not_purchases=True)
+        self.metadata.update(planning_objective=self.planning_objective,
+            root_risk_mode=self.root_risk_mode,
+            planning_group_names=[self.task.quality_contract.groups[i].name for i in self.plan_groups],
+            planning_loss_units="full_table_nmae" if self.planning_objective == "global_nmae" else "threshold_ratio",
+            global_group_index=self.global_group_index)
+        if self.root_risk_mode == "sampled_world":
+            self.metadata.update(sampled_world_reference="current_prior_predictive_samples",
+                sampled_world_common_roots=True,
+                sampled_world_scope="one_step_within_screened_candidate_batches",
+                sampled_world_count=min(len(tables), self.outcomes))
         if mode == "fixed_quality" and gamma <= 1.:
             return Action("freeze_for_audit", reason="joint_output_passes_common_candidate_trigger")
         available = self._available(state, remaining_budget)
