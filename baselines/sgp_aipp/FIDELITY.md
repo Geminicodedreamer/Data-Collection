@@ -27,3 +27,18 @@ dataset_manifest.json。vendor/ 或 native/ 中的必要兼容补丁与原始快
 旧实现保存在 legacy_adapted.zip，旧服务器成绩不代表当前版本。
 本次验证限于代码、语法、数据合同和隔离元信息入口；没有重新训练、推理，
 也没有声称复现作者发表的数值结果。
+
+
+## Single-seed r2: GPflow noise-boundary round trip
+
+An actual Beijing 40% training run failed when reconstructing a Gaussian likelihood between independent training fields: a fitted scalar noise rounded to GPflow's exclusive positive lower bound, whose inverse transform is infinite. The adapter now advances only an exactly-equal boundary value by one float64 ULP before creating the next field model. Other values, kernels, objectives, steps, seeds, records and budgets are unchanged. Each field records raw/effective initial noise and whether this representational adjustment occurred. A nonfinite final training loss fails explicitly. Original r1 successes/failures are retained; r2 fits use a separate output catalog and retain their new source identity. There is no jitter/learning-rate search, fallback kernel, or repeated numerical retry.
+
+
+## r4: covariance amplitude domain repair
+
+The actual first HAR 20% registered training field (har_00225, feature 0, seed 333009286) has finite coordinates and targets. An instrumented replay caught L-BFGS evaluating the reference Attentive covariance at amplitude -0.34574362355366806, starting from 1.0. The unconstrained amplitude tf.Variable permits an invalid negative covariance and Cholesky NaNs. The adapter now subclasses the unchanged reference kernel and replaces that amplitude by a softplus-positive gpflow.Parameter initialized to the same 1.0. The covariance formula, attention network, lengthscale grid, noise rule, optimizer, iteration limits, seeds, train panels and budgets stay unchanged. Original upstream files and r1/r2/r3 outcomes remain intact. All six SGP cells are refit in a new catalog because the optimizer parameterization changed. Training history records amplitude before/after for every field. Nonfinite final losses still fail rather than being relabeled as successes.
+
+
+## r5: underflow-free equivalent attention normalization
+
+The actual HAR 40% r4 fit yielded zero attention norms and NaN despite finite inputs and parameters. The adapter evaluates normalized softplus in log space with common per-row rescaling; below log(machine epsilon), log(softplus(x)) equals x to float64 precision. The same failed parameters now have finite loss and gradients, and the same failing field completed its original 200 steps. No network, covariance formula, lengthscales, optimizer, steps, panels, seeds or budgets change. Checkpoints preserve the raw positive-amplitude parameter (format 3), avoiding inverse-softplus(0). The existing noise-boundary round-trip rule also applies when creating online likelihoods. Full evidence and source separation are documented in server/SGP_NUMERICAL_REPAIR.md.

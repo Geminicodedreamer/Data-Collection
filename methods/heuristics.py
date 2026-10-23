@@ -118,7 +118,7 @@ class SharedModelPolicy:
         # quality-weighted disagreement, with no unseen values or free refitting.
         batch = [int(unit)]
         budget = remaining_budget-task.unit_costs[unit]
-        batch_size = int(self.config.get("batch_size", 1))
+        batch_size = max(int(self.config.get("batch_size", 1)),int(np.ceil(float(self.config.get("batch_fraction",0.))*task.n_units)))
         if batch_size < 1: raise ValueError("Positive batch size required")
         if batch_size>1:
             entry_priority = np.zeros(task.n_entries)

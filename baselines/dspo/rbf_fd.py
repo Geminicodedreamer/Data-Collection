@@ -4,6 +4,7 @@ Solves the same polynomial-augmented local RBF system used by the bundled
 rbf.pde.fd.weight_matrix. A NumPy/SciPy solve removes its machine-specific
 precompiled extensions. Every stencil uses training values only.
 """
+from collections import Counter
 from itertools import product
 import numpy as np
 from scipy.spatial import cKDTree
@@ -17,6 +18,7 @@ class RBFFD:
     def __init__(self, neighbors=100, order=5, regularization=1e-12):
         self.neighbors, self.order = int(neighbors), int(order)
         self.regularization = float(regularization)
+        self.effective_orders = Counter()
 
     def evaluate(self, coordinates, values, queries):
         coordinates, values, queries = map(lambda x: np.asarray(x, dtype=np.float64),
@@ -38,11 +40,19 @@ class RBFFD:
             origin = centers.mean(axis=0)
             scale = max(float(np.max(np.linalg.norm(centers-origin, axis=1))), 1e-12)
             z, at = (centers-origin)/scale, (point-origin)/scale
-            order = self.order
-            while order > 0 and len(powers(x.shape[1], order)) >= count:
-                order -= 1
-            exponents = np.asarray(powers(x.shape[1], order), dtype=int)
-            polynomial = np.prod(z[:, None, :]**exponents[None], axis=-1)
+            # Edge tiles can have enough nodes but too few distinct coordinates
+            # along one axis for the requested polynomial basis (e.g. four
+            # columns cannot support degree five). Adapt to training geometry.
+            for order in range(self.order, -1, -1):
+                exponents = np.asarray(powers(x.shape[1], order), dtype=int)
+                if len(exponents) >= count:
+                    continue
+                polynomial = np.prod(z[:, None, :]**exponents[None], axis=-1)
+                if np.linalg.matrix_rank(polynomial) == len(exponents):
+                    break
+            else:
+                raise ValueError("No full-rank polynomial basis for RBF-FD training stencil")
+            self.effective_orders[order] += 1
             distances = np.linalg.norm(z[:, None]-z[None], axis=-1)
             kernel = distances**3
             kernel += self.regularization*np.eye(count)

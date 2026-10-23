@@ -71,7 +71,8 @@ def source_identity():
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
                                          stderr=subprocess.DEVNULL, text=True).strip()
     except (OSError, subprocess.SubprocessError):
-        commit = "unversioned"
+        exported=ROOT/"DEPLOYMENT_SOURCE.json"
+        commit=read_json(exported).get("base_commit","unversioned") if exported.exists() else "unversioned"
     paths = []
     for folder in ("collectbench", "methods", "experiments/collection", "baselines"):
         paths.extend(p for p in (ROOT / folder).rglob("*")

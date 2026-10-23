@@ -49,7 +49,7 @@ def run_calibration(config,out,source):
     for alpha in calibration.get("alphas",[.1,.05,.01]):
         for design in calibration.get("designs",["fixed","sequential"]):
             errors,certified,fully,spend=0,0,0,[]
-            for trial in range(int(calibration.get("trials",1000))):
+            for trial in range(int(calibration.get("trial_start",0)),int(calibration.get("trial_start",0))+int(calibration.get("trials",1000))):
                 contract=QualityContract(tuple(quality),alpha=alpha,strict=True)
                 task=TaskSpec(f"audit/{seed}/{trial}","synthetic","audit-fixed-table-v1",(n,1),np.arange(n),
                               np.arange(n),costs,np.zeros(n,int),np.zeros(n),np.ones(n),

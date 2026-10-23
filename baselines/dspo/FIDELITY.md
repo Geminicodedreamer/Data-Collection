@@ -27,3 +27,8 @@ dataset_manifest.json。vendor/ 或 native/ 中的必要兼容补丁与原始快
 旧实现保存在 legacy_adapted.zip，旧服务器成绩不代表当前版本。
 本次验证限于代码、语法、数据合同和隔离元信息入口；没有重新训练、推理，
 也没有声称复现作者发表的数值结果。
+
+
+## Single-seed revision r1: edge-stencil geometry
+
+The actual Beijing training edge tile had four distinct columns: its degree-five polynomial basis was rank deficient despite 128 valid nodes. Each stencil now selects the highest configured-or-lower degree with a full-column-rank training-coordinate basis. PHS3, neighbors, regularization, inner/outer folds and objective are unchanged. Effective-degree counts are recorded in training history. Remaining singular systems still fail explicitly. The earlier failed attempt and source are retained in the compact queue; no test values or metrics determine this adaptation.

@@ -72,9 +72,32 @@ class NativeAdapter:
         benchmark = common.Benchmark(dataset, "train", Path(data_root), tile_shape,layout_kind=layout)
         instance = module.Baseline(benchmark.layout, config_base, device)
         from itertools import islice
+        requested=config.get("training_record_ids",{}).get(dataset)
+        if requested is not None:
+            allowed=set(requested)
+            benchmark.source.records=[r for r in benchmark.source.records if r["sample_id"] in allowed]
+            if len(benchmark.source.records)!=len(allowed): raise ValueError("Registered training panel records missing")
+            benchmark.source.records.sort(key=lambda r:r["sample_id"])
+        prepared=None
+        per_record=config.get("tiles_per_record")
+        if per_record is not None:
+            from collectbench.utils import seed_for
+            prepared=[]
+            for index,record in enumerate(benchmark.source.records[:limit]):
+                rng=np.random.default_rng(seed_for(config_base["seed"],dataset,record["sample_id"],"training_tiles"))
+                reservoir=[];seen=0
+                for tile in benchmark.tiles(record["sample_id"]):
+                    if int(tile.problem.eligible.sum())<2: continue
+                    seen+=1
+                    if len(reservoir)<int(per_record): reservoir.append(tile)
+                    else:
+                        j=int(rng.integers(seen))
+                        if j<int(per_record): reservoir[j]=tile
+                prepared.extend((index%2,tile) for tile in reservoir)
         provided_records=set();provided_fields=set();visits=[0]
         def fields(fold):
-            for tile in islice(benchmark.iter_training(limit,fold=fold),max_fields):
+            source=(tile for tag,tile in prepared if fold is None or tag==fold) if prepared is not None else benchmark.iter_training(limit,fold=fold)
+            for tile in islice(source,max_fields):
                 provided_records.add(tile.sample_id)
                 provided_fields.add((tile.sample_id,tuple((s.start,s.stop) for s in tile.slices)))
                 visits[0]+=1

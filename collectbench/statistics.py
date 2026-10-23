@@ -46,6 +46,7 @@ def cluster_interval(rows,metric,draws=500,seed=0):
 def paired_cluster_bootstrap(rows,baseline,method,metric="cost_total",draws=2000,seed=0):
     pairs=defaultdict(dict)
     for row in rows:
+        if row.get("measurement_kind")=="not-executed-training-failure": continue
         if row["method"] not in (baseline,method) or row.get(metric) is None: continue
         key=(row["dataset"],row["task_id"],row["master_seed"],row.get("quality_level"),row.get("budget_fraction"),row.get("group_hash"))
         pairs[key][row["method"]]=row
