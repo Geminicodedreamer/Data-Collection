@@ -66,7 +66,12 @@ def train(suite, data_root=None):
                     grid = suite.get("training_grid", [suite.get("training", {})])
                     for parameters in grid:
                         parameters = dict(parameters, kind=kind)
-                        deterministic=parameters.get("history_fraction",1.)==1. and parameters.get("max_history_records") is None
+                        from methods.joint_acquisition import MODEL_KINDS
+                        if kind in MODEL_KINDS:
+                            parameters.update(loss=suite.get("loss", "nmae"), tolerance=suite.get("tolerance", 1.))
+                            parameters.setdefault("training_groups", suite.get("groups", {}))
+                            parameters.setdefault("device", suite.get("device", "cpu"))
+                        deterministic=kind not in MODEL_KINDS and parameters.get("history_fraction",1.)==1. and parameters.get("max_history_records") is None
                         train_seed=seed_for(0 if deterministic else master,dataset,kind,"train")
                         config_hash = digest(parameters)
                         key = (dataset, kind, train_seed, config_hash)
@@ -149,7 +154,7 @@ def reference_reconstruction(task, state, kind="interpolation",prior=None):
 
 def tune(suite, freeze_output, data_root=None):
     # Only validation records are evaluated here. Official test arrays are not read.
-    from methods.quality_acquisition.candidates import HistoricalModel
+    from methods.models import load_model
     root, out = data_root_for(suite,data_root), output_root(suite)
     catalog = read_json(out/"model_catalog.json")
     log, thresholds, selected = [], {}, []
@@ -191,7 +196,7 @@ def tune(suite, freeze_output, data_root=None):
             candidates=list({e["checkpoint_hash"]:e for e in all_candidates}.values())
             scores = defaultdict(list)
             for e in candidates:
-                model = HistoricalModel.load(e["checkpoint"])
+                model = load_model(e["checkpoint"], device=suite.get("device", "cpu"))
                 for task,reference,state in validation_states:
                     rng = np.random.default_rng(seed_for(tuning_seed,task.task_id,"configuration_selection"))
                     prediction,_ = model.predict_and_sample(task,state,2,rng,kind)

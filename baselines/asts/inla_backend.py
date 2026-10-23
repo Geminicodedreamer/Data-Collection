@@ -36,7 +36,9 @@ class INLABackend:
                 str(self.config["range_probability"]), str(self.config["sigma_prior"]),
                 str(self.config["sigma_probability"])]
             environment = os.environ.copy()
-            environment["R_LIBS_USER"] = str(Path(__file__).resolve().parent/".R/library")
+            # Honor the server's installed R-INLA library; retain the bundled
+            # location as the default for standalone baseline installations.
+            environment.setdefault("R_LIBS_USER", str(Path(__file__).resolve().parent/".R/library"))
             completed = subprocess.run(command, capture_output=True, text=True, check=False,
                 timeout=self.config["inla_timeout"], cwd=directory, env=environment)
             if completed.returncode:

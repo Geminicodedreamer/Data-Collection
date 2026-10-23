@@ -11,18 +11,18 @@ from .utils import read_json, atomic_json, file_hash, array_hash, digest, enviro
 from .data import SparseDataset, build_task
 from .runner import AcquisitionRunner
 from .metrics import evaluate_delivery
-from methods.quality_acquisition.candidates import HistoricalModel
+from methods.models import fit_model, load_model
 
 _CACHE = {}
 _MODEL_CACHE = {}
 _NATIVE_CACHE = {}
 
-def cached_model(path):
-    key = str(Path(path).resolve())
+def cached_model(path, device="cpu"):
+    key = (str(Path(path).resolve()), str(device))
     hash_value = file_hash(path)
     if key not in _MODEL_CACHE or _MODEL_CACHE[key][0] != hash_value:
         _MODEL_CACHE.clear()
-        _MODEL_CACHE[key] = (hash_value, HistoricalModel.load(path))
+        _MODEL_CACHE[key] = (hash_value, load_model(path, device=device))
     return _MODEL_CACHE[key][1]
 
 def execute(request):
@@ -30,7 +30,7 @@ def execute(request):
     if command == "train":
         from .development import training_source
         source = training_source(request["dataset"],request["data_root"],request.get("layout","current"))
-        model = HistoricalModel.fit(source, request["model_config"], np.random.default_rng(request["train_seed"]))
+        model = fit_model(source, request["model_config"], np.random.default_rng(request["train_seed"]))
         model.metadata["data_hash"]=request["data_hash"]
         model.metadata["training_source"]=request["training_source"]
         model.metadata["deterministic_training"]=request["deterministic_training"]
@@ -95,10 +95,10 @@ def execute(request):
                 _NATIVE_CACHE.clear()
                 _NATIVE_CACHE[native_key]=NativeAdapter(method,spec["native_checkpoints"],spec.get("device","cpu"))
             native=_NATIVE_CACHE[native_key]
-            model=cached_model(spec["stopper_checkpoint"]) if spec.get("stopper_checkpoint") else None
+            model=cached_model(spec["stopper_checkpoint"], spec.get("device", "cpu")) if spec.get("stopper_checkpoint") else None
         else:
             _NATIVE_CACHE.clear()
-            model,native=cached_model(spec["checkpoint"]),None
+            model,native=cached_model(spec["checkpoint"], spec.get("device", "cpu")),None
     model_load_seconds=time.perf_counter()-model_start
     from .resources import ResourceMonitor
     monitor=ResourceMonitor().start()

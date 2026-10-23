@@ -43,7 +43,14 @@ class AcquisitionRunner:
             from .synthetic import FinitePolicy
             self.policy = FinitePolicy(task, finite_tables, finite_prior, method, config, self.policy_rng)
         elif native is None:
-            self.policy = SharedModelPolicy(method, config.get("policy", {}), self.policy_rng)
+            from methods.joint_acquisition import METHODS as JOINT_METHODS, MODEL_KINDS
+            if method in JOINT_METHODS:
+                if model is None or model.metadata.get("model_kind") not in MODEL_KINDS:
+                    raise ValueError("Joint acquisition requires a frozen joint reconstructor")
+                from methods.joint_acquisition.policy import JointPolicy
+                self.policy = JointPolicy(model, method, config.get("policy", {}), self.policy_rng)
+            else:
+                self.policy = SharedModelPolicy(method, config.get("policy", {}), self.policy_rng)
             self.policy.reset(task.public_view(), self.oracle.state())
         else:
             self.policy = None

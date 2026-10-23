@@ -39,6 +39,14 @@ def load_suite(path, _seen=None):
         if key in data.get("policy",{}) and int(data["policy"][key])<1: raise ValueError(f"Invalid policy {key}")
     if any(m in ("pga_dps","physense","dspo","sgp_aipp","asts") for m in data.get("methods",[])) and (data.get("cost_model","unit")!="unit" or data.get("bundle_size",1)!=1):
         raise ValueError("Native reference selectors retain unit costs and native purchase units")
+    from methods.joint_acquisition import METHODS as JOINT_METHODS, MODEL_KINDS
+    if any(m in JOINT_METHODS for m in data.get("methods", [])):
+        if any(k not in MODEL_KINDS for k in data.get("reconstructors", [])):
+            raise ValueError("Joint selectors require joint reconstructors; use separate suites for historical/native comparisons")
+        if data.get("mode") == "exact":
+            raise ValueError("Joint selectors do not implement finite-model exact planning")
+    if "jar_frozen_order" in data.get("methods", []) and data.get("mode") != "fixed_budget":
+        raise ValueError("Frozen-order diagnostic requires fixed-budget mode")
     data["suite_path"] = str(path)
     return data
 

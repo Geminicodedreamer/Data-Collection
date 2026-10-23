@@ -2,7 +2,7 @@
 
 本项目根据《实验计划与代码改造》构建统一的数据采购、重建、质量规划、独立核验和评测系统。默认入口是 `python -m collectbench`。原作者基线及其来源锁定文件继续保留。
 
-本次交付的是完整项目代码、配置、合同测试源码和运行文档；没有执行测试、训练、调参、smoke 或实验，没有生成实验成绩、预训练权重或虚构的冻结阈值。
+已上传的实验结果位于 `results/`。新增的 JAR 选点／重建交叉实验、在线决策对照、GPU 用法及可直接交给服务器 chat 的提示词见 [诊断实验运行指南](server/ACQUISITION_DIAGNOSTICS.md)。该入口复用现有模型与冻结阈值，不必重新训练全部基线。下面的统一入口保留原 CollectBench 工作流。
 
 ## 安装与目录
 
@@ -19,12 +19,13 @@ python -m pip install -e .
 - `methods/heuristics.py`、`methods/hec_adapter.py`：同模型选择器与 HEC 原文目标参考实现。
 - `methods/baseline_adapters/`：五个文献基线、固定预算计划与公共停止器。
 - `experiments/collection/suites/`：E0–E11、原生预算比较、核验及敏感性配置。
-- `tests/collection/`：九类合同和数学性质测试源码。本次未运行。
+- `methods/joint_acquisition/`：JAR 联合重建与效果预测、条件规划、单步及冻结顺序对照。
+- `tests/collection/`：合同、数学性质、JAR、诊断配对和阈值审计测试。
 - `docs/collection/`：架构、合同证明依据、要求映射与操作说明。
 
 ## 统一入口
 
-以下命令是完整实现的后续使用接口；本次构建没有运行它们。
+以下是完整训练与评测接口；已训练模型的诊断实验请使用上面的独立指南。
 
 ```powershell
 python -m collectbench preflight --data-root data/sparse_data --suite experiments/collection/suites/e0.yaml
