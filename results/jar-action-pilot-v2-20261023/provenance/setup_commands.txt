@@ -1,0 +1,29 @@
+Actual setup commands, 2026-10-23 (Asia/Shanghai).
+cwd: /data4/ybwang/Data-Collection
+git fetch origin refs/heads/fix/jar-acquisition-diagnostics-v2:refs/remotes/origin/fix/jar-acquisition-diagnostics-v2
+git status --short
+git worktree list
+git branch --list 'results/jar-action-pilot-v2-*'
+nvidia-smi --query-gpu=index,uuid,name,utilization.gpu,memory.used,memory.free --format=csv
+GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach /data4/ybwang/Data-Collection-action-pilot-v2-20261023 0382a9fcbc3043b8918d9ad3697190254739aff5
+cwd: /data4/ybwang/Data-Collection-action-pilot-v2-20261023
+cat docs/JAR_PILOT_SERVER_PROMPT.md
+cat docs/JAR_ACTION_DIAGNOSTICS.md
+cat docs/JAR_ACTION_RESEARCH_PLAN.md
+git rev-parse HEAD origin/fix/jar-acquisition-diagnostics-v2
+git status --short
+mkdir -p artifacts/jar-action-pilot-v2/provenance artifacts/jar-action-pilot-v2/scripts artifacts/jar-action-pilot-v2/tmp artifacts/jar-action-pilot-v2/cache
+
+The original checkout had 14 data/sparse_data/*/index.jsonl modifications from the prior diagnostic. All were preserved. No reset, clean, or model/data/index restoration was performed in this new worktree. New helper scripts are under ignored artifacts only.
+
+Pilot launch after successful smoke and pilot preflight:
+tmux new-session -d -s jar-action-pilot-v2-20261023 'bash --noprofile --norc /data4/ybwang/Data-Collection-action-pilot-v2-20261023/artifacts/jar-action-pilot-v2/scripts/run_pilot.sh > /data4/ybwang/Data-Collection-action-pilot-v2-20261023/artifacts/jar-action-pilot-v2/pilot-tmux.log 2>&1'
+
+Result-only worktree preparation (after pilot completed):
+git ls-remote --heads origin results/jar-action-pilot-v2-20261023
+GIT_LFS_SKIP_SMUDGE=1 git worktree add --no-checkout -b results/jar-action-pilot-v2-20261023 /data4/ybwang/Data-Collection-action-results-v2-20261023 0382a9fcbc3043b8918d9ad3697190254739aff5
+cwd: /data4/ybwang/Data-Collection-action-results-v2-20261023
+git sparse-checkout set results
+GIT_LFS_SKIP_SMUDGE=1 git read-tree -mu HEAD
+
+Each experiment and offline check command is additionally recorded as exact argv in commands.jsonl, with timestamps, PID, environment, elapsed wall time and exit code. Source and publication worktrees are independent. No old result directory is overwritten.

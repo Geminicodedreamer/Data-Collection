@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+export PYTHONNOUSERSITE=1
+export PYTHONUNBUFFERED=1
+export PYTHONHASHSEED=0
+export CUDA_VISIBLE_DEVICES=0
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export JAR_ACTION_REPO=/data4/ybwang/Data-Collection-action-pilot-v2-20261023
+export JAR_ACTION_ROOT="$JAR_ACTION_REPO/artifacts/jar-action-pilot-v2"
+export JAR_ACTION_PYTHON=/data4/ltfeng/qmix/venv/bin/python
+export TMPDIR="$JAR_ACTION_ROOT/tmp"
+export XDG_CACHE_HOME="$JAR_ACTION_ROOT/cache"
+export TORCH_HOME="$JAR_ACTION_ROOT/cache/torch"
+export PATH=/data4/ltfeng/qmix/venv/bin:$PATH
+cd "$JAR_ACTION_REPO"
