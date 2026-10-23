@@ -7,6 +7,7 @@ import pytest
 
 from collectbench.utils import atomic_json, digest, file_hash, read_json
 from server import action_value_diagnostics as builder
+from collectbench.action_value_study import PROFILE_DEFAULTS, validate_study_manifest
 
 
 RESULTS = Path(__file__).resolve().parents[2] / "results"
@@ -176,3 +177,124 @@ def test_preflight_rejects_changed_checkpoint_and_training_sidecar(tmp_path, mon
     task["jar_checkpoint_hash"] = "changed"
     with pytest.raises(ValueError, match="Checkpoint hash mismatch"):
         builder.preflight(manifest, "cpu")
+
+
+def _cli_manifest(tmp_path, *args):
+    path = tmp_path / "manifest.json"
+    assert builder.main(["build", "--results", str(RESULTS), "--manifest", str(path), *args]) == 0
+    return read_json(path)
+
+
+def test_cli_defaults_to_frozen_28_task_pilot_without_changing_search(tmp_path):
+    manifest = _cli_manifest(tmp_path)
+    builder.validate_manifest(manifest)
+    assert manifest["expected_task_count"] == 28
+    assert manifest["selection_seeds"] == [0, 1]
+    assert manifest["diagnostic"] == PROFILE_DEFAULTS["pilot"]["diagnostic"]
+    assert len(manifest["validation_panel"]) == 7
+    assert all(len(panel["ids"]) == 2 for panel in manifest["validation_panel"].values())
+    study = manifest["study"]
+    assert study["phase"] == study["registered_profile"] == "pilot"
+    assert [question["id"] for question in study["questions"]] == ["H1", "H2", "H3"]
+    assert study["expected_task_count"] == 28 and not study["explicit_overrides"]
+    assert manifest["study_hash"] == digest(study)
+    frozen = read_json(RESULTS / "configuration/frozen_protocols.json")
+    for task in manifest["tasks"]:
+        protocol = frozen["jar_" + task["dataset"]]["data"]
+        assert task["config"]["policy"] == protocol["policy"]
+        assert task["thresholds"] == protocol["thresholds"][task["dataset"]]["medium"]
+        assert task["config"]["action_value_study_hash"] == task["provenance"]["action_value_study_hash"] == manifest["study_hash"]
+
+
+def test_profiles_nest_stable_samples_and_expanded_is_explicit(tmp_path):
+    smoke = _cli_manifest(tmp_path / "smoke", "--profile", "smoke")
+    pilot = _cli_manifest(tmp_path / "pilot", "--profile", "pilot")
+    expanded = _cli_manifest(tmp_path / "expanded", "--profile", "expanded")
+    assert smoke["expected_task_count"] == 1
+    assert smoke["selection_seeds"] == [0]
+    assert smoke["diagnostic"]["state_fractions"] == [0., .2]
+    assert expanded["expected_task_count"] == 159
+    assert expanded["study"]["registered_profile"] == "expanded"
+    assert expanded["diagnostic"] == builder.DEFAULT_DIAGNOSTIC
+    assert smoke["tasks"][0]["sample_id"] == pilot["validation_panel"]["movement_rss"]["ids"][0]
+    for dataset, panel in pilot["validation_panel"].items():
+        assert panel["ids"] == expanded["validation_panel"][dataset]["ids"][:2]
+
+
+def test_explicit_cli_override_is_custom_even_if_equal_to_profile(tmp_path):
+    manifest = _cli_manifest(tmp_path, "--limit-per-dataset", "2", "--seeds", "0", "1")
+    assert manifest["expected_task_count"] == 28
+    assert manifest["study"]["registered_profile"] == "custom"
+    assert manifest["study"]["requested_profile"] == "pilot"
+    assert manifest["study"]["explicit_overrides"] == ["limit", "seeds"]
+
+
+def test_direct_python_api_keeps_historical_explicit_scope_and_marks_custom():
+    manifest = builder.build_manifest(RESULTS, datasets=["movement_rss"], seeds=(3,), limit=1)
+    assert manifest["expected_task_count"] == 1
+    assert manifest["selection_seeds"] == [3]
+    assert manifest["study"]["registered_profile"] == "custom"
+    assert manifest["study"]["explicit_overrides"] == ["direct_build_manifest_api"]
+
+
+def test_study_hash_and_actual_settings_are_checked_at_execution_boundary(tmp_path):
+    manifest = _cli_manifest(tmp_path)
+    validate_study_manifest(manifest)
+    bad = deepcopy(manifest)
+    bad["study"]["purpose"] = "Claim cost savings from the pilot"
+    with pytest.raises(ValueError, match="Study hash mismatch"):
+        validate_study_manifest(bad)
+    bad["study_hash"] = digest(bad["study"])
+    with pytest.raises(ValueError, match="actual manifest settings or purpose"):
+        validate_study_manifest(bad)
+    bad = deepcopy(manifest)
+    bad["diagnostic"]["state_fractions"] = [0., .1, .2, .3]
+    with pytest.raises(ValueError, match="actual manifest settings or purpose"):
+        validate_study_manifest(bad)
+    bad = deepcopy(manifest)
+    bad["tasks"][0]["config"]["action_value_study_hash"] = "other"
+    with pytest.raises(ValueError, match="not bound"):
+        validate_study_manifest(bad)
+
+
+def test_insufficient_safe_sources_cannot_silently_shrink_named_pilot(tmp_path, monkeypatch):
+    original_read = builder.read_json
+
+    def restricted_read(path):
+        value = original_read(path)
+        if Path(path).name == "frozen_protocols.json":
+            for key in ("jar_movement_rss", "baseline_movement_rss"):
+                protocol = value[key]["data"]
+                protocol["selection_sources"]["movement_rss"]["ids"] = protocol["selection_sources"]["movement_rss"]["ids"][:1]
+                protocol["protocol_hash"] = digest({k: v for k, v in protocol.items() if k != "protocol_hash"})
+        return value
+
+    monkeypatch.setattr(builder, "read_json", restricted_read)
+    with pytest.raises(ValueError, match="fewer held-out"):
+        _cli_manifest(tmp_path)
+
+
+def test_missing_task_rejected_even_if_study_hash_and_counts_are_resealed(tmp_path):
+    manifest = _cli_manifest(tmp_path)
+    manifest["tasks"].pop()
+    manifest["expected_task_count"] -= 1
+    manifest["study"]["expected_task_count"] -= 1
+    manifest["study_hash"] = digest(manifest["study"])
+    for task in manifest["tasks"]:
+        task["config"]["action_value_study_hash"] = manifest["study_hash"]
+        task["provenance"]["action_value_study_hash"] = manifest["study_hash"]
+    with pytest.raises(ValueError, match="cross product"):
+        validate_study_manifest(manifest)
+
+
+@pytest.mark.parametrize("change, error", [
+    (lambda task: task["diagnostic"].update(random_batches=1), "Per-task diagnostic"),
+    (lambda task: task["config"].update(mode="fixed_quality"), "fixed-budget"),
+    (lambda task: task["config"].update(budget_fraction=.3), "fixed-budget"),
+    (lambda task: task["config"].update(split="test"), "forbid test"),
+])
+def test_execution_study_validation_checks_each_task_contract(tmp_path, change, error):
+    manifest = _cli_manifest(tmp_path)
+    change(manifest["tasks"][0])
+    with pytest.raises(ValueError, match=error):
+        validate_study_manifest(manifest)

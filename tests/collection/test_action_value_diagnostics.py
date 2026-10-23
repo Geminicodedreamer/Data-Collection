@@ -85,17 +85,18 @@ def test_plan_never_reads_hidden_values_and_evaluator_keeps_paid_state(trained):
 
 
 def test_regret_distinguishes_screening_from_scoring_with_tied_best():
-    plan = dict(group_names=["z", "a"], predicted_group_losses=[3., 2.])
+    plan = dict(group_names=["z", "a"], predicted_group_losses=[3., 2.], predicted_rho=3.)
     # Pool-best C was excluded. Within shortlist, prediction incorrectly picks A.
     rows = [dict(action_id=name, origins=origins, units=[index], cost=1.,
         predicted_horizon_rho=predicted, predicted_one_step_rho=predicted,
-        true_horizon_rho=actual, true_one_step_rho=actual, true_horizon_nmae=actual / 10)
+        true_horizon_rho=actual, true_one_step_rho=actual, true_horizon_nmae=actual / 10, final_cost=2.,
+        continuation=[dict(units=[index]), dict(units=[3])])
         for index, (name, origins, predicted, actual) in enumerate([
             ("A", ["jar_shortlist"], 0., 5.), ("B", ["jar_shortlist"], 1., 3.),
             ("C", ["random_0"], 2., 1.)])]
     singles = [dict(predicted_group_gain=[1., -1.], true_group_gain=[-1., -1.],
                     predicted_rho_gain=1., true_rho_gain=-1.)]
-    result = replay.summarize_state(plan, rows, singles, dict(group_losses={"a": 1., "z": 2.}))
+    result = replay.summarize_state(plan, rows, singles, dict(group_losses={"a": 1., "z": 2.}, rho=2.))
     assert result["screening_regret"] == 2.
     assert result["scoring_regret"] == 2.
     assert result["total_regret"] == 4.
@@ -104,8 +105,41 @@ def test_regret_distinguishes_screening_from_scoring_with_tied_best():
     assert result["group_risk_bias"] == [1., 1.]
     assert result["effect_rho_rank_correlation"] is None
     rows[1]["true_horizon_rho"] = 1.
-    tied = replay.summarize_state(plan, rows, singles, dict(group_losses={"a": 1., "z": 2.}))
+    tied = replay.summarize_state(plan, rows, singles, dict(group_losses={"a": 1., "z": 2.}, rho=2.))
     assert tied["shortlist_best_hit"] and tied["screening_regret"] == 0.
+
+
+def test_research_metrics_expose_false_optimism_and_matched_horizon_choice():
+    plan = dict(group_names=["global"], predicted_group_losses=[.5], predicted_rho=5.)
+    before = dict(group_losses={"global": 1.}, rho=10.)
+    singles = [dict(predicted_group_gain=[.1], true_group_gain=[-.2],
+        predicted_rho_gain=1., true_rho_gain=-2.)]
+    # Full predicts A best, while Myopic predicts B best. Real continuation
+    # favors B at identical cost. C is outside the JAR shortlist.
+    rows = [dict(action_id=name, units=[unit], origins=["jar_shortlist"] if unit < 2 else ["random_0"],
+        cost=1., final_cost=2., continuation=[dict(units=[unit]), dict(units=[3])],
+        predicted_horizon_rho=horizon, predicted_one_step_rho=single,
+        true_one_step_rho=actual_single, true_horizon_rho=actual_horizon, true_horizon_nmae=nmae)
+        for unit, (name, horizon, single, actual_single, actual_horizon, nmae) in enumerate([
+            ("A", 1., 4., 11., 9., .9), ("B", 2., 3., 9., 6., .6),
+            ("C", 3., 6., 10., 8., .8)])]
+    summary = replay.summarize_state(plan, rows, singles, before)
+    assert summary["false_optimism_fraction"] == .5
+    assert summary["false_optimism_count"] == 1 and summary["optimistic_action_count"] == 2
+    assert summary["risk_bias_mean"] == -.5 and summary["risk_underestimate_fraction"] == 1.
+    assert summary["full_minus_myopic_horizon_rho"] == 3.
+    assert summary["full_minus_myopic_horizon_nmae"] == pytest.approx(.3)
+    assert summary["full_vs_myopic_choice_diff"] and summary["full_myopic_horizon_outcome"] == 1
+    assert summary["comparison_horizon_cost"] == 2. and summary["comparison_horizon_steps"] == 2
+    for row in rows:
+        row["predicted_one_step_rho"] = 6.
+    no_optimism = replay.summarize_state(plan, rows, singles, before)
+    assert no_optimism["false_optimism_fraction"] is None
+    assert no_optimism["optimistic_action_count"] == 0
+    assert no_optimism["predicted_one_step_gain_rank_correlation"] is None
+    rows[0]["final_cost"] = 3.
+    with pytest.raises(ValueError, match="equal finite horizon costs"):
+        replay.summarize_state(plan, rows, singles, before)
 
 
 @pytest.mark.parametrize("device", ["cpu", pytest.param("cuda", marks=pytest.mark.skipif(

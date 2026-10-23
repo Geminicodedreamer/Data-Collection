@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from collectbench.threshold_audit import _validate_protocol, load_protocols
 from collectbench.development import checkpoint_training_ids as training_ids
+from collectbench.action_value_study import build_study, resolve_profile, validate_study
 from collectbench.utils import atomic_json, digest, file_hash, read_json
 from server.acquisition_diagnostics import remap
 
@@ -67,7 +68,8 @@ def validate_diagnostic(settings):
 
 
 def build_manifest(results, *, datasets=None, seeds=(0, 1, 2), mappings=(), data_root=None,
-                   limit=8, threshold_protocol=None, diagnostic=None):
+                   limit=8, threshold_protocol=None, diagnostic=None, study_profile=None,
+                   study_overrides=()):
     results = Path(results)
     configs = read_json(results / "configuration/jar_configs.json")
     protocols = read_json(results / "configuration/frozen_protocols.json")
@@ -171,7 +173,7 @@ def build_manifest(results, *, datasets=None, seeds=(0, 1, 2), mappings=(), data
                         original_result_source_commit="9e1afebc60e2ee3c5deee31e5a1953d729cc834f")))
     source_files = {p.relative_to(results).as_posix(): file_hash(p) for p in
                     (results / "configuration/jar_configs.json", results / "configuration/frozen_protocols.json")}
-    return dict(schema=SCHEMA, tasks=tasks, diagnostic=settings, expected_task_count=len(tasks),
+    manifest = dict(schema=SCHEMA, tasks=tasks, diagnostic=settings, expected_task_count=len(tasks),
                 purpose="held-out development action-value diagnosis; not final test performance or improvement evidence",
                 validation_panel=panels, panel_rule=PANEL_RULE, limit_per_dataset=limit,
                 selection_seeds=list(seeds), checkpoint_training_master_seed=0,
@@ -179,6 +181,18 @@ def build_manifest(results, *, datasets=None, seeds=(0, 1, 2), mappings=(), data
                 threshold_revision=None if threshold_protocol is None else
                     dict(path=str(threshold_protocol), sha256=file_hash(threshold_protocol)),
                 inla_required=False)
+    # Preserve the historical Python API's explicit limit/seeds behavior, while the CLI
+    # defaults to a much smaller purposeful pilot. API calls are honestly labeled custom.
+    overrides = list(study_overrides) if study_profile is not None else ["direct_build_manifest_api"]
+    study = build_study(requested_profile=study_profile or "expanded", explicit_overrides=overrides,
+        diagnostic=settings, validation_panel=panels, selection_seeds=seeds,
+        limit_per_dataset=limit, tasks=tasks, thresholds_changed=changed)
+    manifest.update(study=study, study_hash=digest(study))
+    for task in tasks:
+        task["config"]["action_value_study_hash"] = manifest["study_hash"]
+        task["provenance"]["action_value_study_hash"] = manifest["study_hash"]
+    validate_study(manifest)
+    return manifest
 
 
 def validate_manifest(manifest):
@@ -187,6 +201,7 @@ def validate_manifest(manifest):
     validate_diagnostic(manifest["diagnostic"])
     if manifest.get("expected_task_count") != len(manifest["tasks"]):
         raise ValueError("Manifest task count mismatch")
+    validate_study(manifest)
     seen = set()
     for task in manifest["tasks"]:
         key = (task["dataset"], task["sample_id"], task["master_seed"])
@@ -286,7 +301,8 @@ def preflight(manifest, device="cuda"):
     report.update(task_count=len(manifest["tasks"]), source_count=len(sources), checkpoints_verified=True,
                   data_hashes_verified=True, actual_development_partitions_verified=True,
                   thresholds_changed=manifest["thresholds_changed"], inla_required=False,
-                  test_records_evaluated=0)
+                  test_records_evaluated=0, study_hash=manifest["study_hash"],
+                  profile=manifest["study"]["registered_profile"], purpose=manifest["study"]["purpose"])
     return report
 
 
@@ -296,16 +312,18 @@ def main(argv=None):
     build = sub.add_parser("build")
     build.add_argument("--results", default=str(ROOT / "results"))
     build.add_argument("--manifest", required=True)
+    build.add_argument("--profile", choices=("smoke", "pilot", "expanded"), default="pilot",
+                       help="pilot is the default; expanded must be explicitly requested after review")
     build.add_argument("--datasets", nargs="+")
-    build.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    build.add_argument("--seeds", type=int, nargs="+")
     build.add_argument("--path-map", action="append", default=[], metavar="OLD=NEW")
     build.add_argument("--data-root")
-    build.add_argument("--limit-per-dataset", type=int, default=8)
+    build.add_argument("--limit-per-dataset", type=int)
     build.add_argument("--threshold-protocol")
-    build.add_argument("--state-fractions", type=float, nargs="+", default=DEFAULT_DIAGNOSTIC["state_fractions"])
-    build.add_argument("--state-selectors", nargs="+", default=DEFAULT_DIAGNOSTIC["state_selectors"])
-    build.add_argument("--random-batches", type=int, default=4)
-    build.add_argument("--max-single-units", type=int, default=32)
+    build.add_argument("--state-fractions", type=float, nargs="+")
+    build.add_argument("--state-selectors", nargs="+")
+    build.add_argument("--random-batches", type=int)
+    build.add_argument("--max-single-units", type=int)
     check = sub.add_parser("check")
     check.add_argument("--manifest", required=True)
     check.add_argument("--device", default="cuda")
@@ -317,18 +335,24 @@ def main(argv=None):
             if "=" not in value or any(not x for x in value.split("=", 1)):
                 parser.error("--path-map requires nonempty OLD=NEW prefixes")
             mappings.append(tuple(value.split("=", 1)))
-        settings = dict(state_fractions=args.state_fractions, state_selectors=args.state_selectors,
-                        random_batches=args.random_batches, max_single_units=args.max_single_units)
-        manifest = build_manifest(args.results, datasets=args.datasets, seeds=args.seeds, mappings=mappings,
-            data_root=args.data_root, limit=args.limit_per_dataset, threshold_protocol=args.threshold_protocol,
-            diagnostic=settings)
+        profile = resolve_profile(args.profile, datasets=args.datasets, seeds=args.seeds,
+            limit=args.limit_per_dataset, threshold_protocol=args.threshold_protocol,
+            diagnostic_overrides=dict(state_fractions=args.state_fractions, state_selectors=args.state_selectors,
+                                      random_batches=args.random_batches, max_single_units=args.max_single_units))
+        manifest = build_manifest(args.results, datasets=profile["datasets"], seeds=profile["seeds"], mappings=mappings,
+            data_root=args.data_root, limit=profile["limit"], threshold_protocol=args.threshold_protocol,
+            diagnostic=profile["diagnostic"], study_profile=profile["requested_profile"],
+            study_overrides=profile["explicit_overrides"])
         validate_manifest(manifest)
         path = Path(args.manifest)
         if path.exists() and read_json(path) != manifest:
             raise ValueError("Manifest already exists with different settings; use a new output path")
         atomic_json(path, manifest)
         print(json.dumps(dict(manifest=str(path), tasks=len(manifest["tasks"]), split="held_out_development",
-                              thresholds_changed=manifest["thresholds_changed"])))
+            profile=manifest["study"]["registered_profile"], requested_profile=args.profile,
+            study_hash=manifest["study_hash"], explicit_overrides=profile["explicit_overrides"],
+            purpose=manifest["study"]["purpose"], next_step=manifest["study"]["next_step"],
+            thresholds_changed=manifest["thresholds_changed"])))
     else:
         report = preflight(read_json(args.manifest), args.device)
         if args.report:

@@ -180,6 +180,8 @@ def plan_state(task, state, model, asts, policy_config, settings, seed):
     return dict(state_hash=state.hash, cost_total=state.cost_total,
                 prediction=deliver(field.prediction, state, task).tolist(),
                 group_names=[g.name for g in task.quality_contract.groups],
+                group_epsilons=[g.epsilon for g in task.quality_contract.groups],
+                predicted_rho=float(policy._rho(field.group_risks)),
                 predicted_group_losses=field.group_risks.tolist(), actions=rows, single_units=singles,
                 depth=policy.depth, outcome_samples=policy.outcomes, batch_size=count,
                 reconstruction_evaluation_upper_bound=evaluation_bound,
@@ -198,6 +200,12 @@ def _correlation(x, y):
 
 def summarize_state(plan, rows, single_rows, before):
     """Separate root screening regret from scoring regret at a matched horizon."""
+    costs = np.asarray([row["final_cost"] for row in rows], float)
+    if not np.isfinite(costs).all() or not np.allclose(costs, costs[0], rtol=0., atol=1e-8):
+        raise ValueError("Root-choice comparison requires equal finite horizon costs")
+    steps = [len(row["continuation"]) for row in rows]
+    if len(set(steps)) != 1 or not steps[0]:
+        raise ValueError("Root-choice comparison requires equal positive realized horizon lengths")
     shortlist = [row for row in rows if "jar_shortlist" in row["origins"]]
     ordered = lambda r: (r["predicted_horizon_rho"], r["cost"], r["units"])
     chosen = min(shortlist, key=ordered)
@@ -213,6 +221,17 @@ def summarize_state(plan, rows, single_rows, before):
     sign = lambda a: np.where(np.abs(a) <= 1e-12, 0., np.sign(a))
     predicted_risk = np.asarray(plan["predicted_group_losses"])
     true_risk = np.asarray([before["group_losses"][name] for name in plan["group_names"]])
+    predicted_gain = float(plan["predicted_rho"]) - np.asarray([r["predicted_one_step_rho"] for r in rows])
+    true_gain = float(before["rho"]) - np.asarray([r["true_one_step_rho"] for r in rows])
+    # Numerical ties are distinct from improvements; these tolerances are not
+    # tuned decision thresholds or a criterion for accepting a research claim.
+    predicted_tolerance = 1e-12 + 1e-9 * abs(float(plan["predicted_rho"]))
+    true_tolerance = 1e-12 + 1e-9 * abs(float(before["rho"]))
+    optimistic = predicted_gain > predicted_tolerance
+    false_optimism = optimistic & (true_gain <= true_tolerance)
+    optimism_count = int(optimistic.sum())
+    paired_delta = float(chosen["true_horizon_rho"] - one_step_choice["true_horizon_rho"])
+    equal = np.isclose(chosen["true_horizon_rho"], one_step_choice["true_horizon_rho"], rtol=1e-9, atol=1e-12)
     best_ids = {r["action_id"] for r in rows if np.isclose(r["true_horizon_rho"], best, rtol=1e-9, atol=1e-12)}
     in_shortlist = {r["action_id"] for r in shortlist}
     return dict(pool_size=len(rows), shortlist_size=len(shortlist),
@@ -230,6 +249,18 @@ def summarize_state(plan, rows, single_rows, before):
         # Signed bias and absolute calibration error are reported per group too.
         group_risk_bias=(predicted_risk - true_risk).tolist(),
         group_risk_absolute_error=np.abs(predicted_risk - true_risk).tolist(),
+        risk_bias_mean=float(np.mean(predicted_risk - true_risk)),
+        risk_mae_mean=float(np.mean(np.abs(predicted_risk - true_risk))),
+        risk_underestimate_fraction=float(np.mean(predicted_risk < true_risk - (1e-12 + 1e-9 * np.abs(true_risk)))),
+        predicted_one_step_gain_rank_correlation=_correlation(predicted_gain, true_gain),
+        false_optimism_fraction=float(false_optimism.sum() / optimism_count) if optimism_count else None,
+        false_optimism_count=int(false_optimism.sum()), optimistic_action_count=optimism_count,
+        full_minus_myopic_horizon_rho=paired_delta,
+        full_minus_myopic_horizon_nmae=float(chosen["true_horizon_nmae"] - one_step_choice["true_horizon_nmae"]),
+        full_vs_myopic_choice_diff=chosen["action_id"] != one_step_choice["action_id"],
+        full_myopic_horizon_outcome=0 if equal else -1 if paired_delta < 0 else 1,
+        comparison_horizon_cost=float(costs[0]),
+        comparison_horizon_steps=steps[0], multi_step_comparison_eligible=steps[0] > 1,
         effect_sign_agreement=float(np.mean(sign(predicted) == sign(actual))),
         effect_mae=float(np.mean(np.abs(predicted - actual))),
         effect_rho_rank_correlation=_correlation([r["predicted_rho_gain"] for r in single_rows],
@@ -427,7 +458,10 @@ def run_task(spec, output, *, device="cpu", diagnostic=None, resume=False, sourc
                 if state.hash not in cache:
                     plan = plan_state(task, state, model, asts, config.get("policy", {}), settings, replay_seed)
                     atomic_json(folder / "plan.json", plan)  # Commit before evaluator reads truth.
+                    frozen_plan_hash = digest(plan)
                     evaluated, arrays = evaluate_plan(task, state, model, plan, reference)
+                    if digest(plan) != frozen_plan_hash:
+                        raise ValueError("Action plan changed during true-return evaluation")
                     cache.clear()  # Bound memory to one state's prediction arrays.
                     cache[state.hash] = (plan, evaluated, arrays)
                 else:
@@ -436,6 +470,7 @@ def run_task(spec, output, *, device="cpu", diagnostic=None, resume=False, sourc
                 np.savez_compressed(folder / "predictions.npz", before=np.asarray(plan["prediction"]), **arrays)
                 atomic_json(folder / "evaluation.json", evaluated)
                 result = dict(prefix, status="completed", identity_hash=digest(identity),
+                    frozen_plan_hash=digest(plan),
                     summary=evaluated["summary"],
                     artifact_hashes={name: file_hash(folder / name) for name in
                         ("paid_state.npz", "plan.json", "predictions.npz", "evaluation.json")})
@@ -465,6 +500,9 @@ def run_manifest(manifest, output, *, device="cpu", resume=False):
     keys = [(s["dataset"], s["sample_id"], s.get("master_seed", 0)) for s in manifest["tasks"]]
     if len(set(keys)) != len(keys):
         raise ValueError("Duplicate replay tasks would reweight the diagnostic panel")
+    if "study" in manifest:
+        from .action_value_study import validate_study_manifest
+        validate_study_manifest(manifest)
     output = Path(output)
     identity = dict(manifest_hash=digest(manifest), source=source_identity(),
                     environment=runtime_identity(device), device=device)
@@ -489,6 +527,7 @@ def run_manifest(manifest, output, *, device="cpu", resume=False):
         result["elapsed_seconds"] = time.perf_counter() - started
         results.append(result)
         atomic_json(output / "results.json", dict(schema=SCHEMA, results=results,
+            manifest_hash=digest(manifest), study=manifest.get("study"), study_hash=manifest.get("study_hash"),
             completed=sum(r["status"] == "completed" for r in results),
             failed=sum(r["status"] == "failed" for r in results),
             interpretation="development diagnostics, not independent test performance or cost savings"))
@@ -496,7 +535,12 @@ def run_manifest(manifest, output, *, device="cpu", resume=False):
     fields = ["dataset", "sample_id", "master_seed", "independent_unit", "state_selector", "status",
         "requested_fraction", "actual_fraction", "state_hash", "cost_total", "pool_size", "shortlist_size",
         "shortlist_best_hit", "screening_regret", "scoring_regret", "total_regret", "horizon_rank_correlation",
-        "one_step_rank_correlation", "effect_sign_agreement", "effect_mae", "effect_rho_rank_correlation", "error"]
+        "one_step_rank_correlation", "effect_sign_agreement", "effect_mae", "effect_rho_rank_correlation",
+        "risk_bias_mean", "risk_mae_mean", "risk_underestimate_fraction",
+        "predicted_one_step_gain_rank_correlation", "false_optimism_fraction", "false_optimism_count",
+        "optimistic_action_count", "full_minus_myopic_horizon_rho", "full_minus_myopic_horizon_nmae",
+        "full_vs_myopic_choice_diff", "full_myopic_horizon_outcome", "comparison_horizon_cost",
+        "comparison_horizon_steps", "multi_step_comparison_eligible", "duplicate_of_fraction", "error"]
     with (output / "records.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
@@ -506,7 +550,7 @@ def run_manifest(manifest, output, *, device="cpu", resume=False):
                 flat.update(row.get("summary", {}))
                 writer.writerow({field: flat.get(field) for field in fields})
     from .action_value_report import write_report
-    write_report(results, output)
+    write_report(results, output, study=manifest.get("study"))
     return results
 
 

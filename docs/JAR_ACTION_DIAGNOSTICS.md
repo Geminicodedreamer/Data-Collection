@@ -1,112 +1,153 @@
-# JAR 动作价值诊断：服务器运行说明
+# JAR 动作价值诊断：先确定算法改哪里
 
-这轮回答两个问题：好动作是否被候选筛选排除；进入候选后，搜索是否依据错误的收益预测选错动作。它复用原来的 JAR 和 ASTS 检查点，不训练模型，也不将诊断结果当作改进后的测试成绩。
+这轮先跑小规模开发诊断，目的是决定应优先改进**购买价值预测、候选批次生成，还是多步搜索评分**。现有固定预算实验中，JAR 选点经常不如随机；本轮要解释这一现象，不训练新模型、不重跑测试集，也不把诊断当成改进后的性能。
 
-## 数据与比较范围
+论文的最终目标仍然是：在稀疏移动群智感知中，根据已购数据选择下一批观测，以更低的采集费用达到所需重建精度。下面三个问题为算法设计提供证据；正式的费用—精度比较要在新方法确定后另行运行。
 
-- 默认七个数据集，每个最多 8 个开发样本。先排除 JAR 和 ASTS 的实际或配置中声明的训练样本，再按样本 ID 的固定哈希顺序选取，不读取误差或真值来筛样本。
-- Room、Movement、Metro、Tetouan、HAR 使用原冻结协议中的 `val`。Occupancy、Seoul 使用原冻结的 `train_nested`，运行前必须重新验证 `partition_training` 划分，且样本不能出现在任一检查点的训练记录中。
-- 原 ASTS 声明训练记录与 Occupancy 的嵌套开发集重叠 5 条，与 Seoul 重叠 3 条，均排除。默认最终是 **53 个源样本 × 3 个选择种子 = 159 个任务**，其中 Seoul 只有 5 个安全样本。
-- 选择种子为 `0 1 2`；每个数据集始终使用同一份训练种子 0 的模型。这不是三个独立训练种子。
-- 原有 `results/acquisition-diagnostics-20261023` 测试结果保持独立。不要把开发诊断与原测试面板混合汇总。
+## 三个问题和对应证据
 
-每个任务在已付费比例 `0 / 0.1 / 0.2 / 0.3` 附近生成随机、ASTS、完整 JAR 三种来源的状态。由于购买单位及批次不可拆分，不同状态来源的实际比例可能不同；跨来源比较不能仅凭目标比例认定成本相同。同一状态内的候选比较使用相同成本，分析同时保留实际成本和目标比例。ASTS 使用原来为 40% 预算拟合的固定排序，不为每个状态重新训练。
+| 问题 | 这轮输出 | 如何指导下一步 |
+|---|---|---|
+| **H1：预测风险和购买收益是否对应真实重建改善？** | 逐组预测风险与实际误差；单单位预测收益与实际收益的符号、排序和误差 | 若预测与实际改善失配，优先改动作价值建模和风险校准 |
+| **H2：损失来自候选筛选，还是候选内的评分？** | 原候选命中已探查最佳批次的比例；筛选遗憾、评分遗憾及总遗憾 | 若筛选损失大，改批次构造；若评分损失大，改搜索价值估计 |
+| **H3：多步评分选择的第一批数据，是否优于单步评分选择？** | 同一状态、同一候选集上的两种根动作，在**相同真实延续时域和总购买成本**下的风险与 NMAE 差值 | 判断多步评分是否值得保留，以及是否需要修正预测误差的累积 |
 
-批次取整后若没有剩余可执行动作，状态记为 `terminal_no_action`，不能冒充完成了一次动作价值评价。多个目标比例落在同一已购状态时，输出以 `duplicate_of_fraction` 标记重复状态，汇总时不要重复计数。
+H2 的参照是**已探查动作池中的最佳动作**，不是全局最优。`screening_regret + scoring_regret = total_regret` 在匹配时域的真实组风险上分解。扩展池包括原搜索候选、ASTS 排序批次、方差批次及随机批次。它能定位筛选损失，但不能单独证明损失来自批内冗余；后者需要额外干预实验。
 
-在相同已购状态上，用原模型构造候选、预测收益，再由独立评价步骤揭示该动作实际返回的数据并重建。未购真值只能进入购买模拟与评价，不得用于候选生成、预测评分或选择后续动作。反事实分支分别记账，不能把不同分支购买的数据汇入同一个状态。
+H3 只改变根动作的评分方式，后续使用同一冻结策略、读取各分支实际购买的返回值，并逐步缩短剩余规划时域。`full_minus_myopic_horizon_rho` 和 `full_minus_myopic_horizon_nmae` 为负表示完整评分所选根动作更好。两种评分选中同一动作时也要保留该对照。**这不是整条完整策略与单步策略的在线收益比较**，不能据此声称在线适应已经带来费用节省。
 
-诊断保存单单位效果预测与真实效果、候选批次的一步收益、与搜索深度及成本对应的后续收益。扩展候选池包含原搜索候选、ASTS 排序批次、方差批次和 4 个随机批次，最多评价 32 个单单位。它只给出已探查动作中的参照，不是全局最优解。延续评价逐步减少剩余搜索深度，与根节点声明的有限时域对应；它不等于在线每轮重新启动完整深度的整条采集轨迹。
+H3 还核验实际执行步数 `comparison_horizon_steps`。接近 40% 预算上限时，例如已购约 30% 的状态，可能只剩一批可买；这类状态的 `multi_step_comparison_eligible` 为假，仍用于 H1/H2，但不作为多步与单步差异的证据。不能仅凭配置中的搜索深度认定实际进行了多步比较。
 
-为使扩展动作池中的比较可重复，重放对每个动作使用独立的确定性随机数；因此这是一项受控诊断，不是生产策略共享随机数流的逐位重演。状态轨迹保留原 JAR 的候选一致性检查；同一状态的动作评分使用模型原始样本，并记录该区别，避免筛选拒绝掩盖评分问题。
+同时保留 `rho` 和 NMAE，避免把极小阈值引起的风险变化当成全面重建改善。先按原冻结阈值运行，不根据当前结果修改阈值。报告出现 H1/H2/H3 的提示，只说明需要继续验证哪个机制，不自动宣告某项研究假设成立。
 
-## CUDA 冒烟检查
+## 本轮范围：冒烟检查后只跑 pilot
 
-在仓库根目录、原实验 Python 环境中运行。原检查点及数据仍在旧路径时，不需要 `--path-map`；若路径迁移，给每个 `build` 命令添加 `--path-map /旧前缀=/新前缀` 和必要的 `--data-root /新数据根目录`。哈希必须与冻结结果一致。
+| Profile | 样本与种子 | 目标已购比例 | 诊断规模 |
+|---|---|---|---|
+| `smoke` | Movement，1 个开发样本，选择种子 0 | 0、0.2 | 1 个任务，最多 6 个状态检查点 |
+| **`pilot`（默认）** | 7 个数据集，各 2 个开发样本，选择种子 0/1 | 0、0.2、0.3 | **28 个任务，最多 252 个状态检查点** |
+| `expanded` | 7 个数据集，每个最多 8 个开发样本，选择种子 0/1/2 | 0、0.1、0.2、0.3 | 原冻结数据面板为 159 个任务；本轮不运行 |
 
-先运行 `git status --short`。工作区干净且本地尚无该分支时：
+每个状态比例均由随机、ASTS、完整 JAR 三种采集轨迹生成。Pilot 每个状态最多探查 16 个单单位，另加入 4 个随机批次。不要自行增加种子、样本、搜索深度或候选数量。此次授权只包括 `smoke` 和 `pilot`，跑完即停止，先分析再决定是否扩大。
+
+样本按元数据和样本 ID 的固定哈希顺序选取，**不根据误差、模型胜负或真值挑样本**。先排除 JAR 和 ASTS 实际或声明训练记录中的样本，再选择开发面板：
+
+- Room、Movement、Metro、Tetouan、HAR 使用冻结协议的 `val`。
+- Occupancy、Seoul 使用冻结的 `train_nested`；预检重新执行 `partition_training` 验证真实开发划分，并排除两个模型的训练记录。
+- 每个数据集仍使用原训练种子 0 的冻结模型。两个选择种子不是两个独立训练种子；同一物理对象的多个窗口也不一定相互独立。
+
+购买单位和批次不可拆分，实际已购比例可能不同于目标比例。跨状态来源不能仅凭目标比例认定成本相同；反事实动作的直接比较必须在同一已购状态内匹配成本。无可执行动作的状态记为 `terminal_no_action`；重复已购状态通过 `duplicate_of_fraction` 标记，汇总时去重。失败、终止和重复都要报告，不能补换成更容易成功的样本。
+
+未购真值只能进入购买模拟和独立评价，不能用于候选生成、预测评分或后续决策。各反事实分支分别记账，不合并它们购买的数据。动作计划先于真实收益评价保存。每个动作使用确定性的独立随机数，因此这是可重复的受控诊断，不是生产策略共享随机数流的逐位重演。状态轨迹保留原候选一致性检查；同一状态的动作评分使用模型原始样本，并记录这一差异。
+
+## 1. 检出代码并记录环境
+
+使用原实验 Python 环境。先在服务器仓库查看状态：
 
 ```bash
-git fetch origin
-git switch --track origin/fix/jar-acquisition-diagnostics-v2
-git rev-parse HEAD
+git status --short
+git fetch origin refs/heads/fix/jar-acquisition-diagnostics-v2:refs/remotes/origin/fix/jar-acquisition-diagnostics-v2
 ```
 
-本地已有该分支时用 `git switch fix/jar-acquisition-diagnostics-v2`，再 `git pull --ff-only`。如果服务器工作区有未提交实验或其他改动，创建独立 checkout/worktree 检出该远端分支，并映射现有数据和检查点路径；不要用 reset/clean 覆盖服务器工作。以下目录均相对于本次代码 checkout。
+最稳妥的方式是从刚 fetch 的远端提交建立独立 worktree，保留原实验目录和所有未提交改动：
 
 ```bash
+git worktree add --detach ../Data-Collection-jar-pilot-v2 origin/fix/jar-acquisition-diagnostics-v2
+cd ../Data-Collection-jar-pilot-v2
+mkdir -p artifacts/jar-action-pilot-v2/provenance
+git rev-parse HEAD > artifacts/jar-action-pilot-v2/provenance/code_commit.txt
+git status --porcelain > artifacts/jar-action-pilot-v2/provenance/worktree_status.txt
+python --version > artifacts/jar-action-pilot-v2/provenance/python.txt 2>&1
+python -m pip freeze > artifacts/jar-action-pilot-v2/provenance/packages.txt
+nvidia-smi > artifacts/jar-action-pilot-v2/provenance/nvidia-smi.txt
+```
+
+若上述 worktree 路径已存在，不覆盖它；核验后复用同一提交，或使用新的目录。不要用 `reset --hard`、`clean` 或强制切分支丢弃服务器工作。运行过程中不更新代码。
+
+原数据和检查点仍在冻结记录中的路径时无需映射。路径迁移时，在**每个 build 命令**后添加 `--path-map /旧前缀=/新前缀`，必要时添加 `--data-root /新数据根目录`。只改变路径，数据、归一化和模型哈希必须匹配。`--results results` 指代码仓库内保存冻结协议和训练记录的结果目录。
+
+## 2. CUDA 冒烟检查
+
+下列为 Bash 命令。启用 `pipefail`，避免 `tee` 掩盖错误退出状态；每条命令完成后检查结果再继续。
+
+```bash
+set -o pipefail
 python server/action_value_diagnostics.py build \
-  --results results \
-  --manifest artifacts/jar-action-value-v1/smoke.json \
-  --datasets movement_rss --limit-per-dataset 1 --seeds 0 \
-  --state-fractions 0 0.1
+  --profile smoke --results results \
+  --manifest artifacts/jar-action-pilot-v2/smoke.json \
+  2>&1 | tee artifacts/jar-action-pilot-v2/smoke-build.log
 
 python server/action_value_diagnostics.py check \
-  --manifest artifacts/jar-action-value-v1/smoke.json \
+  --manifest artifacts/jar-action-pilot-v2/smoke.json \
   --device cuda \
-  --report artifacts/jar-action-value-v1/smoke-preflight.json
+  --report artifacts/jar-action-pilot-v2/smoke-preflight.json \
+  2>&1 | tee artifacts/jar-action-pilot-v2/smoke-preflight.log
 
 python -m collectbench.action_value_diagnostics \
-  --manifest artifacts/jar-action-value-v1/smoke.json \
-  --output artifacts/jar-action-value-v1/smoke \
-  --device cuda --resume
+  --manifest artifacts/jar-action-pilot-v2/smoke.json \
+  --output artifacts/jar-action-pilot-v2/smoke \
+  --device cuda --resume \
+  2>&1 | tee artifacts/jar-action-pilot-v2/smoke-run.log
 ```
 
-预检会核验检查点、训练记录、数据内容、归一化和实际开发划分。CUDA 不可用时会明确失败；不要静默回退 CPU。JAR 推理使用 GPU；ASTS 这里只加载已经训练好的 JSON 排序，**不调用 INLA，不需要 R**。CPU 仍承担数据读取、记账和部分搜索逻辑，GPU 利用率不代表运行是否正确。
+预检必须确认 CUDA、冻结检查点、数据内容、归一化、实际开发划分和训练记录不相交。CUDA 不可用时停止，不静默改用 CPU。JAR 推理使用 GPU；ASTS 只加载现有排序，**不调用 INLA，不需要 R**。部分搜索和数据处理仍在 CPU，不能只凭 GPU 利用率判断运行是否正常。
 
-## 完整开发诊断
+检查 `smoke/REPORT.md`、`smoke/summary.json` 和失败日志。数据/模型哈希不匹配、泄漏、CUDA 或程序基础设施错误应先解决并记录，不能跳过预检。冻结模型的候选一致性失败须保留原始记录，不放宽容差。基础设施运行正常但模型仍拒绝部分状态时，应如实保留并在 pilot 中继续使用同一配置。
 
-先检查冒烟任务的错误及输出完整性，再运行默认面板：
+## 3. 运行 28 个 pilot 任务，然后停止
 
 ```bash
 python server/action_value_diagnostics.py build \
-  --results results \
-  --manifest artifacts/jar-action-value-v1/full.json
+  --profile pilot --results results \
+  --manifest artifacts/jar-action-pilot-v2/pilot.json \
+  2>&1 | tee artifacts/jar-action-pilot-v2/pilot-build.log
 
 python server/action_value_diagnostics.py check \
-  --manifest artifacts/jar-action-value-v1/full.json \
+  --manifest artifacts/jar-action-pilot-v2/pilot.json \
   --device cuda \
-  --report artifacts/jar-action-value-v1/full-preflight.json
+  --report artifacts/jar-action-pilot-v2/pilot-preflight.json \
+  2>&1 | tee artifacts/jar-action-pilot-v2/pilot-preflight.log
 
 python -m collectbench.action_value_diagnostics \
-  --manifest artifacts/jar-action-value-v1/full.json \
-  --output artifacts/jar-action-value-v1/full \
-  --device cuda --resume
+  --manifest artifacts/jar-action-pilot-v2/pilot.json \
+  --output artifacts/jar-action-pilot-v2/pilot \
+  --device cuda --resume \
+  2>&1 | tee artifacts/jar-action-pilot-v2/pilot-run.log
 ```
 
-修改样本、阈值、状态比例或搜索配置时，使用新的 manifest 和输出目录。相同配置的中断任务才使用 `--resume`。单张 GPU 先串行运行；不要直接启动多个完整进程争用显存。需要分片时，用 `--datasets` 为每片生成单独 manifest 和输出目录，再汇总完整面板，不按结果选择性删片。
+生成后核对 manifest：7 个数据集各 2 个开发样本、选择种子 0/1，共 28 个任务。若不符，应保留构建错误并说明，不能悄悄更换样本或扩大范围。
 
-## 可选：独立阈值敏感性条件
+单张 GPU 先串行运行，不启动多个完整进程争用显存。仅在**代码、环境、manifest 和输出目录都相同**时使用 `--resume`。任一身份改变，写入新目录并解释原因。基础设施修复可在记录差异后执行；涉及算法、阈值、模型或协议的改动不在本轮范围内。
 
-默认沿用原阈值，先定位算法问题。工具不会自动挑选能让 JAR 更好的阈值。若根据应用要求或明确的开发敏感性方案声明了归一化误差下限，可使用 `collectbench.threshold_revision` 生成新的冻结协议；原协议及结果不能覆盖。
+运行器自动输出 `REPORT.md`、`summary.json`、`records.csv`、`results.json`。若仅需重新生成报告，可运行下列命令；它不重新推理，也不修改原始动作证据：
 
 ```bash
-python -m collectbench.threshold_revision \
-  --protocol results/configuration/frozen_protocols.json \
-  --protocol-key jar_room_occupancy \
-  --declaration artifacts/declared-room-thresholds.json \
-  --output artifacts/room-threshold-sensitivity.json
-
-python server/action_value_diagnostics.py build \
-  --results results --datasets room_occupancy \
-  --threshold-protocol artifacts/room-threshold-sensitivity.json \
-  --manifest artifacts/jar-action-value-room-sensitivity/full.json
+python -m collectbench.action_value_report \
+  --results artifacts/jar-action-pilot-v2/pilot/results.json \
+  --manifest artifacts/jar-action-pilot-v2/pilot/manifest.json \
+  --output artifacts/jar-action-pilot-v2/pilot
 ```
 
-声明文件格式见 `python -m collectbench.threshold_revision --help`，需要显式指定数据集、质量等级、组和正数下限，没有默认数值。生成器核验父协议、分组、损失定义、数据标识和修改记录，并将新阈值统一用于所有状态来源。随后用上面的 `check` 与运行命令，写入独立输出目录；不能只修改旧结果的 `rho` 分母。
+## 4. 保存证据并上传独立结果分支
 
-## 运行后应汇报什么
+本轮到此停止。**不运行 expanded，不重训、不更改阈值、不重跑测试集、不修改论文。** 旧测试结果和旧诊断目录保留原样。
 
-运行器自动生成 `REPORT.md`、`records.csv` 和 `results.json`。逐状态目录包含购买账本、在评价前保存的动作计划、单步与后续预测数组和真实收益评价。`REPORT.md` 按源样本平均种子后汇总，并单列失败、终止和重复检查点；原始逐组风险校准向量保存在 `evaluation.json`。
+创建独立结果分支，例如 `results/jar-action-pilot-v2-20261023`；同名已存在时使用新的唯一后缀。只提交本轮结果，不把服务器的其他未提交文件带入。推荐提交到 `results/jar-action-pilot-v2-20261023/`，包含：
 
-1. 完成/失败任务数、失败阶段、源样本数、训练重叠排除记录和实际检查点哈希。
-2. 各数据集的组风险校准：预测风险与真实误差是否同向，有无持续低估真实误差。
-3. 单单位收益预测的符号与排序，比较真实收益时保留正负改善，不将退化截成 0。
-4. 原候选在扩展动作池中的覆盖程度，以及搜索所选动作相对已评价最佳动作的损失。一步与匹配搜索深度的结果分别报告。
-5. 按状态来源和实际付费比例分层汇总，先在同一源样本内平均选择种子，再汇总数据集；不能把反事实分支或重复种子当作独立数据样本。
+- 冒烟和 pilot 的 `REPORT.md`、`summary.json`、`records.csv`、`results.json`。
+- 两份构建 manifest、运行器保存的 `manifest.json` 和 `manifest_identity.json`、预检 JSON 和完整命令日志。
+- 代码提交、环境、开始/结束时间、耗时和任何基础设施修复说明。
+- 完整逐任务证据：已购状态/购买账本、`plan.json`、`evaluation.json`、`predictions.npz`、失败和终止记录。
+- README：写清代码提交、运行命令、完成/失败/终止/重复数量、原始证据解包方式，以及 H1/H2/H3 的主要观察。
 
-若候选覆盖差，下一步针对批次边际收益和冗余建模；若覆盖尚可但搜索选错，针对风险校准与终端价值。只有完成这些诊断后才能选择改进方向。新方法仍需重新运行原交叉诊断，并在未参与设计的新测试对象或时间块上验证。
+逐任务原始证据可打包压缩；若归档过大，拆成每块**小于 80 MiB**的有序分片，例如 `raw_evidence.tar.gz.part00`，保留所有分片并说明拼接顺序。为上传文件生成 SHA-256 校验清单，验证全部分片的哈希以及拼接后的原始归档哈希。不能为减小上传体积而删除失败任务、购买账本或预测数组。推送独立结果分支，不合并到代码分支或 main。
 
-## 可直接交给服务器 chat 的提示词
+## 5. 结果如何解读
 
-> 请在 Data-Collection 的 `origin/fix/jar-acquisition-diagnostics-v2` 分支运行 `docs/JAR_ACTION_DIAGNOSTICS.md` 中的开发集动作价值诊断。先 fetch、检查工作区并记录 Git commit；若工作区有未提交改动，创建独立 checkout/worktree，保留已有实验和检查点，不要 reset/clean。不要自行修改算法、阈值或冻结配置。按文档先生成 Movement 的单任务 CUDA 冒烟 manifest，执行 preflight 和诊断，检查输出和失败记录，再运行默认七数据集面板。使用原训练种子 0 的 JAR/ASTS 检查点、选择种子 0/1/2；默认应为 159 个任务，Seoul 为 5 个源样本，其余各 8 个。必须验证 val/train_nested 的真实划分以及与两个模型训练记录不相交。若路径改变，仅做显式路径映射，不允许替换哈希不符的模型或数据。这里不运行 INLA，不需要配置 R；JAR 使用 `--device cuda`，中断后以同一 manifest 和输出目录 `--resume`。先只跑原阈值，暂不启动阈值敏感性条件。汇总中区分实际付费比例，保留 terminal_no_action，按 duplicate_of_fraction 去除重复状态。完成后保留 manifest、preflight、逐任务原始输出、失败日志、汇总及运行环境/耗时，把结果提交到单独的 GitHub 结果分支，并报告完成数、失败原因和风险校准、候选覆盖、动作收益排序、选择遗憾的分数据集结果。不要根据这些开发结果宣称测试集改善或修改论文。
+先核对完整性，再按数据集、状态来源、实际已购比例报告 H1/H2/H3。先在同一源样本内平均选择种子，再汇总数据集；保留 `independent_unit`，不能把多个窗口、反事实分支和重复种子当作独立样本。
+
+Pilot 每个数据集只有两个源样本，用于找出值得进一步验证的机制，不支撑普遍优势或统计显著性的结论。报告应明确哪些问题仍无结论，尤其是失败是否集中在某种状态、效果是否由一个样本或极小阈值组主导。
+
+最后提出一个可执行的算法决策：优先改价值估计、优先改候选批次，或先简化多步规划；附上支持和反例。诊断不能证明任意新结构会有效。新算法还需组件消融、预算曲线、同质量采集费用，以及未参与设计的新测试对象或时间块。
+
+可直接粘贴给服务器 chat 的完整提示词见 [JAR_PILOT_SERVER_PROMPT.md](JAR_PILOT_SERVER_PROMPT.md)。

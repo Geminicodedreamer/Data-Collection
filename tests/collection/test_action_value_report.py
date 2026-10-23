@@ -1,8 +1,12 @@
 from copy import deepcopy
+import json
 
 import pytest
 
-from collectbench.action_value_report import render_report, summarize_results, write_report
+from collectbench.action_value_report import (
+    INPUT_SCHEMA, main, regenerate_report, render_report, summarize_results, write_report,
+)
+from collectbench.utils import digest
 
 
 def state(value, *, fraction=.1, actual=.1, **summary):
@@ -147,6 +151,7 @@ def test_write_report_preserves_raw_results_and_replaces_report_atomically(tmp_p
     report = tmp_path / "REPORT.md"
     before = report.read_bytes()
     assert report.read_text(encoding="utf-8") == render_report(summary)
+    assert json.loads((tmp_path / "summary.json").read_text(encoding="utf-8")) == summary
     assert results == original
     assert not list(tmp_path.glob("*.tmp"))
 
@@ -158,3 +163,177 @@ def test_write_report_preserves_raw_results_and_replaces_report_atomically(tmp_p
         write_report([], tmp_path)
     assert report.read_bytes() == before
     assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_hypothesis_metrics_are_source_weighted_and_keep_action_denominators():
+    results = [
+        task("a", 0, [state(1, risk_bias_mean=-2, risk_mae_mean=2, risk_underestimate_fraction=1,
+            predicted_one_step_gain_rank_correlation=None, false_optimism_fraction=None,
+            false_optimism_count=0, optimistic_action_count=0)]),
+        task("a", 1, [state(1, risk_bias_mean=0, risk_mae_mean=0, risk_underestimate_fraction=0,
+            predicted_one_step_gain_rank_correlation=-1, false_optimism_fraction=.5,
+            false_optimism_count=1, optimistic_action_count=2)]),
+        task("b", 0, [state(1, risk_bias_mean=3, risk_mae_mean=3, risk_underestimate_fraction=0,
+            predicted_one_step_gain_rank_correlation=1, false_optimism_fraction=1,
+            false_optimism_count=3, optimistic_action_count=3)]),
+    ]
+    summary = summarize_results(results, study={"phase": "pilot", "purpose": "diagnose before algorithm changes"})
+    group, = summary["groups"]
+    assert group["metrics"]["risk_bias_mean"]["mean"] == 1
+    assert group["metrics"]["risk_mae_mean"]["mean"] == 2
+    assert group["metrics"]["risk_underestimate_fraction"]["mean"] == .25
+    assert group["metrics"]["false_optimism_fraction"] == dict(
+        mean=.75, source_count=2, row_count=2, excluded_row_count=1)
+    assert group["false_optimism_actions"] == dict(false_optimism_count=4,
+        optimistic_action_count=5, row_count=3, excluded_row_count=0)
+    text = render_report(summary)
+    assert "阶段：pilot" in text and "diagnose before algorithm changes" in text
+    assert "4/5" in text and "75.0% (2/2)" in text
+    assert "不计算跨数据集 rho 均值" in text
+
+
+def test_h3_only_uses_multistep_paired_root_choices_and_keeps_coverage():
+    def eligible(delta, outcome, changed=True, **extra):
+        return state(1, full_minus_myopic_horizon_rho=delta,
+            full_minus_myopic_horizon_nmae=delta / 10, full_myopic_horizon_outcome=outcome,
+            full_vs_myopic_choice_diff=changed, comparison_horizon_cost=20,
+            comparison_horizon_steps=2, multi_step_comparison_eligible=True, **extra)
+
+    one_step = state(1, full_minus_myopic_horizon_rho=-100,
+        full_myopic_horizon_outcome=-1, comparison_horizon_steps=1, multi_step_comparison_eligible=False)
+    unknown = state(1, full_minus_myopic_horizon_rho=-100, full_myopic_horizon_outcome=-1)
+    malformed = state(1, full_minus_myopic_horizon_rho=-100,
+        full_myopic_horizon_outcome=-1, comparison_horizon_steps=1, multi_step_comparison_eligible=True)
+    results = [task("a", 0, [eligible(-3, -1)]), task("a", 1, [eligible(0, 0, False)]),
+               task("b", 0, [eligible(2, 1)]), task("c", 0, [one_step]),
+               task("d", 0, [unknown]), task("e", 0, [malformed])]
+    summary = summarize_results(results)
+    group, = summary["groups"]
+    assert group["metrics"]["full_minus_myopic_horizon_rho"] == dict(
+        mean=.25, source_count=2, row_count=3, excluded_row_count=3)
+    assert group["metrics"]["full_vs_myopic_choice_diff"]["mean"] == .75
+    assert group["metrics"]["screening_regret"]["row_count"] == 6
+    assert group["h3_coverage"] == dict(eligible_source_count=2, eligible_row_count=3,
+        single_step_excluded_row_count=1, unknown_or_inconsistent_excluded_row_count=2)
+    assert group["full_myopic_outcomes"] == dict(full_win=1, tie=1, full_loss=1,
+        row_count=3, excluded_row_count=3)
+    text = render_report(summary)
+    assert "1/1/1" in text and "0.25 (2/3)" in text
+    assert "比较根动作选择" in text and "不能检验多步价值" in text
+
+
+def test_zero_optimistic_actions_and_legacy_h3_remain_missing():
+    summary = summarize_results([task("a", 0, [state(1,
+        false_optimism_count=0, optimistic_action_count=0, false_optimism_fraction=None)])])
+    group, = summary["groups"]
+    assert group["metrics"]["false_optimism_fraction"]["mean"] is None
+    assert group["metrics"]["full_minus_myopic_horizon_rho"]["mean"] is None
+    assert group["false_optimism_actions"]["optimistic_action_count"] == 0
+    assert group["h3_coverage"]["unknown_or_inconsistent_excluded_row_count"] == 1
+    text = render_report(summary)
+    assert "— (0/0)" in text and "0/0 | 1/0" in text
+
+
+def test_datasets_stay_separate_and_study_metadata_is_not_mutated():
+    study = {"phase": "pilot", "hypotheses": ["H1", "H2", "H3"]}
+    a, b = task("a", 0, [state(1)]), task("b", 0, [state(1000)])
+    b["dataset"] = "metro"
+    summary = summarize_results([a, b], study=study)
+    assert [group["metrics"]["screening_regret"]["mean"] for group in summary["groups"]] == [1000, 1]
+    assert "metrics" not in summary
+    summary["study"]["hypotheses"].append("new")
+    assert study["hypotheses"] == ["H1", "H2", "H3"]
+
+
+def report_inputs(tmp_path, results=None, *, result_schema=INPUT_SCHEMA, manifest_schema=INPUT_SCHEMA, split="val"):
+    result_path, manifest_path = tmp_path / "results.json", tmp_path / "manifest.json"
+    bundle = dict(schema=result_schema, results=results if results is not None else [task("a", 0, [state(1)])])
+    manifest = dict(schema=manifest_schema, tasks=[dict(dataset="room", sample_id="a", master_seed=0, split=split)],
+                    study=dict(phase="pilot", purpose="identify acquisition failure"))
+    result_path.write_text(json.dumps(bundle), encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    return result_path, manifest_path
+
+
+def test_regeneration_cli_reads_saved_evidence_without_modifying_it(tmp_path, capsys):
+    result_path, manifest_path = report_inputs(tmp_path)
+    before = result_path.read_bytes(), manifest_path.read_bytes()
+    assert main(["--results", str(result_path), "--manifest", str(manifest_path)]) == 0
+    assert "1 tasks, 1 included states" in capsys.readouterr().out
+    assert (result_path.read_bytes(), manifest_path.read_bytes()) == before
+    summary = json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))
+    assert summary["study"]["phase"] == "pilot"
+    assert summary["evidence_binding"]["status"] == "legacy_unbound"
+    assert summary["groups"][0]["metrics"]["risk_mae_mean"]["mean"] is None
+    assert (tmp_path / "REPORT.md").read_text(encoding="utf-8") == render_report(summary)
+
+
+@pytest.mark.parametrize("kwargs,message", [
+    ({"result_schema": "other"}, "Results must use"),
+    ({"manifest_schema": "other"}, "Manifest must use"),
+    ({"split": "test"}, "held-out development"),
+    ({"results": [task("different", 0, [state(1)])]}, "absent from"),
+    ({"results": [dict(task("a", 0, []), rows="bad")]}, "list of state objects"),
+])
+def test_regeneration_rejects_wrong_evidence_schema_and_manifest(tmp_path, kwargs, message):
+    result_path, manifest_path = report_inputs(tmp_path, **kwargs)
+    with pytest.raises(ValueError, match=message):
+        regenerate_report(result_path, manifest_path)
+    assert not (tmp_path / "REPORT.md").exists()
+
+
+def test_regeneration_allows_empty_interrupted_results_without_inventing_metrics(tmp_path):
+    result_path, manifest_path = report_inputs(tmp_path, results=[])
+    summary = regenerate_report(result_path, manifest_path, tmp_path / "derived")
+    assert summary["task_count"] == 0 and not summary["groups"]
+    assert summary["expected_task_count"] == 1 and summary["pending_not_run_task_count"] == 1
+    assert summary["all_tasks_recorded"] is False
+    assert "无可汇总成功状态" in (tmp_path / "derived" / "REPORT.md").read_text(encoding="utf-8")
+
+
+def test_regeneration_verifies_manifest_binding_and_rejects_changed_metadata(tmp_path):
+    result_path, manifest_path = report_inputs(tmp_path)
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    bundle = json.loads(result_path.read_text(encoding="utf-8"))
+    bundle.update(manifest_hash=digest(manifest), study=manifest["study"], study_hash=None)
+    result_path.write_text(json.dumps(bundle), encoding="utf-8")
+    summary = regenerate_report(result_path, manifest_path)
+    assert summary["evidence_binding"]["status"] == "manifest_hash_verified"
+    assert summary["all_tasks_recorded"] is True
+    assert summary["completed_task_count"] == 1 and summary["pending_not_run_task_count"] == 0
+    manifest["study"]["purpose"] = "changed after run"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="manifest_hash differs"):
+        regenerate_report(result_path, manifest_path)
+
+
+@pytest.mark.parametrize("field,value", [("study", {"phase": "different"}), ("study_hash", "wrong")])
+def test_regeneration_rejects_changed_study_even_in_legacy_bundle(tmp_path, field, value):
+    result_path, manifest_path = report_inputs(tmp_path)
+    bundle = json.loads(result_path.read_text(encoding="utf-8"))
+    bundle[field] = value
+    result_path.write_text(json.dumps(bundle), encoding="utf-8")
+    with pytest.raises(ValueError, match=f"Results {field} differs"):
+        regenerate_report(result_path, manifest_path)
+
+
+def test_regeneration_validates_sealed_study_before_reporting(tmp_path):
+    result_path, manifest_path = report_inputs(tmp_path)
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["study"]["schema"] = "jar-action-value-study-v1"
+    manifest["study_hash"] = "invalid hash"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="hash"):
+        regenerate_report(result_path, manifest_path)
+    assert not (tmp_path / "REPORT.md").exists()
+
+
+def test_partial_panel_counts_do_not_claim_completeness_and_keep_failures():
+    summary = summarize_results([task("a", 0, [state(1)]), task("b", 0, [], status="failed")],
+                                study={"phase": "pilot", "expected_task_count": 28})
+    assert summary["expected_task_count"] == 28 and summary["task_count"] == 2
+    assert summary["completed_task_count"] == 1 and summary["pending_not_run_task_count"] == 26
+    assert summary["all_tasks_recorded"] is False
+    assert "尚未运行或未记录：26" in render_report(summary)
+    with pytest.raises(ValueError, match="cover all recorded"):
+        summarize_results([task("a", 0, [state(1)])], study={"expected_task_count": 0})
