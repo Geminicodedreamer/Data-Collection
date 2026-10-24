@@ -1,0 +1,1025 @@
+{
+  "intervention": "candidate batch construction only; registered arms changed from nine to three",
+  "profiles": [
+    {
+      "checkpoints_sidecars_data_thresholds_policies_and_splits_identical": true,
+      "current_manifest_sha256": "fdbcf31e9203ccf97d8f6f5caef4ffc73d362fc9a545fa771b41f1ffbb942b72",
+      "differing_top_level_keys": [
+        "expected_trajectory_count",
+        "selection_value"
+      ],
+      "historical_manifest_sha256": "fa8b510dbeb18dbde48eb189613b91daf86994e37a7f2c85a984f2de4ca3b632",
+      "preflight": {
+        "actual_development_partitions_verified": true,
+        "actual_inference_datasets": [
+          "movement_rss"
+        ],
+        "checkpoints_verified": true,
+        "data_hashes_verified": true,
+        "expected_trajectory_count": 3,
+        "manifest_hash": "992a8584322b2755c3fc92c48ae09b324c2f9a926beea0d014a9d09f69847acf",
+        "runtime": {
+          "device": "cuda:0",
+          "gpu_capability": [
+            8,
+            0
+          ],
+          "gpu_name": "NVIDIA A100-PCIE-40GB",
+          "numpy": "1.26.4",
+          "platform": "Linux-6.1.0-17-amd64-x86_64-with-glibc2.36",
+          "python": "3.11.14 | packaged by conda-forge | (main, Jan 26 2026, 23:48:32) [GCC 14.3.0]",
+          "thread_settings_source": "frozen JAR checkpoint training_config.torch_threads",
+          "torch": "2.6.0+cu124",
+          "torch_cuda": "12.4"
+        },
+        "status": "passed",
+        "task_count": 1,
+        "test_records_evaluated": 0,
+        "thresholds_changed": false
+      },
+      "profile": "smoke",
+      "task_count": 1,
+      "task_specifications_identical": true,
+      "tasks": [
+        {
+          "checkpoint_sha256": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+          "data_sha256": "6df22e62dbe03386e066bcc4d43acfff91219e4e53bfc373a4defd6246f845f8",
+          "dataset": "movement_rss",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "movement_rss_106",
+          "selection_seed": 0,
+          "sidecar_sha256": "f279baabce24e1dad73e8d06d9ce8ee75b7f1707c92480bc8af4c56152cc5519",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.1105861437931048,
+            "columns_1": 0.2557980064277961,
+            "columns_2": 0.24250109923575966,
+            "columns_3": 0.18713417022646833,
+            "default": 0.19858087561919757,
+            "global": 0.19858087561919757,
+            "rows_0": 0.15182779039961464,
+            "rows_1": 0.18211253815568418,
+            "rows_2": 0.19167555464049546,
+            "rows_3": 0.1778783361091592
+          }
+        }
+      ]
+    },
+    {
+      "checkpoints_sidecars_data_thresholds_policies_and_splits_identical": true,
+      "current_manifest_sha256": "1d7c1d2fbaa8dfa5d8676bea444663ee016f3426acad84675124842507123929",
+      "differing_top_level_keys": [
+        "expected_trajectory_count",
+        "selection_value"
+      ],
+      "historical_manifest_sha256": "a0ee3d6ee846e3eecdde89170157bbb92a1afccc4d42303295d9742b0adf9ce5",
+      "preflight": {
+        "actual_development_partitions_verified": true,
+        "actual_inference_datasets": [
+          "har",
+          "metro_traffic",
+          "movement_rss",
+          "occupancy_detection",
+          "room_occupancy",
+          "seoul_bike",
+          "tetouan_power"
+        ],
+        "checkpoints_verified": true,
+        "data_hashes_verified": true,
+        "expected_trajectory_count": 168,
+        "manifest_hash": "9158db198c321ceb699f694fc9956f6232015814b932a2394fc48a58387740f5",
+        "runtime": {
+          "device": "cuda:0",
+          "gpu_capability": [
+            8,
+            0
+          ],
+          "gpu_name": "NVIDIA A100-PCIE-40GB",
+          "numpy": "1.26.4",
+          "platform": "Linux-6.1.0-17-amd64-x86_64-with-glibc2.36",
+          "python": "3.11.14 | packaged by conda-forge | (main, Jan 26 2026, 23:48:32) [GCC 14.3.0]",
+          "thread_settings_source": "frozen JAR checkpoint training_config.torch_threads",
+          "torch": "2.6.0+cu124",
+          "torch_cuda": "12.4"
+        },
+        "status": "passed",
+        "task_count": 28,
+        "test_records_evaluated": 0,
+        "thresholds_changed": false
+      },
+      "profile": "pilot",
+      "task_count": 28,
+      "task_specifications_identical": true,
+      "tasks": [
+        {
+          "checkpoint_sha256": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+          "data_sha256": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "room_occupancy_0007493",
+          "selection_seed": 0,
+          "sidecar_sha256": "1af152b103f8b7e840d6703e6a7caf1bc7a3e18459b641e929f2cfe9e50beb7f",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.011651762164675072,
+            "columns_1": 1e-06,
+            "columns_2": 0.012514587393532454,
+            "columns_3": 1e-06,
+            "default": 0.006882729527359196,
+            "global": 0.006882729527359196,
+            "rows_0": 0.007508082445907874,
+            "rows_1": 0.00844461113340484,
+            "rows_2": 0.006612517252230096,
+            "rows_3": 0.008231935515204953
+          }
+        },
+        {
+          "checkpoint_sha256": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+          "data_sha256": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "room_occupancy_0007493",
+          "selection_seed": 1,
+          "sidecar_sha256": "1af152b103f8b7e840d6703e6a7caf1bc7a3e18459b641e929f2cfe9e50beb7f",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.011651762164675072,
+            "columns_1": 1e-06,
+            "columns_2": 0.012514587393532454,
+            "columns_3": 1e-06,
+            "default": 0.006882729527359196,
+            "global": 0.006882729527359196,
+            "rows_0": 0.007508082445907874,
+            "rows_1": 0.00844461113340484,
+            "rows_2": 0.006612517252230096,
+            "rows_3": 0.008231935515204953
+          }
+        },
+        {
+          "checkpoint_sha256": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+          "data_sha256": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "room_occupancy_0008076",
+          "selection_seed": 0,
+          "sidecar_sha256": "1af152b103f8b7e840d6703e6a7caf1bc7a3e18459b641e929f2cfe9e50beb7f",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.011651762164675072,
+            "columns_1": 1e-06,
+            "columns_2": 0.012514587393532454,
+            "columns_3": 1e-06,
+            "default": 0.006882729527359196,
+            "global": 0.006882729527359196,
+            "rows_0": 0.007508082445907874,
+            "rows_1": 0.00844461113340484,
+            "rows_2": 0.006612517252230096,
+            "rows_3": 0.008231935515204953
+          }
+        },
+        {
+          "checkpoint_sha256": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+          "data_sha256": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+          "dataset": "room_occupancy",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "room_occupancy_0008076",
+          "selection_seed": 1,
+          "sidecar_sha256": "1af152b103f8b7e840d6703e6a7caf1bc7a3e18459b641e929f2cfe9e50beb7f",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.011651762164675072,
+            "columns_1": 1e-06,
+            "columns_2": 0.012514587393532454,
+            "columns_3": 1e-06,
+            "default": 0.006882729527359196,
+            "global": 0.006882729527359196,
+            "rows_0": 0.007508082445907874,
+            "rows_1": 0.00844461113340484,
+            "rows_2": 0.006612517252230096,
+            "rows_3": 0.008231935515204953
+          }
+        },
+        {
+          "checkpoint_sha256": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+          "data_sha256": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+          "dataset": "occupancy_detection",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "occupancy_detection_0012984",
+          "selection_seed": 0,
+          "sidecar_sha256": "c4c627ca3a730536c8f4d1ed52662fa471d6075fdb4986f4f5daadaf552232ee",
+          "split": "train_nested",
+          "thresholds": {
+            "columns_0": 0.009903951478468431,
+            "columns_1": 0.007217745698338645,
+            "columns_2": 0.025345115285961874,
+            "columns_3": 0.012364647170928101,
+            "default": 0.015214051746244312,
+            "global": 0.015214051746244312,
+            "rows_0": 0.011951199251445213,
+            "rows_1": 0.00878513369129176,
+            "rows_2": 0.016521599997403696,
+            "rows_3": 0.015417457492963742
+          }
+        },
+        {
+          "checkpoint_sha256": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+          "data_sha256": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+          "dataset": "occupancy_detection",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "occupancy_detection_0012984",
+          "selection_seed": 1,
+          "sidecar_sha256": "c4c627ca3a730536c8f4d1ed52662fa471d6075fdb4986f4f5daadaf552232ee",
+          "split": "train_nested",
+          "thresholds": {
+            "columns_0": 0.009903951478468431,
+            "columns_1": 0.007217745698338645,
+            "columns_2": 0.025345115285961874,
+            "columns_3": 0.012364647170928101,
+            "default": 0.015214051746244312,
+            "global": 0.015214051746244312,
+            "rows_0": 0.011951199251445213,
+            "rows_1": 0.00878513369129176,
+            "rows_2": 0.016521599997403696,
+            "rows_3": 0.015417457492963742
+          }
+        },
+        {
+          "checkpoint_sha256": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+          "data_sha256": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+          "dataset": "occupancy_detection",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "occupancy_detection_0013368",
+          "selection_seed": 0,
+          "sidecar_sha256": "c4c627ca3a730536c8f4d1ed52662fa471d6075fdb4986f4f5daadaf552232ee",
+          "split": "train_nested",
+          "thresholds": {
+            "columns_0": 0.009903951478468431,
+            "columns_1": 0.007217745698338645,
+            "columns_2": 0.025345115285961874,
+            "columns_3": 0.012364647170928101,
+            "default": 0.015214051746244312,
+            "global": 0.015214051746244312,
+            "rows_0": 0.011951199251445213,
+            "rows_1": 0.00878513369129176,
+            "rows_2": 0.016521599997403696,
+            "rows_3": 0.015417457492963742
+          }
+        },
+        {
+          "checkpoint_sha256": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+          "data_sha256": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+          "dataset": "occupancy_detection",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "occupancy_detection_0013368",
+          "selection_seed": 1,
+          "sidecar_sha256": "c4c627ca3a730536c8f4d1ed52662fa471d6075fdb4986f4f5daadaf552232ee",
+          "split": "train_nested",
+          "thresholds": {
+            "columns_0": 0.009903951478468431,
+            "columns_1": 0.007217745698338645,
+            "columns_2": 0.025345115285961874,
+            "columns_3": 0.012364647170928101,
+            "default": 0.015214051746244312,
+            "global": 0.015214051746244312,
+            "rows_0": 0.011951199251445213,
+            "rows_1": 0.00878513369129176,
+            "rows_2": 0.016521599997403696,
+            "rows_3": 0.015417457492963742
+          }
+        },
+        {
+          "checkpoint_sha256": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+          "data_sha256": "6df22e62dbe03386e066bcc4d43acfff91219e4e53bfc373a4defd6246f845f8",
+          "dataset": "movement_rss",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "movement_rss_106",
+          "selection_seed": 0,
+          "sidecar_sha256": "f279baabce24e1dad73e8d06d9ce8ee75b7f1707c92480bc8af4c56152cc5519",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.1105861437931048,
+            "columns_1": 0.2557980064277961,
+            "columns_2": 0.24250109923575966,
+            "columns_3": 0.18713417022646833,
+            "default": 0.19858087561919757,
+            "global": 0.19858087561919757,
+            "rows_0": 0.15182779039961464,
+            "rows_1": 0.18211253815568418,
+            "rows_2": 0.19167555464049546,
+            "rows_3": 0.1778783361091592
+          }
+        },
+        {
+          "checkpoint_sha256": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+          "data_sha256": "6df22e62dbe03386e066bcc4d43acfff91219e4e53bfc373a4defd6246f845f8",
+          "dataset": "movement_rss",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "movement_rss_106",
+          "selection_seed": 1,
+          "sidecar_sha256": "f279baabce24e1dad73e8d06d9ce8ee75b7f1707c92480bc8af4c56152cc5519",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.1105861437931048,
+            "columns_1": 0.2557980064277961,
+            "columns_2": 0.24250109923575966,
+            "columns_3": 0.18713417022646833,
+            "default": 0.19858087561919757,
+            "global": 0.19858087561919757,
+            "rows_0": 0.15182779039961464,
+            "rows_1": 0.18211253815568418,
+            "rows_2": 0.19167555464049546,
+            "rows_3": 0.1778783361091592
+          }
+        },
+        {
+          "checkpoint_sha256": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+          "data_sha256": "6df22e62dbe03386e066bcc4d43acfff91219e4e53bfc373a4defd6246f845f8",
+          "dataset": "movement_rss",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "movement_rss_132",
+          "selection_seed": 0,
+          "sidecar_sha256": "f279baabce24e1dad73e8d06d9ce8ee75b7f1707c92480bc8af4c56152cc5519",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.1105861437931048,
+            "columns_1": 0.2557980064277961,
+            "columns_2": 0.24250109923575966,
+            "columns_3": 0.18713417022646833,
+            "default": 0.19858087561919757,
+            "global": 0.19858087561919757,
+            "rows_0": 0.15182779039961464,
+            "rows_1": 0.18211253815568418,
+            "rows_2": 0.19167555464049546,
+            "rows_3": 0.1778783361091592
+          }
+        },
+        {
+          "checkpoint_sha256": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+          "data_sha256": "6df22e62dbe03386e066bcc4d43acfff91219e4e53bfc373a4defd6246f845f8",
+          "dataset": "movement_rss",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "movement_rss_132",
+          "selection_seed": 1,
+          "sidecar_sha256": "f279baabce24e1dad73e8d06d9ce8ee75b7f1707c92480bc8af4c56152cc5519",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.1105861437931048,
+            "columns_1": 0.2557980064277961,
+            "columns_2": 0.24250109923575966,
+            "columns_3": 0.18713417022646833,
+            "default": 0.19858087561919757,
+            "global": 0.19858087561919757,
+            "rows_0": 0.15182779039961464,
+            "rows_1": 0.18211253815568418,
+            "rows_2": 0.19167555464049546,
+            "rows_3": 0.1778783361091592
+          }
+        },
+        {
+          "checkpoint_sha256": "42345d69ab6ab0524950363d0e96ec69b2e5fa8ea42e0f298b87f47c1ef0d346",
+          "data_sha256": "4e27539ca2c29f87b19a7533053bfad4a7a6e966a513ca7307bc983b79966a78",
+          "dataset": "metro_traffic",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "metro_traffic_metro_traffic_0040824",
+          "selection_seed": 0,
+          "sidecar_sha256": "67b14f9f084b754cd78da94d3b5c8ac97197121b26489c85f9e0a2abc50a930a",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.018817289528318952,
+            "columns_1": 1e-06,
+            "columns_2": 0.25176049813467344,
+            "columns_3": 0.19870838498915278,
+            "default": 0.10072684951554446,
+            "global": 0.10072684951554446,
+            "rows_0": 0.08758173059637042,
+            "rows_1": 0.09795838624909786,
+            "rows_2": 0.07432983116045427,
+            "rows_3": 0.11153192075084148
+          }
+        },
+        {
+          "checkpoint_sha256": "42345d69ab6ab0524950363d0e96ec69b2e5fa8ea42e0f298b87f47c1ef0d346",
+          "data_sha256": "4e27539ca2c29f87b19a7533053bfad4a7a6e966a513ca7307bc983b79966a78",
+          "dataset": "metro_traffic",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "metro_traffic_metro_traffic_0040824",
+          "selection_seed": 1,
+          "sidecar_sha256": "67b14f9f084b754cd78da94d3b5c8ac97197121b26489c85f9e0a2abc50a930a",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.018817289528318952,
+            "columns_1": 1e-06,
+            "columns_2": 0.25176049813467344,
+            "columns_3": 0.19870838498915278,
+            "default": 0.10072684951554446,
+            "global": 0.10072684951554446,
+            "rows_0": 0.08758173059637042,
+            "rows_1": 0.09795838624909786,
+            "rows_2": 0.07432983116045427,
+            "rows_3": 0.11153192075084148
+          }
+        },
+        {
+          "checkpoint_sha256": "42345d69ab6ab0524950363d0e96ec69b2e5fa8ea42e0f298b87f47c1ef0d346",
+          "data_sha256": "4e27539ca2c29f87b19a7533053bfad4a7a6e966a513ca7307bc983b79966a78",
+          "dataset": "metro_traffic",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "metro_traffic_metro_traffic_0036792",
+          "selection_seed": 0,
+          "sidecar_sha256": "67b14f9f084b754cd78da94d3b5c8ac97197121b26489c85f9e0a2abc50a930a",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.018817289528318952,
+            "columns_1": 1e-06,
+            "columns_2": 0.25176049813467344,
+            "columns_3": 0.19870838498915278,
+            "default": 0.10072684951554446,
+            "global": 0.10072684951554446,
+            "rows_0": 0.08758173059637042,
+            "rows_1": 0.09795838624909786,
+            "rows_2": 0.07432983116045427,
+            "rows_3": 0.11153192075084148
+          }
+        },
+        {
+          "checkpoint_sha256": "42345d69ab6ab0524950363d0e96ec69b2e5fa8ea42e0f298b87f47c1ef0d346",
+          "data_sha256": "4e27539ca2c29f87b19a7533053bfad4a7a6e966a513ca7307bc983b79966a78",
+          "dataset": "metro_traffic",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "metro_traffic_metro_traffic_0036792",
+          "selection_seed": 1,
+          "sidecar_sha256": "67b14f9f084b754cd78da94d3b5c8ac97197121b26489c85f9e0a2abc50a930a",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.018817289528318952,
+            "columns_1": 1e-06,
+            "columns_2": 0.25176049813467344,
+            "columns_3": 0.19870838498915278,
+            "default": 0.10072684951554446,
+            "global": 0.10072684951554446,
+            "rows_0": 0.08758173059637042,
+            "rows_1": 0.09795838624909786,
+            "rows_2": 0.07432983116045427,
+            "rows_3": 0.11153192075084148
+          }
+        },
+        {
+          "checkpoint_sha256": "74567a767322227632e9fc4060af33e0f7caa76f225110c5874021cfbdbf998d",
+          "data_sha256": "53c4192d3e32b6a0531228fb6e42a7a977fe868b18110559e061bcc6ac0647d6",
+          "dataset": "tetouan_power",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "tetouan_power_tetouan_power_0040608",
+          "selection_seed": 0,
+          "sidecar_sha256": "43a83f4aca9f6736b5a58e6037bdf48e9177edd971d59c277a6fb921a33fe502",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.018158729933249955,
+            "columns_1": 0.01450304457795762,
+            "columns_2": 0.030289411372122044,
+            "columns_3": 0.022155311857103052,
+            "default": 0.02246619609381101,
+            "global": 0.02246619609381101,
+            "rows_0": 0.013844792426302734,
+            "rows_1": 0.018859412224640413,
+            "rows_2": 0.03226206786827713,
+            "rows_3": 0.02057162403762566
+          }
+        },
+        {
+          "checkpoint_sha256": "74567a767322227632e9fc4060af33e0f7caa76f225110c5874021cfbdbf998d",
+          "data_sha256": "53c4192d3e32b6a0531228fb6e42a7a977fe868b18110559e061bcc6ac0647d6",
+          "dataset": "tetouan_power",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "tetouan_power_tetouan_power_0040608",
+          "selection_seed": 1,
+          "sidecar_sha256": "43a83f4aca9f6736b5a58e6037bdf48e9177edd971d59c277a6fb921a33fe502",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.018158729933249955,
+            "columns_1": 0.01450304457795762,
+            "columns_2": 0.030289411372122044,
+            "columns_3": 0.022155311857103052,
+            "default": 0.02246619609381101,
+            "global": 0.02246619609381101,
+            "rows_0": 0.013844792426302734,
+            "rows_1": 0.018859412224640413,
+            "rows_2": 0.03226206786827713,
+            "rows_3": 0.02057162403762566
+          }
+        },
+        {
+          "checkpoint_sha256": "74567a767322227632e9fc4060af33e0f7caa76f225110c5874021cfbdbf998d",
+          "data_sha256": "53c4192d3e32b6a0531228fb6e42a7a977fe868b18110559e061bcc6ac0647d6",
+          "dataset": "tetouan_power",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "tetouan_power_tetouan_power_0040320",
+          "selection_seed": 0,
+          "sidecar_sha256": "43a83f4aca9f6736b5a58e6037bdf48e9177edd971d59c277a6fb921a33fe502",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.018158729933249955,
+            "columns_1": 0.01450304457795762,
+            "columns_2": 0.030289411372122044,
+            "columns_3": 0.022155311857103052,
+            "default": 0.02246619609381101,
+            "global": 0.02246619609381101,
+            "rows_0": 0.013844792426302734,
+            "rows_1": 0.018859412224640413,
+            "rows_2": 0.03226206786827713,
+            "rows_3": 0.02057162403762566
+          }
+        },
+        {
+          "checkpoint_sha256": "74567a767322227632e9fc4060af33e0f7caa76f225110c5874021cfbdbf998d",
+          "data_sha256": "53c4192d3e32b6a0531228fb6e42a7a977fe868b18110559e061bcc6ac0647d6",
+          "dataset": "tetouan_power",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "tetouan_power_tetouan_power_0040320",
+          "selection_seed": 1,
+          "sidecar_sha256": "43a83f4aca9f6736b5a58e6037bdf48e9177edd971d59c277a6fb921a33fe502",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.018158729933249955,
+            "columns_1": 0.01450304457795762,
+            "columns_2": 0.030289411372122044,
+            "columns_3": 0.022155311857103052,
+            "default": 0.02246619609381101,
+            "global": 0.02246619609381101,
+            "rows_0": 0.013844792426302734,
+            "rows_1": 0.018859412224640413,
+            "rows_2": 0.03226206786827713,
+            "rows_3": 0.02057162403762566
+          }
+        },
+        {
+          "checkpoint_sha256": "1e5e23a8c322a9d0da6f9d543beaf020eaaa55e21edb6851c32887959984e79d",
+          "data_sha256": "d41bedc738be2bf522e8d3698b9563d39a59edd54d13c1a16901eacd9022e55d",
+          "dataset": "seoul_bike",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "seoul_bike_0004704",
+          "selection_seed": 0,
+          "sidecar_sha256": "d18a30a6f052a2dc2daf8d12b3855b1b04f1e6c55e04826aac7b05f7b2a2ed38",
+          "split": "train_nested",
+          "thresholds": {
+            "columns_0": 0.13892204198011043,
+            "columns_1": 0.18706258388376634,
+            "columns_2": 0.08188025941271393,
+            "columns_3": 0.038794951259412375,
+            "default": 0.11923115019800712,
+            "global": 0.11923115019800712,
+            "rows_0": 0.10429252278069738,
+            "rows_1": 0.09231661745688209,
+            "rows_2": 0.11676046340124213,
+            "rows_3": 0.14234244957842074
+          }
+        },
+        {
+          "checkpoint_sha256": "1e5e23a8c322a9d0da6f9d543beaf020eaaa55e21edb6851c32887959984e79d",
+          "data_sha256": "d41bedc738be2bf522e8d3698b9563d39a59edd54d13c1a16901eacd9022e55d",
+          "dataset": "seoul_bike",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "seoul_bike_0004704",
+          "selection_seed": 1,
+          "sidecar_sha256": "d18a30a6f052a2dc2daf8d12b3855b1b04f1e6c55e04826aac7b05f7b2a2ed38",
+          "split": "train_nested",
+          "thresholds": {
+            "columns_0": 0.13892204198011043,
+            "columns_1": 0.18706258388376634,
+            "columns_2": 0.08188025941271393,
+            "columns_3": 0.038794951259412375,
+            "default": 0.11923115019800712,
+            "global": 0.11923115019800712,
+            "rows_0": 0.10429252278069738,
+            "rows_1": 0.09231661745688209,
+            "rows_2": 0.11676046340124213,
+            "rows_3": 0.14234244957842074
+          }
+        },
+        {
+          "checkpoint_sha256": "1e5e23a8c322a9d0da6f9d543beaf020eaaa55e21edb6851c32887959984e79d",
+          "data_sha256": "d41bedc738be2bf522e8d3698b9563d39a59edd54d13c1a16901eacd9022e55d",
+          "dataset": "seoul_bike",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "seoul_bike_0005544",
+          "selection_seed": 0,
+          "sidecar_sha256": "d18a30a6f052a2dc2daf8d12b3855b1b04f1e6c55e04826aac7b05f7b2a2ed38",
+          "split": "train_nested",
+          "thresholds": {
+            "columns_0": 0.13892204198011043,
+            "columns_1": 0.18706258388376634,
+            "columns_2": 0.08188025941271393,
+            "columns_3": 0.038794951259412375,
+            "default": 0.11923115019800712,
+            "global": 0.11923115019800712,
+            "rows_0": 0.10429252278069738,
+            "rows_1": 0.09231661745688209,
+            "rows_2": 0.11676046340124213,
+            "rows_3": 0.14234244957842074
+          }
+        },
+        {
+          "checkpoint_sha256": "1e5e23a8c322a9d0da6f9d543beaf020eaaa55e21edb6851c32887959984e79d",
+          "data_sha256": "d41bedc738be2bf522e8d3698b9563d39a59edd54d13c1a16901eacd9022e55d",
+          "dataset": "seoul_bike",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "seoul_bike_0005544",
+          "selection_seed": 1,
+          "sidecar_sha256": "d18a30a6f052a2dc2daf8d12b3855b1b04f1e6c55e04826aac7b05f7b2a2ed38",
+          "split": "train_nested",
+          "thresholds": {
+            "columns_0": 0.13892204198011043,
+            "columns_1": 0.18706258388376634,
+            "columns_2": 0.08188025941271393,
+            "columns_3": 0.038794951259412375,
+            "default": 0.11923115019800712,
+            "global": 0.11923115019800712,
+            "rows_0": 0.10429252278069738,
+            "rows_1": 0.09231661745688209,
+            "rows_2": 0.11676046340124213,
+            "rows_3": 0.14234244957842074
+          }
+        },
+        {
+          "checkpoint_sha256": "9e43d58fe8be1e47fb89bf87fd537eb1833803a5e65f8242c7595e5b2fd4ff9b",
+          "data_sha256": "b859c6936c58e4ad9609458b2c9261768202ac2da2d3d0895fc85ebb49d7f804",
+          "dataset": "har",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "har_06857",
+          "selection_seed": 0,
+          "sidecar_sha256": "f5d748855cd61f25a44a2a1fb3d48eb59d5c04b87951d489d3eebe7000a4f9c2",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.04134267310519536,
+            "columns_1": 0.06091334399378129,
+            "columns_2": 0.08935378416902165,
+            "columns_3": 0.08949322362610876,
+            "default": 0.06389317366551395,
+            "global": 0.06389317366551395,
+            "rows_0": 0.09042324943313379,
+            "rows_1": 0.04056212825436735,
+            "rows_2": 0.06790869482866439,
+            "rows_3": 0.04616845756027335
+          }
+        },
+        {
+          "checkpoint_sha256": "9e43d58fe8be1e47fb89bf87fd537eb1833803a5e65f8242c7595e5b2fd4ff9b",
+          "data_sha256": "b859c6936c58e4ad9609458b2c9261768202ac2da2d3d0895fc85ebb49d7f804",
+          "dataset": "har",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "har_06857",
+          "selection_seed": 1,
+          "sidecar_sha256": "f5d748855cd61f25a44a2a1fb3d48eb59d5c04b87951d489d3eebe7000a4f9c2",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.04134267310519536,
+            "columns_1": 0.06091334399378129,
+            "columns_2": 0.08935378416902165,
+            "columns_3": 0.08949322362610876,
+            "default": 0.06389317366551395,
+            "global": 0.06389317366551395,
+            "rows_0": 0.09042324943313379,
+            "rows_1": 0.04056212825436735,
+            "rows_2": 0.06790869482866439,
+            "rows_3": 0.04616845756027335
+          }
+        },
+        {
+          "checkpoint_sha256": "9e43d58fe8be1e47fb89bf87fd537eb1833803a5e65f8242c7595e5b2fd4ff9b",
+          "data_sha256": "b859c6936c58e4ad9609458b2c9261768202ac2da2d3d0895fc85ebb49d7f804",
+          "dataset": "har",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "har_05006",
+          "selection_seed": 0,
+          "sidecar_sha256": "f5d748855cd61f25a44a2a1fb3d48eb59d5c04b87951d489d3eebe7000a4f9c2",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.04134267310519536,
+            "columns_1": 0.06091334399378129,
+            "columns_2": 0.08935378416902165,
+            "columns_3": 0.08949322362610876,
+            "default": 0.06389317366551395,
+            "global": 0.06389317366551395,
+            "rows_0": 0.09042324943313379,
+            "rows_1": 0.04056212825436735,
+            "rows_2": 0.06790869482866439,
+            "rows_3": 0.04616845756027335
+          }
+        },
+        {
+          "checkpoint_sha256": "9e43d58fe8be1e47fb89bf87fd537eb1833803a5e65f8242c7595e5b2fd4ff9b",
+          "data_sha256": "b859c6936c58e4ad9609458b2c9261768202ac2da2d3d0895fc85ebb49d7f804",
+          "dataset": "har",
+          "policy": {
+            "action_limit": 3,
+            "batch_fraction": 0.1,
+            "batch_size": 4,
+            "cost_weight": 1.0,
+            "exploration_slot": true,
+            "impact_chunk_size": 512,
+            "lookahead_depth": 2,
+            "max_plan_evaluations": 4096,
+            "outcome_samples": 2
+          },
+          "sample_id": "har_05006",
+          "selection_seed": 1,
+          "sidecar_sha256": "f5d748855cd61f25a44a2a1fb3d48eb59d5c04b87951d489d3eebe7000a4f9c2",
+          "split": "val",
+          "thresholds": {
+            "columns_0": 0.04134267310519536,
+            "columns_1": 0.06091334399378129,
+            "columns_2": 0.08935378416902165,
+            "columns_3": 0.08949322362610876,
+            "default": 0.06389317366551395,
+            "global": 0.06389317366551395,
+            "rows_0": 0.09042324943313379,
+            "rows_1": 0.04056212825436735,
+            "rows_2": 0.06790869482866439,
+            "rows_3": 0.04616845756027335
+          }
+        }
+      ]
+    }
+  ],
+  "status": "passed",
+  "task_comparison": "Exact JSON equality, including all model/data paths, hashes, thresholds, split, samples, seeds and policy configuration"
+}

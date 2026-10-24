@@ -1,0 +1,32 @@
+START code-version: git rev-parse HEAD
+END code-version: rc=0 seconds=0.002
+START nvidia-smi: nvidia-smi
+END nvidia-smi: rc=0 seconds=0.410
+START gpu-query: nvidia-smi --query-gpu=index,uuid,name,memory.used,memory.total,utilization.gpu --format=csv
+END gpu-query: rc=0 seconds=0.032
+START requirements: /data4/ltfeng/qmix/venv/bin/python -m pip install --dry-run --no-index -r requirements-collection-dev.txt
+END requirements: rc=0 seconds=0.588
+START pip-freeze: /data4/ltfeng/qmix/venv/bin/python -m pip freeze --all
+END pip-freeze: rc=0 seconds=0.629
+START environment: /data4/ltfeng/qmix/venv/bin/python -c 'import json,os,platform,sys,torch,numpy,scipy,yaml,psutil,pytest; assert torch.cuda.is_available(); x=torch.ones(2,device='"'"'cuda:0'"'"'); torch.cuda.synchronize(); print(json.dumps(dict(python=sys.version,executable=sys.executable,platform=platform.platform(),torch=str(torch.__version__),torch_cuda=torch.version.cuda,gpu=torch.cuda.get_device_name(0),visible_devices=os.environ['"'"'CUDA_VISIBLE_DEVICES'"'"'],numpy=numpy.__version__,scipy=scipy.__version__,yaml=yaml.__version__,psutil=psutil.__version__,pytest=pytest.__version__,cuda_test=x.tolist()),indent=2))'
+END environment: rc=0 seconds=2.040
+START smoke-build: /data4/ltfeng/qmix/venv/bin/python server/selection_value_diagnostics.py build --profile smoke --results results --arms random jar_full jar_full_complementary --manifest /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/smoke.json
+END smoke-build: rc=0 seconds=0.194
+START smoke-preflight: /data4/ltfeng/qmix/venv/bin/python server/selection_value_diagnostics.py check --manifest /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/smoke.json --device cuda:0 --report /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/smoke-preflight.json
+END smoke-preflight: rc=0 seconds=2.311
+START smoke-run: /data4/ltfeng/qmix/venv/bin/python -m collectbench.selection_value_diagnostics --manifest /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/smoke.json --output /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/smoke --device cuda:0 --resume
+END smoke-run: rc=0 seconds=4.055
+START smoke-verify: /data4/ltfeng/qmix/venv/bin/python -m collectbench.selection_value_diagnostics --verify-only --output /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/smoke
+END smoke-verify: rc=0 seconds=0.213
+START smoke-report: /data4/ltfeng/qmix/venv/bin/python -m collectbench.selection_value_report --results /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/smoke/results.json --manifest /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/smoke/manifest.json --output /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/smoke/report
+END smoke-report: rc=0 seconds=0.274
+START pilot-build: /data4/ltfeng/qmix/venv/bin/python server/selection_value_diagnostics.py build --profile pilot --results results --arms random jar_full jar_full_complementary --manifest /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/pilot.json
+END pilot-build: rc=0 seconds=0.258
+START pilot-preflight: /data4/ltfeng/qmix/venv/bin/python server/selection_value_diagnostics.py check --manifest /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/pilot.json --device cuda:0 --report /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/pilot-preflight.json
+END pilot-preflight: rc=0 seconds=2.609
+START pilot-run: /data4/ltfeng/qmix/venv/bin/python -m collectbench.selection_value_diagnostics --manifest /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/pilot.json --output /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/pilot --device cuda:0 --resume
+END pilot-run: rc=0 seconds=129.682
+START pilot-verify: /data4/ltfeng/qmix/venv/bin/python -m collectbench.selection_value_diagnostics --verify-only --output /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/pilot
+END pilot-verify: rc=0 seconds=8.364
+START pilot-report: /data4/ltfeng/qmix/venv/bin/python -m collectbench.selection_value_report --results /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/pilot/results.json --manifest /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/pilot/manifest.json --output /data4/ybwang/Data-Collection-jar-complementary-20261024/artifacts/jar-complementary-batches-20261024/pilot/report
+END pilot-report: rc=0 seconds=9.603

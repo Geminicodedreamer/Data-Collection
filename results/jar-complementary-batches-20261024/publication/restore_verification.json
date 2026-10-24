@@ -1,0 +1,97 @@
+{
+  "status": "passed",
+  "archive_sha256": "aa9aa7f3af96a5aed56e89573a840b038a285c56ed1fecc0c7de38be51fa31e5",
+  "member_count": 1601,
+  "shards": 1,
+  "all_members_identical": true,
+  "recomputed_reports_identical": true,
+  "analysis_and_protocol_identical": true,
+  "commands": [
+    {
+      "label": "smoke-verify",
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "collectbench.selection_value_diagnostics",
+        "--verify-only",
+        "--output",
+        "/data4/ybwang/jar-complementary-restored-20261024/smoke"
+      ],
+      "cwd": "/data4/ybwang/Data-Collection-jar-complementary-20261024",
+      "exit_code": 0,
+      "elapsed_seconds": 0.2319715290213935
+    },
+    {
+      "label": "smoke-report",
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "collectbench.selection_value_report",
+        "--results",
+        "/data4/ybwang/jar-complementary-restored-20261024/smoke/results.json",
+        "--manifest",
+        "/data4/ybwang/jar-complementary-restored-20261024/smoke/manifest.json",
+        "--output",
+        "/data4/ybwang/jar-complementary-restored-20261024/smoke/recomputed-report"
+      ],
+      "cwd": "/data4/ybwang/Data-Collection-jar-complementary-20261024",
+      "exit_code": 0,
+      "elapsed_seconds": 0.27895518200239167
+    },
+    {
+      "label": "pilot-verify",
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "collectbench.selection_value_diagnostics",
+        "--verify-only",
+        "--output",
+        "/data4/ybwang/jar-complementary-restored-20261024/pilot"
+      ],
+      "cwd": "/data4/ybwang/Data-Collection-jar-complementary-20261024",
+      "exit_code": 0,
+      "elapsed_seconds": 8.444883290008875
+    },
+    {
+      "label": "pilot-report",
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "collectbench.selection_value_report",
+        "--results",
+        "/data4/ybwang/jar-complementary-restored-20261024/pilot/results.json",
+        "--manifest",
+        "/data4/ybwang/jar-complementary-restored-20261024/pilot/manifest.json",
+        "--output",
+        "/data4/ybwang/jar-complementary-restored-20261024/pilot/recomputed-report"
+      ],
+      "cwd": "/data4/ybwang/Data-Collection-jar-complementary-20261024",
+      "exit_code": 0,
+      "elapsed_seconds": 9.572387051011901
+    },
+    {
+      "label": "analysis",
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "/data4/ybwang/jar-complementary-restored-20261024/scripts/analyze.py",
+        "--root",
+        "/data4/ybwang/jar-complementary-restored-20261024"
+      ],
+      "cwd": "/data4/ybwang/Data-Collection-jar-complementary-20261024",
+      "exit_code": 0,
+      "elapsed_seconds": 0.8908003339893185
+    },
+    {
+      "label": "protocol",
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "/data4/ybwang/jar-complementary-restored-20261024/scripts/audit_protocol.py",
+        "--root",
+        "/data4/ybwang/jar-complementary-restored-20261024"
+      ],
+      "cwd": "/data4/ybwang/Data-Collection-jar-complementary-20261024",
+      "exit_code": 0,
+      "elapsed_seconds": 0.05910439198487438
+    }
+  ]
+}
