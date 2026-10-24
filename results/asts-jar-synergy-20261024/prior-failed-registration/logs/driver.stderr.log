@@ -1,0 +1,15 @@
+/data4/ltfeng/conda/envs/rlinf-repro/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Traceback (most recent call last):
+  File "/data4/ybwang/Data-Collection-asts-jar-hybrid-20261024/server/run_asts_jar_synergy.py", line 130, in <module>
+    main()
+  File "/data4/ybwang/Data-Collection-asts-jar-hybrid-20261024/server/run_asts_jar_synergy.py", line 122, in main
+    study.run()
+  File "/data4/ybwang/Data-Collection-asts-jar-hybrid-20261024/server/run_asts_jar_synergy.py", line 84, in run
+    self.python("baseline-smoke-build", ["server/asts_jar_diagnostics.py", "build", "--profile", "smoke",
+  File "/data4/ybwang/Data-Collection-asts-jar-hybrid-20261024/server/run_asts_jar_synergy.py", line 47, in python
+    return self.command(label, [sys.executable] + list(map(str, args)), required)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data4/ybwang/Data-Collection-asts-jar-hybrid-20261024/server/run_asts_jar_synergy.py", line 43, in command
+    raise RuntimeError(f"{label} failed (exit {result.returncode}); preserve logs and stop")
+RuntimeError: baseline-smoke-build failed (exit 1); preserve logs and stop

@@ -1,0 +1,183 @@
+{
+  "audit": "First-attempt-only evidence and one driver invocation per label demonstrate no persisted failed trajectory attempt or profile restart in this run; model/source cache hit counters are not instrumented, so no exact in-memory hit count is claimed.",
+  "driver_invocations": {
+    "baseline-smoke-build": 1,
+    "baseline-smoke-preflight": 1,
+    "baseline-smoke-report": 1,
+    "baseline-smoke-run": 1,
+    "baseline-smoke-verify": 1,
+    "environment": 1,
+    "nvidia-smi": 1,
+    "pilot-frozen-s0-build": 1,
+    "pilot-frozen-s0-preflight": 1,
+    "pilot-frozen-s0-report": 1,
+    "pilot-frozen-s0-run": 1,
+    "pilot-frozen-s0-verify": 1,
+    "pilot-mask_mixture-s0-build": 1,
+    "pilot-mask_mixture-s0-preflight": 1,
+    "pilot-mask_mixture-s0-report": 1,
+    "pilot-mask_mixture-s0-run": 1,
+    "pilot-mask_mixture-s0-verify": 1,
+    "pilot-mask_mixture-s1-build": 1,
+    "pilot-mask_mixture-s1-preflight": 1,
+    "pilot-mask_mixture-s1-report": 1,
+    "pilot-mask_mixture-s1-run": 1,
+    "pilot-mask_mixture-s1-verify": 1,
+    "pilot-mask_mixture-s2-build": 1,
+    "pilot-mask_mixture-s2-preflight": 1,
+    "pilot-mask_mixture-s2-report": 1,
+    "pilot-mask_mixture-s2-run": 1,
+    "pilot-mask_mixture-s2-verify": 1,
+    "pilot-random_control-s0-build": 1,
+    "pilot-random_control-s0-preflight": 1,
+    "pilot-random_control-s0-report": 1,
+    "pilot-random_control-s0-run": 1,
+    "pilot-random_control-s0-verify": 1,
+    "pilot-random_control-s1-build": 1,
+    "pilot-random_control-s1-preflight": 1,
+    "pilot-random_control-s1-report": 1,
+    "pilot-random_control-s1-run": 1,
+    "pilot-random_control-s1-verify": 1,
+    "pilot-random_control-s2-build": 1,
+    "pilot-random_control-s2-preflight": 1,
+    "pilot-random_control-s2-report": 1,
+    "pilot-random_control-s2-run": 1,
+    "pilot-random_control-s2-verify": 1,
+    "pip-freeze": 1,
+    "prepare-adapt": 1,
+    "prepare-bank": 1,
+    "prepare-layouts": 1,
+    "register": 1,
+    "smoke-frozen-s0-build": 1,
+    "smoke-frozen-s0-preflight": 1,
+    "smoke-frozen-s0-report": 1,
+    "smoke-frozen-s0-run": 1,
+    "smoke-frozen-s0-verify": 1,
+    "smoke-mask_mixture-s0-build": 1,
+    "smoke-mask_mixture-s0-preflight": 1,
+    "smoke-mask_mixture-s0-report": 1,
+    "smoke-mask_mixture-s0-run": 1,
+    "smoke-mask_mixture-s0-verify": 1,
+    "smoke-random_control-s0-build": 1,
+    "smoke-random_control-s0-preflight": 1,
+    "smoke-random_control-s0-report": 1,
+    "smoke-random_control-s0-run": 1,
+    "smoke-random_control-s0-verify": 1
+  },
+  "input_reuse": "The same original seven JAR/ASTS checkpoints, prepared data, frozen thresholds, JAR-feedback layouts and frozen training-mask banks are reused by identity; adapted models are new independently named checkpoints.",
+  "process_caches": "Within each runner process, JAR models are keyed by checkpoint bytes, sidecar bytes and device; sources by dataset/split/root. The module-entry fix resolves held-out sources without relying on another module instance cache. Identical local purchase batches share one offline reconstruction within that matched state.",
+  "profiles": [
+    {
+      "attempt_directories": {
+        "attempt-0001": 28
+      },
+      "completed_probe_action_rows": 147,
+      "physical_states": 21,
+      "profile": "baseline-smoke",
+      "trajectories": 28,
+      "unique_local_probe_actions": 141
+    },
+    {
+      "attempt_directories": {
+        "attempt-0001": 56
+      },
+      "completed_probe_action_rows": 231,
+      "physical_states": 21,
+      "profile": "smoke-frozen-s0",
+      "trajectories": 56,
+      "unique_local_probe_actions": 213
+    },
+    {
+      "attempt_directories": {
+        "attempt-0001": 56
+      },
+      "completed_probe_action_rows": 231,
+      "physical_states": 21,
+      "profile": "smoke-mask_mixture-s0",
+      "trajectories": 56,
+      "unique_local_probe_actions": 220
+    },
+    {
+      "attempt_directories": {
+        "attempt-0001": 56
+      },
+      "completed_probe_action_rows": 231,
+      "physical_states": 21,
+      "profile": "smoke-random_control-s0",
+      "trajectories": 56,
+      "unique_local_probe_actions": 217
+    },
+    {
+      "attempt_directories": {
+        "attempt-0001": 224
+      },
+      "completed_probe_action_rows": 924,
+      "physical_states": 84,
+      "profile": "pilot-frozen-s0",
+      "trajectories": 224,
+      "unique_local_probe_actions": 834
+    },
+    {
+      "attempt_directories": {
+        "attempt-0001": 224
+      },
+      "completed_probe_action_rows": 924,
+      "physical_states": 84,
+      "profile": "pilot-mask_mixture-s0",
+      "trajectories": 224,
+      "unique_local_probe_actions": 849
+    },
+    {
+      "attempt_directories": {
+        "attempt-0001": 224
+      },
+      "completed_probe_action_rows": 924,
+      "physical_states": 84,
+      "profile": "pilot-mask_mixture-s1",
+      "trajectories": 224,
+      "unique_local_probe_actions": 842
+    },
+    {
+      "attempt_directories": {
+        "attempt-0001": 224
+      },
+      "completed_probe_action_rows": 924,
+      "physical_states": 84,
+      "profile": "pilot-mask_mixture-s2",
+      "trajectories": 224,
+      "unique_local_probe_actions": 845
+    },
+    {
+      "attempt_directories": {
+        "attempt-0001": 224
+      },
+      "completed_probe_action_rows": 924,
+      "physical_states": 84,
+      "profile": "pilot-random_control-s0",
+      "trajectories": 224,
+      "unique_local_probe_actions": 849
+    },
+    {
+      "attempt_directories": {
+        "attempt-0001": 224
+      },
+      "completed_probe_action_rows": 924,
+      "physical_states": 84,
+      "profile": "pilot-random_control-s1",
+      "trajectories": 224,
+      "unique_local_probe_actions": 847
+    },
+    {
+      "attempt_directories": {
+        "attempt-0001": 224
+      },
+      "completed_probe_action_rows": 924,
+      "physical_states": 84,
+      "profile": "pilot-random_control-s2",
+      "trajectories": 224,
+      "unique_local_probe_actions": 846
+    }
+  ],
+  "status": "accounted",
+  "trajectory_reuse": "All new profile directories started empty. --resume was enabled for safe interruption recovery; attempt-directory counts above show persisted inference attempts. No old result directory was resumed or identity file modified. Historical controls are copied only for the exact-array comparison."
+}
