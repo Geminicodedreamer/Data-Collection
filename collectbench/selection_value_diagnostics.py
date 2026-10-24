@@ -28,7 +28,8 @@ from .utils import array_hash, atomic_json, digest, file_hash, read_json, seed_f
 SCHEMA = "selection-value-diagnostics-v1"
 ARMS = ("random", "jar_full", "jar_myopic", "jar_global", "jar_global_myopic",
         "jar_variance", "jar_no_impact", "world_error_rho", "world_error_global")
-EXPERIMENTAL_ARMS = ("jar_full_complementary",)
+EXPERIMENTAL_ARMS = ("jar_full_complementary", "asts_jar", "asts_jar_planned", "asts_jar_feedback",
+                     "asts_jar_feedback_planned", "asts_jar_feedback_complementary")
 KNOWN_ARMS = ARMS + EXPERIMENTAL_ARMS
 CANDIDATE_PROTOCOL = "fresh_conditioned_worlds_no_rejection_gate"
 _MODELS, _SOURCES, _DATA_IDENTITIES = {}, {}, {}
@@ -86,7 +87,33 @@ def arm_config(arm, policy_config):
     if arm == "jar_full_complementary":
         config["batch_construction"] = "conditional_covariance"
         metadata["batch_construction"] = "conditional_covariance"
+    if arm.startswith("asts_jar"):
+        method = arm
+        direct = arm in ("asts_jar", "asts_jar_feedback")
+        metadata.update(selection_rule="fitted_residual_ranking" if direct else "asts_proposals_jar_planning",
+                        objective=None if direct else objective, root_risk_mode=None if direct else risk_mode,
+                        layout_feedback="frozen_JAR_train_residual" if arm.startswith("asts_jar_feedback") else "original_INLA_train_residual")
     return method, config, metadata
+
+
+def make_policy(task, state, model, arm, config, rng, asts=None):
+    """Shared paid-state selector factory for trajectories and sealed probes."""
+    method, policy_config, _ = arm_config(arm, config.get("policy", {}))
+    if arm == "random":
+        return None
+    if arm.startswith("asts_jar"):
+        from .asts_jar import ASTSRankingPolicy, ASTSProposalPolicy
+        if asts is None:
+            raise ValueError("Registered frozen ASTS checkpoint required for ASTS arms")
+        layout = asts["jar_layout" if arm.startswith("asts_jar_feedback") else "asts"]
+        policy = (ASTSRankingPolicy(layout, policy_config) if arm in ("asts_jar", "asts_jar_feedback") else
+                  ASTSProposalPolicy(model, layout, policy_config, rng,
+                      complementary=arm == "asts_jar_feedback_complementary"))
+    else:
+        from methods.joint_acquisition.policy import JointPolicy
+        policy = JointPolicy(model, method, policy_config, rng)
+    policy.reset(task.public_view(), state)
+    return policy
 
 
 def error_decomposition(task, reference, before, after, previous_mask, current_mask):
@@ -185,7 +212,7 @@ def _select_paid_only(task, state, model, policy, random_rng, candidate_rng, con
     return list(action.units), copy.deepcopy(policy.metadata)
 
 
-def run_trajectory(task, reference, model, arm, config, seed, directory, identity, *, resume=False):
+def run_trajectory(task, reference, model, arm, config, seed, directory, identity, *, resume=False, asts=None):
     """Save every completed prefix, and replay completed runs only after verification."""
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
@@ -211,12 +238,8 @@ def run_trajectory(task, reference, model, arm, config, seed, directory, identit
     oracle = ObservationOracle(task, reference)
     if task.initial_units:
         oracle.acquire(np.asarray(task.initial_units, int), "initial")
-    policy = None
-    if arm != "random":
-        from methods.joint_acquisition.policy import JointPolicy
-        policy = JointPolicy(model, method, policy_config,
-            np.random.default_rng(seed_for(seed, task.task_id, "selection_value_policy")))
-        policy.reset(task.public_view(), oracle.state())
+    policy = make_policy(task, oracle.state(), model, arm, config,
+        np.random.default_rng(seed_for(seed, task.task_id, "selection_value_policy")), asts)
     random_rng = np.random.default_rng(seed_for(seed, task.task_id, "selection_value_random"))
     candidate_rng = np.random.default_rng(seed_for(seed, task.task_id, "selection_value_worlds"))
     steps, predictions, masks, bought, costs = [], [], [], [], []
@@ -253,6 +276,8 @@ def run_trajectory(task, reference, model, arm, config, seed, directory, identit
             receipt = oracle.acquire(np.asarray(units, int), "acquisition")
             record(dict(units=units, receipt=receipt, policy=decision))
         final_metrics = steps[-1]["metrics"]
+        if arm in ("asts_jar", "asts_jar_feedback") and array_hash(oracle.state().purchased) != policy.metadata["expected_final_mask_hash"]:
+            raise ValueError("ASTS final mask differs from its registered native completion")
         final = dict(selector=arm, status="completed", cost_total=costs[-1],
             budget_cap=task.budget_cap, cost_full=task.cost_full,
             budget_fraction=float(identity.get("budget_fraction", task.budget_cap / task.cost_full)),
@@ -321,6 +346,19 @@ def verify_trajectory(directory):
             raise ValueError("Trajectory exceeded budget cap")
         if np.any(purchased[:-1] & ~purchased[1:]):
             raise ValueError("Purchased units disappeared")
+        if record["final"]["selector"] in ("asts_jar", "asts_jar_feedback"):
+            for step_index, step in enumerate(record["steps"][1:], 1):
+                policy_metadata = step["decision"]["policy"]
+                expected = purchased[0].copy()
+                expected[policy_metadata["complete_purchase_order"]] = True
+                if (array_hash(expected) != policy_metadata["expected_final_mask_hash"]
+                        or not np.array_equal(expected, purchased[-1])):
+                    raise ValueError("ASTS native final mask evidence mismatch")
+                prefix_count = int(purchased[step_index].sum() - purchased[0].sum())
+                expected_prefix = purchased[0].copy()
+                expected_prefix[policy_metadata["complete_purchase_order"][:prefix_count]] = True
+                if not np.array_equal(expected_prefix, purchased[step_index]):
+                    raise ValueError("ASTS fixed purchase order evidence mismatch")
         if len(purchased) > 1 and np.any(np.diff(purchased.sum(axis=1)) <= 0):
             raise ValueError("An acquisition step failed to buy fresh units")
         ledger_units = [payment["unit"] for payment in record["payments"]]
@@ -496,6 +534,11 @@ def run_task(spec, output, *, settings=None, device="cpu", resume=False, source=
         if not np.all(task.unit_costs == task.unit_costs[0]):
             raise ValueError("Strict paired-cost diagnosis requires equal unit prices")
         model, hashes = _load_model(spec, task, device)
+        asts = None
+        if any(arm.startswith("asts_jar") for arm in settings["arms"]):
+            from .asts_jar import load_selectors
+            asts, asts_hashes = load_selectors(spec, task, settings["arms"])
+            hashes.update(asts_hashes)
         base = dict(schema=SCHEMA, task_hash=task.hash, reference_hash=array_hash(reference),
             config_hash=digest(config), task_spec_hash=digest(spec), settings_hash=digest(settings),
             master_seed=seed, source=source, device=device, **hashes, candidate_protocol=CANDIDATE_PROTOCOL)
@@ -504,7 +547,7 @@ def run_task(spec, output, *, settings=None, device="cpu", resume=False, source=
             target = directory / ("budget-" + format(fraction, ".8g")) / arm
             identity = dict(base, arm=arm, budget_fraction=fraction)
             try:
-                row = run_trajectory(task, reference, model, arm, config, seed, target, identity, resume=resume)
+                row = run_trajectory(task, reference, model, arm, config, seed, target, identity, resume=resume, asts=asts)
             except Exception as exc:
                 row = dict(selector=arm, budget_fraction=fraction, status="failed", trajectory_dir=str(target),
                     error=f"{type(exc).__name__}: {exc}", **hashes)

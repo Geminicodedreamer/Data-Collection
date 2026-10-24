@@ -54,10 +54,9 @@ def choose_prefix(costs, full_cost, target_fraction):
     return int(eligible[-1])
 
 
-def plan_actions(task, state, model, config, arms, random_probes, seed):
+def plan_actions(task, state, model, config, arms, random_probes, seed, asts=None):
     """This paid-only planning function has no hidden-reference argument."""
-    from .selection_value_diagnostics import _select_paid_only, arm_config
-    from methods.joint_acquisition.policy import JointPolicy
+    from .selection_value_diagnostics import _select_paid_only, arm_config, make_policy
     actions = []
     remaining = task.budget_cap - state.cost_total
     available = np.flatnonzero(~state.purchased & (task.unit_costs <= remaining + 1e-9))
@@ -73,11 +72,8 @@ def plan_actions(task, state, model, config, arms, random_probes, seed):
     for label, arm in labels:
         try:
             method, pconfig, metadata = arm_config(arm, policy_config)
-            policy = None
-            if arm != "random":
-                policy = JointPolicy(model, method, pconfig,
-                    np.random.default_rng(seed_for(seed, "matched_policy")))
-                policy.reset(task.public_view(), state)
+            policy = make_policy(task, state, model, arm, config,
+                np.random.default_rng(seed_for(seed, "matched_policy")), asts)
             units, decision = _select_paid_only(task, state, model, policy,
                 np.random.default_rng(seed_for(seed, "matched_random", label)),
                 np.random.default_rng(seed_for(seed, "matched_worlds")), config)
@@ -137,7 +133,7 @@ def evaluate_actions(task, state, reference, model, plan):
         purchased=np.asarray(purchased, bool).reshape(-1, task.n_units))
 
 
-def _save_state(directory, task, state, reference, model, config, arms, settings, seed, identity, memberships, resume):
+def _save_state(directory, task, state, reference, model, config, arms, settings, seed, identity, memberships, resume, asts=None):
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / "result.json"
     if path.exists():
@@ -151,7 +147,7 @@ def _save_state(directory, task, state, reference, model, config, arms, settings
             return old
     attempt = directory / f"attempt-{len(list(directory.glob('attempt-*'))) + 1:04d}"
     attempt.mkdir()
-    plan = plan_actions(task, state, model, config, arms, settings["random_probes"], seed)
+    plan = plan_actions(task, state, model, config, arms, settings["random_probes"], seed, asts)
     atomic_json(attempt / "plan.json", plan)  # Durable boundary BEFORE evaluator truth access.
     plan_hash = file_hash(attempt / "plan.json")
     evaluated, evidence = evaluate_actions(task, state, reference, model, plan)
@@ -271,6 +267,11 @@ def run_probes_for_task(spec, trajectory_result, output, settings, trajectory_se
     dataset = _load_source(spec)
     task, reference, provenance = build_task(dataset, spec["sample_id"], spec["thresholds"], config, seed)
     model, hashes = _load_model(spec, task, device)
+    asts = None
+    if any(arm.startswith("asts_jar") for arm in trajectory_settings["arms"]):
+        from .asts_jar import load_selectors
+        asts, asts_hashes = load_selectors(spec, task, trajectory_settings["arms"])
+        hashes.update(asts_hashes)
     state_map, missing = {}, []
     for selector in settings["state_selectors"]:
         matches = [r for r in trajectory_result["rows"] if r["selector"] == selector and r["budget_fraction"] == budget]
@@ -302,7 +303,7 @@ def run_probes_for_task(spec, trajectory_result, output, settings, trajectory_se
         try:
             row = _save_state(root / state_id, task, item["state"], reference, model, config,
                 trajectory_settings["arms"], settings, seed_for(seed, spec["sample_id"], state_id), identity,
-                item["memberships"], resume)
+                item["memberships"], resume, asts)
         except Exception as exc:
             row = dict(state_id=state_id, memberships=item["memberships"], status="failed",
                 error=f"{type(exc).__name__}: {exc}", traceback=traceback.format_exc())
