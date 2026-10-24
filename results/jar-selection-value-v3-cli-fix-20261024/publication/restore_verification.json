@@ -1,0 +1,134 @@
+{
+  "archive_sha256": "d7e23d7971bd89f4bae580daece9d09a2c0e650018fb3e962ba25edfa17c815b",
+  "archive_bytes": 34972189,
+  "restored_members": 2535,
+  "part_count": 1,
+  "part_hashes_passed": true,
+  "merged_hash_passed": true,
+  "member_hashes_passed": true,
+  "smoke_verified": {
+    "failed_trajectories": 0,
+    "failures": [],
+    "matched_state_probes": {
+      "failed_actions": 0,
+      "failed_states": 0,
+      "missing_sources": 0,
+      "schema": "selection-value-probes-v1",
+      "status": "verified",
+      "verified_actions": 36,
+      "verified_states": 3
+    },
+    "schema": "selection-value-diagnostics-v1",
+    "status": "verified",
+    "verified_prefixes": 45,
+    "verified_trajectories": 9
+  },
+  "pilot_verified": {
+    "failed_trajectories": 0,
+    "failures": [],
+    "matched_state_probes": {
+      "failed_actions": 0,
+      "failed_states": 0,
+      "missing_sources": 0,
+      "schema": "selection-value-probes-v1",
+      "status": "verified",
+      "verified_actions": 1008,
+      "verified_states": 84
+    },
+    "schema": "selection-value-diagnostics-v1",
+    "status": "verified",
+    "verified_prefixes": 2016,
+    "verified_trajectories": 504
+  },
+  "both_reports_recomputed_byte_identically": true,
+  "report_file_names": {
+    "smoke": [
+      "MATCHED_STATE_REPORT.md",
+      "REPORT.md",
+      "issues.csv",
+      "matched_state_source_means.csv",
+      "matched_state_summary.json",
+      "paired_vs_random.csv",
+      "source_means.csv",
+      "summary.json"
+    ],
+    "pilot": [
+      "MATCHED_STATE_REPORT.md",
+      "REPORT.md",
+      "issues.csv",
+      "matched_state_source_means.csv",
+      "matched_state_summary.json",
+      "paired_vs_random.csv",
+      "source_means.csv",
+      "summary.json"
+    ]
+  },
+  "recomputation_commands": [
+    {
+      "label": "restore-smoke-verify",
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "collectbench.selection_value_diagnostics",
+        "--verify-only",
+        "--output",
+        "/data4/ybwang/jar-selection-value-v3-cli-fix-restore-publish-20261024/smoke"
+      ],
+      "cwd": "/data4/ybwang/Data-Collection-selection-v3-cli-fix-20261024",
+      "started_at": "2026-10-24T00:09:14.132532+00:00",
+      "elapsed_seconds": 0.36726799499592744,
+      "exitcode": 0
+    },
+    {
+      "label": "restore-smoke-report",
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "collectbench.selection_value_report",
+        "--results",
+        "/data4/ybwang/jar-selection-value-v3-cli-fix-restore-publish-20261024/smoke/results.json",
+        "--manifest",
+        "/data4/ybwang/jar-selection-value-v3-cli-fix-restore-publish-20261024/smoke/manifest.json",
+        "--output",
+        "/data4/ybwang/jar-selection-value-v3-cli-fix-restore-publish-20261024/smoke/recomputed-report"
+      ],
+      "cwd": "/data4/ybwang/Data-Collection-selection-v3-cli-fix-20261024",
+      "started_at": "2026-10-24T00:09:14.500032+00:00",
+      "elapsed_seconds": 0.45274321499164216,
+      "exitcode": 0
+    },
+    {
+      "label": "restore-pilot-verify",
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "collectbench.selection_value_diagnostics",
+        "--verify-only",
+        "--output",
+        "/data4/ybwang/jar-selection-value-v3-cli-fix-restore-publish-20261024/pilot"
+      ],
+      "cwd": "/data4/ybwang/Data-Collection-selection-v3-cli-fix-20261024",
+      "started_at": "2026-10-24T00:09:14.954124+00:00",
+      "elapsed_seconds": 23.618756155017763,
+      "exitcode": 0
+    },
+    {
+      "label": "restore-pilot-report",
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "collectbench.selection_value_report",
+        "--results",
+        "/data4/ybwang/jar-selection-value-v3-cli-fix-restore-publish-20261024/pilot/results.json",
+        "--manifest",
+        "/data4/ybwang/jar-selection-value-v3-cli-fix-restore-publish-20261024/pilot/manifest.json",
+        "--output",
+        "/data4/ybwang/jar-selection-value-v3-cli-fix-restore-publish-20261024/pilot/recomputed-report"
+      ],
+      "cwd": "/data4/ybwang/Data-Collection-selection-v3-cli-fix-20261024",
+      "started_at": "2026-10-24T00:09:38.573290+00:00",
+      "elapsed_seconds": 26.27869409901905,
+      "exitcode": 0
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "status": "passed",
+  "source": {
+    "source_commit": "929cdaaf3230c66a784ff855b557474ed6ddd667",
+    "code_hash": "2c379f17d8f37147c9bafa33681b031232d5ba4fb375d7c555563be795bad207"
+  },
+  "worktree_clean": true,
+  "original_modified_files_preserved": true,
+  "old_smoke_files_and_identities_preserved": true,
+  "configuration_sha256": {
+    "configuration/frozen_protocols.json": "86ddd749f0adf23bdbc91da804db4207de15d88400b12b4279bb669b4a1e7c63",
+    "configuration/jar_configs.json": "5452c8bcaea6eec77cc2ee3a31262e29f46345ecdd5beaa90b9cfa0455513956"
+  },
+  "path_maps": [],
+  "data_root_override": null,
+  "inputs": [
+    {
+      "dataset": "room_occupancy",
+      "split": "val",
+      "samples": [
+        "room_occupancy_0007493",
+        "room_occupancy_0008076"
+      ],
+      "checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/room_occupancy/models/room_occupancy/joint/10296737891234878247_0ce047cb7cec.npz",
+      "checkpoint_sha256": "7660bb3cb1942a9827453834a14c114d488d2c918b5be90fd15dfefb48585164",
+      "sidecar_sha256": "df44e5e98e96851e3ea992ea548470667eba1dde6635ebd47de557eb6b0d916d",
+      "inference_metadata_digest": "1af152b103f8b7e840d6703e6a7caf1bc7a3e18459b641e929f2cfe9e50beb7f",
+      "data_identity": {
+        "dataset": "room_occupancy",
+        "release": "source-completion-20261020",
+        "files": {
+          "co2_slope.npy": "edfce93a85a1db41318112459964617efdc7dfeb3186f743f279f37fad3a98c8",
+          "index.jsonl": "d8b800932496fb6e2e6c012c964701548345bf755e8455ebfd9587daf0e711b6",
+          "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+          "masks/metadata.json": "477c5b9f7b389e05a16b59bf805cf1edbb93c69449d7f33c07daf2ce8fe5e22b",
+          "masks/observed_masks.npy": "ee9869bf921b379e98dffc1301d08d97afd117eb31107dc7332acdfbada050c0",
+          "masks/unit_counts.npy": "d96dd83f6556c6d3106c6bb50f07130ea16ff9e3e65b0bd8989e56e96c54d0cb",
+          "metadata.json": "5f1629186f8c0528941c7dadd14198075a90471bee6958865bd45c23636dc076",
+          "normalization.json": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+          "occupancy_labels.npy": "70af49b39aca74f07df6673101491b73e208656a93fe7fe1d0ae58fd314171f8",
+          "source_row_mapping.npy": "083a07ce870e8b9a1e3cf1bd17a3d664e7eb3d63644c32804058fd1c4f98e62f",
+          "timestamps.npy": "edadcbae4913a0311f6ddbf0ec1b6336bcb4ea7632b0384f97bac3f71df8498d",
+          "valid_mask.npy": "06e641c902dec226e7373b7521d09fd049dba7d333af7e99bcf334b26a3cc361",
+          "values.npy": "9c0328bf6770ce678f1683fd036426d0faadf27fc5a31a32959d2c73c6348457"
+        },
+        "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+        "hash_scope": "full"
+      },
+      "thresholds": {
+        "columns_0": 0.011651762164675072,
+        "columns_1": 1e-06,
+        "columns_2": 0.012514587393532454,
+        "columns_3": 1e-06,
+        "default": 0.006882729527359196,
+        "global": 0.006882729527359196,
+        "rows_0": 0.007508082445907874,
+        "rows_1": 0.00844461113340484,
+        "rows_2": 0.006612517252230096,
+        "rows_3": 0.008231935515204953
+      },
+      "identities_match": true
+    },
+    {
+      "dataset": "occupancy_detection",
+      "split": "train_nested",
+      "samples": [
+        "occupancy_detection_0012984",
+        "occupancy_detection_0013368"
+      ],
+      "checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/occupancy_detection/models/occupancy_detection/joint/11567699852511931821_0ce047cb7cec.npz",
+      "checkpoint_sha256": "6d3abee9bd42194b13ccadad454f20487674c03d20768d21d294f0f480bf9f25",
+      "sidecar_sha256": "1fb8b9ba31df1ecd6396488a72b155a025a8cf7011f004b6ace69c3bba007319",
+      "inference_metadata_digest": "c4c627ca3a730536c8f4d1ed52662fa471d6075fdb4986f4f5daadaf552232ee",
+      "data_identity": {
+        "dataset": "occupancy_detection",
+        "release": "source-completion-20261020",
+        "files": {
+          "humidity_ratio.npy": "25d70c8232c325e741f4ce449e7105693c24c6d4a12a516466d82a4122bbab17",
+          "index.jsonl": "fc105a4f28e84a2606ac0a0c79c46f9f18f59f20f2fef2dac279715ad793a07f",
+          "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+          "masks/metadata.json": "efe5075137a702f2a32343fbb55ffae1b50eeb8234d122d0e391b5f1277fd2cf",
+          "masks/observed_masks.npy": "0affa0fb7bf39ea82863508ccaf7cf7202be60b34de928f14016f8a40ce25603",
+          "masks/unit_counts.npy": "d1f2af92fb6ac7783fa61928b0042d47c2e07747ccc2cdaecc11685640a4cec4",
+          "metadata.json": "3656ed37e85467fa1a4a0a310729c723b57aa9e2391baf5ab313ceaedae3317b",
+          "normalization.json": "67bfd4728235e9424a6d026a9fc18ddc2f969fc17b38aa4be721df214d2a9f54",
+          "occupancy_labels.npy": "85210048d7fd71e02b0cb3a2ea159a0520224114f5a36c1da918acda8dd6d41a",
+          "source_row_mapping.npy": "d4d0c01a49a6e6a0128886dfae08ad099ebce7b432de9a15f489d3ef4a074080",
+          "timestamps.npy": "27fbcad21671c0856cab3fdb1a64c5bd1700f92b119408ceddf6763e8b28f9f8",
+          "valid_mask.npy": "ffe06bfc4e437572760538f3c8ad1e3119ff13b44f2e4bd44627753124d23d89",
+          "values.npy": "b001c54257f53f8b2fd7ecbec5fb52f4e238b116dbbdfd1e188de848592c6e69"
+        },
+        "data_hash": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+        "hash_scope": "full"
+      },
+      "thresholds": {
+        "columns_0": 0.009903951478468431,
+        "columns_1": 0.007217745698338645,
+        "columns_2": 0.025345115285961874,
+        "columns_3": 0.012364647170928101,
+        "default": 0.015214051746244312,
+        "global": 0.015214051746244312,
+        "rows_0": 0.011951199251445213,
+        "rows_1": 0.00878513369129176,
+        "rows_2": 0.016521599997403696,
+        "rows_3": 0.015417457492963742
+      },
+      "identities_match": true
+    },
+    {
+      "dataset": "movement_rss",
+      "split": "val",
+      "samples": [
+        "movement_rss_106",
+        "movement_rss_132"
+      ],
+      "checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/movement_rss/models/movement_rss/joint/18174449551564679994_0ce047cb7cec.npz",
+      "checkpoint_sha256": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+      "sidecar_sha256": "bd2591355f815cf564c517896dc0a4f41f7f8dad831cfafdf7142581f1206661",
+      "inference_metadata_digest": "f279baabce24e1dad73e8d06d9ce8ee75b7f1707c92480bc8af4c56152cc5519",
+      "data_identity": {
+        "dataset": "movement_rss",
+        "release": "source-completion-20261020",
+        "files": {
+          "index.jsonl": "86b6e634470f71b67226284d31018e48d8717ce98425c978194702ea35ba4d1a",
+          "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+          "masks/metadata.json": "21a28725884d0927f2c9887fc79aac8f0671bc7e763c2c328e484a8e1f3aa504",
+          "masks/observed_masks.npy": "c7f0838e3d7ed8cceca46c1cf305303f7f73ec6f2c2bf3b9723f52f05765e1a0",
+          "masks/unit_counts.npy": "530cf70eab060ceb96f12e407c8fd43fdeadfcc409482a3110c1f7529ec8ee5f",
+          "metadata.json": "426ced520c666cdf23ae1d9270418d5cc987437da1c12f0e3c5702b7cb0f6c66",
+          "normalization.json": "b7bf088cec339ade83f657d03d4c513530600e7b2435da037b0b09d0ee7d2273",
+          "valid_mask.npy": "c882e4720df25fd588c3053fdbce0cbc1f380c5d1d58dee72cac404e5f5e3035",
+          "values.npy": "409cecdb6a2010ae3dbcde39804fa6c86fa08afe42dcca9b2485eba25bdd83cd"
+        },
+        "data_hash": "6df22e62dbe03386e066bcc4d43acfff91219e4e53bfc373a4defd6246f845f8",
+        "hash_scope": "full"
+      },
+      "thresholds": {
+        "columns_0": 0.1105861437931048,
+        "columns_1": 0.2557980064277961,
+        "columns_2": 0.24250109923575966,
+        "columns_3": 0.18713417022646833,
+        "default": 0.19858087561919757,
+        "global": 0.19858087561919757,
+        "rows_0": 0.15182779039961464,
+        "rows_1": 0.18211253815568418,
+        "rows_2": 0.19167555464049546,
+        "rows_3": 0.1778783361091592
+      },
+      "identities_match": true
+    },
+    {
+      "dataset": "metro_traffic",
+      "split": "val",
+      "samples": [
+        "metro_traffic_metro_traffic_0040824",
+        "metro_traffic_metro_traffic_0036792"
+      ],
+      "checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/metro_traffic/models/metro_traffic/joint/14614236273598859540_0ce047cb7cec.npz",
+      "checkpoint_sha256": "42345d69ab6ab0524950363d0e96ec69b2e5fa8ea42e0f298b87f47c1ef0d346",
+      "sidecar_sha256": "4ed80beb231a2430213f88d4ea53b908dabc8b0d3dd244da6dc7fbcfc0d90268",
+      "inference_metadata_digest": "67b14f9f084b754cd78da94d3b5c8ac97197121b26489c85f9e0a2abc50a930a",
+      "data_identity": {
+        "dataset": "metro_traffic",
+        "release": "source-completion-20261020",
+        "files": {
+          "index.jsonl": "92029dd41b45af7210c77f88aef251654e47645f89622a5e1da4ad0ef61268a4",
+          "masks/conditions.json": "530a917b7cae17248dca94f69eeb42a486f8d8b53467e4381c1f264859b7c348",
+          "masks/metadata.json": "5185aff5f6acb7329889d35b96bf3baf94d427725aa228f7c4d485cbcbfa2ab6",
+          "masks/observed_masks.npy": "6764c508136e6531055c3f1f351f3460f57aec366e1d679208c59076a2c759c9",
+          "masks/unit_counts.npy": "d08f1a439d9c39111d1a90f823f48e8e97230026afd4d0af224ebf4bb4f81938",
+          "metadata.json": "9843a32fdae4e598d1c41d3d89b46c06d82fc8da959a9faf6108d8e524b8b327",
+          "normalization.json": "e05757eed900c04ae63258bf0852d2eacc8083dc8d7213ce4332ed1900f70770",
+          "timestamps.npy": "7fe56a18f2ffb12a5c48628f7953af71176a71f24d7ed361207dbf04099ccb20",
+          "valid_mask.npy": "1a4be6c270168b31ec6e19739f0b8142859d377cd7fac6c3b263cd314ba7fb6d",
+          "values.npy": "12d5cf33630c34d01f6250e0629ee6e81f767d1384f0d645a6378d4759f047f2"
+        },
+        "data_hash": "4e27539ca2c29f87b19a7533053bfad4a7a6e966a513ca7307bc983b79966a78",
+        "hash_scope": "full"
+      },
+      "thresholds": {
+        "columns_0": 0.018817289528318952,
+        "columns_1": 1e-06,
+        "columns_2": 0.25176049813467344,
+        "columns_3": 0.19870838498915278,
+        "default": 0.10072684951554446,
+        "global": 0.10072684951554446,
+        "rows_0": 0.08758173059637042,
+        "rows_1": 0.09795838624909786,
+        "rows_2": 0.07432983116045427,
+        "rows_3": 0.11153192075084148
+      },
+      "identities_match": true
+    },
+    {
+      "dataset": "tetouan_power",
+      "split": "val",
+      "samples": [
+        "tetouan_power_tetouan_power_0040608",
+        "tetouan_power_tetouan_power_0040320"
+      ],
+      "checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/tetouan_power/models/tetouan_power/joint/11268677204340266258_0ce047cb7cec.npz",
+      "checkpoint_sha256": "74567a767322227632e9fc4060af33e0f7caa76f225110c5874021cfbdbf998d",
+      "sidecar_sha256": "39b1badfa9b400f92afe91356b58a323fe53562fa2ee518c47272ab752f223f2",
+      "inference_metadata_digest": "43a83f4aca9f6736b5a58e6037bdf48e9177edd971d59c277a6fb921a33fe502",
+      "data_identity": {
+        "dataset": "tetouan_power",
+        "release": "source-completion-20261020",
+        "files": {
+          "index.jsonl": "211522eeb90f5b9a294378a2e01dd640dc9b2b182cef11a989412e5007b23858",
+          "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+          "masks/metadata.json": "6649d95a81abc64c862ff5097c16f9df30bad4de36e91290d11482b1760c0b9a",
+          "masks/observed_masks.npy": "412d82c928b43dd3025849fdcbab909d3612a3072f5beb60fc8220f4aa96aa3a",
+          "masks/unit_counts.npy": "b4b1245622987d744ec4d7ee913d54f6c2188d3e8881f7c2e3fce2a37b825c73",
+          "metadata.json": "d2c26d64c4d1ebd1ee68cf44ab42315522ad42261103bcb17cc35927fcda1f8e",
+          "normalization.json": "30e74907ad05ddf2d473acf43e8557b5d779471ff170e9c29e823e17313ec87a",
+          "source_row_mapping.npy": "a13a7e26c4b7d2e4782c6f4493d1fcd5b0d447b302bb50d1ae2d44331503a4e2",
+          "timestamps.npy": "ab7569fbbac8c2d1e2ad8b6fbee2b4019fd853c25069855e512b3cb77224d07c",
+          "valid_mask.npy": "c4bd8082dc6b36bbe4f249e872051754b7113f06874fc02ddab578b35d32dddb",
+          "values.npy": "6eacc23b1028b7ee5da86c7767b5caf42e3ae6d8721171b159518e9556e66b82"
+        },
+        "data_hash": "53c4192d3e32b6a0531228fb6e42a7a977fe868b18110559e061bcc6ac0647d6",
+        "hash_scope": "full"
+      },
+      "thresholds": {
+        "columns_0": 0.018158729933249955,
+        "columns_1": 0.01450304457795762,
+        "columns_2": 0.030289411372122044,
+        "columns_3": 0.022155311857103052,
+        "default": 0.02246619609381101,
+        "global": 0.02246619609381101,
+        "rows_0": 0.013844792426302734,
+        "rows_1": 0.018859412224640413,
+        "rows_2": 0.03226206786827713,
+        "rows_3": 0.02057162403762566
+      },
+      "identities_match": true
+    },
+    {
+      "dataset": "seoul_bike",
+      "split": "train_nested",
+      "samples": [
+        "seoul_bike_0004704",
+        "seoul_bike_0005544"
+      ],
+      "checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/seoul_bike/models/seoul_bike/joint/15665136574440974535_0ce047cb7cec.npz",
+      "checkpoint_sha256": "1e5e23a8c322a9d0da6f9d543beaf020eaaa55e21edb6851c32887959984e79d",
+      "sidecar_sha256": "a4dc437970cfbb4a6eabce259ec2fd29d879259cda167132e4c93b1edcc0ccaf",
+      "inference_metadata_digest": "d18a30a6f052a2dc2daf8d12b3855b1b04f1e6c55e04826aac7b05f7b2a2ed38",
+      "data_identity": {
+        "dataset": "seoul_bike",
+        "release": "source-completion-20261020",
+        "files": {
+          "index.jsonl": "585012695d7b4e2635468a5613c2be8ce53b4a78ec35453ab467cf0ed8f18765",
+          "masks/conditions.json": "6b9aad8f96e7e57af2ba1a7a7dc8a290c727281091492bc327fcbf47d6ffe003",
+          "masks/metadata.json": "2c5c98380788fc427f2e79f2e3b3cd114346e0ff81e3f777c7b227b8f0587fe9",
+          "masks/observed_masks.npy": "f0687fc1d05d94dbdbe867c5df915a37d657e55e3b37fb1eae56599620263087",
+          "masks/unit_counts.npy": "02e83269edc55ed9eeeaad8183094dfc4375f20d99a0f2616de49844017600eb",
+          "metadata.json": "4dd963452fcf2a6e82d2705381613f5e8a53b9b8ace9457a01a393c2c5d36ddb",
+          "normalization.json": "b2253659142a1644cf874c6650fcaabbcd417cff8abe1a328dea9566083f8b92",
+          "source_row_mapping.npy": "406799a7ff77eaf13831627e5a8a6c7be99e567687289757bd51bc082ab938d0",
+          "timestamps.npy": "822472e3fb6f611ab5e16caf3d450dc5a1a06cb5c2fc77aa12ca181bddb5e39a",
+          "valid_mask.npy": "de79cefebde95850646eed2635c4162f3759f057f606c7395d2917fb858b2366",
+          "values.npy": "ac508f9baa277e0b93de05e0b7091156859b835758f8c01f74008604de0fec90"
+        },
+        "data_hash": "d41bedc738be2bf522e8d3698b9563d39a59edd54d13c1a16901eacd9022e55d",
+        "hash_scope": "full"
+      },
+      "thresholds": {
+        "columns_0": 0.13892204198011043,
+        "columns_1": 0.18706258388376634,
+        "columns_2": 0.08188025941271393,
+        "columns_3": 0.038794951259412375,
+        "default": 0.11923115019800712,
+        "global": 0.11923115019800712,
+        "rows_0": 0.10429252278069738,
+        "rows_1": 0.09231661745688209,
+        "rows_2": 0.11676046340124213,
+        "rows_3": 0.14234244957842074
+      },
+      "identities_match": true
+    },
+    {
+      "dataset": "har",
+      "split": "val",
+      "samples": [
+        "har_06857",
+        "har_05006"
+      ],
+      "checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/har/models/har/joint/17529297969207712938_0ce047cb7cec.npz",
+      "checkpoint_sha256": "9e43d58fe8be1e47fb89bf87fd537eb1833803a5e65f8242c7595e5b2fd4ff9b",
+      "sidecar_sha256": "2ef034ed54e1990338e991c5410f227d19946b2c84e17615c8932c8020d4556e",
+      "inference_metadata_digest": "f5d748855cd61f25a44a2a1fb3d48eb59d5c04b87951d489d3eebe7000a4f9c2",
+      "data_identity": {
+        "dataset": "har",
+        "release": "source-completion-20261020",
+        "files": {
+          "body_acc.npy": "c2ca847ca2e939953a2eee149cdf3f662320e467ae73120033f45605c97ce8c0",
+          "index.jsonl": "9ff31eb7163eddc7b03de3069c9e4811e7608f46bee0b5c5392a60ebba618643",
+          "masks/conditions.json": "9396b8e47472b2a3b767a9929df75ef04345d22f2db1666cb6b79f7186ec551a",
+          "masks/metadata.json": "3658f3431d05c5c4ffbfcc12b2945ebe859d52faab2f7b212d560d367c860415",
+          "masks/observed_masks.npy": "98662ed26c8c22b3b2567d64d7ba52c6a3d24597936314d78d01faf7b6247901",
+          "masks/unit_counts.npy": "67ded769f56d458abd5f91b2db3cb6bc694374a81733ea266a26d1a6e46c35d4",
+          "metadata.json": "6f8de7649a9bb0bff63089805ce376672b618d8584ca8ddf6922777904843c79",
+          "normalization.json": "13cb770c9e54647269b9172b4c0b6d9d3ece5db7e50937f1f67acb47326a9360",
+          "values.npy": "ac31cb1a8f5a5e2dc1dc294a5a92c1ee8e1716249ccdd3c3e456c35c0c9dc680"
+        },
+        "data_hash": "b859c6936c58e4ad9609458b2c9261768202ac2da2d3d0895fc85ebb49d7f804",
+        "hash_scope": "full"
+      },
+      "thresholds": {
+        "columns_0": 0.04134267310519536,
+        "columns_1": 0.06091334399378129,
+        "columns_2": 0.08935378416902165,
+        "columns_3": 0.08949322362610876,
+        "default": 0.06389317366551395,
+        "global": 0.06389317366551395,
+        "rows_0": 0.09042324943313379,
+        "rows_1": 0.04056212825436735,
+        "rows_2": 0.06790869482866439,
+        "rows_3": 0.04616845756027335
+      },
+      "identities_match": true
+    }
+  ]
+}

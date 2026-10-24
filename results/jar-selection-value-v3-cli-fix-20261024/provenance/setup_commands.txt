@@ -1,0 +1,14 @@
+2026-10-24 Asia/Shanghai
+cwd /data4/ybwang/Data-Collection
+git status --short
+git worktree list
+git fetch origin refs/heads/fix/jar-selection-value-v3:refs/remotes/origin/fix/jar-selection-value-v3
+Fetch stdout/stderr: From github.com:Geminicodedreamer/Data-Collection; c6c0971..929cdaa fix/jar-selection-value-v3 -> origin/fix/jar-selection-value-v3
+git rev-parse origin/fix/jar-selection-value-v3
+929cdaaf3230c66a784ff855b557474ed6ddd667
+GIT_LFS_SKIP_SMUDGE=1 git worktree add --detach /data4/ybwang/Data-Collection-selection-v3-cli-fix-20261024 929cdaaf3230c66a784ff855b557474ed6ddd667
+Read docs/JAR_SELECTION_VALUE_DIAGNOSIS.md and docs/JAR_SELECTION_VALUE_SERVER_PROMPT.md completely.
+Reviewed full diff vs c6c0971; saved in cli-fix.patch.
+Created a new artifacts/jar-selection-value-v3-cli-fix directory, copied only the command logging helper and dependency version constraints from the earlier run. No result, manifest, identity, prediction or model file was copied into the new run.
+GPU 1 selected: A100-PCIE-40GB, UUID GPU-29217002-9548-52fc-06a1-7045f669b3a0, 0 MiB used. GPU 0 had 733 MiB used.
+The original 14 modified dataset index files and old smoke evidence were hashed for preservation verification. No reset or clean used.

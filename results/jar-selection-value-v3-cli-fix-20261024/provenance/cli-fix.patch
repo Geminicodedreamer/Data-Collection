@@ -1,0 +1,367 @@
+diff --git a/collectbench/selection_value_diagnostics.py b/collectbench/selection_value_diagnostics.py
+index 51fa8ba..f50ee58 100644
+--- a/collectbench/selection_value_diagnostics.py
++++ b/collectbench/selection_value_diagnostics.py
+@@ -435,8 +435,14 @@ def verify_output(output):
+     return report
+ 
+ 
+-def run_task(spec, output, *, settings=None, device="cpu", resume=False, source=None):
+-    settings = checked_settings(settings or {})
++def _load_source(spec):
++    """Load and validate a held-out source; a warm runner cache is not required.
++
++    The documented ``python -m`` entry runs this file as ``__main__``. A replay
++    importing its canonical module name can therefore have a different cache.
++    Caching is an optimization only: either instance must validate and load the
++    registered source independently, including nested-development isolation.
++    """
+     split = spec.get("split", spec["config"].get("split"))
+     if split not in ("val", "train_nested"):
+         raise ValueError("Selection-value development diagnosis requires val/train_nested, not test")
+@@ -449,11 +455,13 @@ def run_task(spec, output, *, settings=None, device="cpu", resume=False, source=
+         raise ValueError("Sample is outside the frozen development panel")
+     if key not in _SOURCES:
+         _SOURCES.clear()
+-        _SOURCES[key] = SparseDataset(spec["dataset"], physical_split, spec["data_root"], spec.get("layout", "current"))
++        _DATA_IDENTITIES.clear()
++        dataset = SparseDataset(spec["dataset"], physical_split, spec["data_root"], spec.get("layout", "current"))
+         if split == "train_nested":
+-            _, heldout = partition_training(_SOURCES[key].records)
+-            _SOURCES[key].records = heldout
+-            _SOURCES[key].by_id = {record["sample_id"]: record for record in heldout}
++            _, heldout = partition_training(dataset.records)
++            dataset.records = heldout
++            dataset.by_id = {record["sample_id"]: record for record in heldout}
++        _SOURCES[key] = dataset
+     if spec["sample_id"] not in _SOURCES[key].by_id:
+         raise ValueError("Sample is outside the held-out development partition")
+     expected = spec.get("provenance", {}).get("expected_data_identity")
+@@ -462,6 +470,12 @@ def run_task(spec, output, *, settings=None, device="cpu", resume=False, source=
+             _DATA_IDENTITIES[key] = _SOURCES[key].identity(full_hashes=True)
+         if expected.get("hash_scope") != "full" or _DATA_IDENTITIES[key]["data_hash"] != expected.get("data_hash"):
+             raise ValueError("Frozen development data identity changed")
++    return _SOURCES[key]
++
++
++def run_task(spec, output, *, settings=None, device="cpu", resume=False, source=None):
++    settings = checked_settings(settings or {})
++    dataset = _load_source(spec)
+     seed = int(spec.get("master_seed", 0))
+     directory = Path(output) / spec["dataset"] / digest([spec["sample_id"], seed])[:24]
+     rows = []
+@@ -470,7 +484,7 @@ def run_task(spec, output, *, settings=None, device="cpu", resume=False, source=
+     for fraction in settings["budget_fractions"]:
+         config = copy.deepcopy(spec["config"])
+         config.update(mode="fixed_budget", budget_fraction=fraction, verifier={"enabled": False})
+-        task, reference, provenance = build_task(_SOURCES[key], spec["sample_id"], spec["thresholds"], config, seed)
++        task, reference, provenance = build_task(dataset, spec["sample_id"], spec["thresholds"], config, seed)
+         independent = provenance["independent_unit"]
+         if not np.all(task.unit_costs == task.unit_costs[0]):
+             raise ValueError("Strict paired-cost diagnosis requires equal unit prices")
+diff --git a/collectbench/selection_value_probes.py b/collectbench/selection_value_probes.py
+index 00f4eea..900ca58 100644
+--- a/collectbench/selection_value_probes.py
++++ b/collectbench/selection_value_probes.py
+@@ -258,7 +258,7 @@ def verify_probe(directory):
+ 
+ 
+ def run_probes_for_task(spec, trajectory_result, output, settings, trajectory_settings, *, device="cpu", source=None, resume=False):
+-    from .selection_value_diagnostics import _SOURCES, _load_model, verify_trajectory
++    from .selection_value_diagnostics import _load_source, _load_model, verify_trajectory
+     settings = checked_probe_settings(settings, trajectory_settings)
+     if not settings["enabled"]:
+         return None
+@@ -268,11 +268,8 @@ def run_probes_for_task(spec, trajectory_result, output, settings, trajectory_se
+     root = Path(output) / "matched_state_probes" / spec["dataset"] / task_id
+     config = copy.deepcopy(spec["config"])
+     config.update(mode="fixed_budget", budget_fraction=budget, verifier={"enabled": False})
+-    split = spec.get("split", config.get("split"))
+-    key = str(spec["data_root"]), spec["dataset"], split, spec.get("layout", "current")
+-    if key not in _SOURCES:
+-        raise ValueError("Probes must run immediately after their registered trajectory task")
+-    task, reference, provenance = build_task(_SOURCES[key], spec["sample_id"], spec["thresholds"], config, seed)
++    dataset = _load_source(spec)
++    task, reference, provenance = build_task(dataset, spec["sample_id"], spec["thresholds"], config, seed)
+     model, hashes = _load_model(spec, task, device)
+     state_map, missing = {}, []
+     for selector in settings["state_selectors"]:
+diff --git a/collectbench/selection_value_report.py b/collectbench/selection_value_report.py
+index 4bb29d3..3bc308f 100644
+--- a/collectbench/selection_value_report.py
++++ b/collectbench/selection_value_report.py
+@@ -396,6 +396,10 @@ def summarize_probes(results, manifest, *, evidence_binding=None):
+         if key in seen or key not in expected_keys:
+             raise ValueError("Duplicated or unregistered matched-state task")
+         seen.add(key)
++        if result.get("status") == "failed" or not result.get("states"):
++            issues.append(dict(dataset=key[0], sample_id=key[1], selection_seed=key[2],
++                status="failed_probe_task" if result.get("status") == "failed" else "empty_probe_task",
++                reason=result.get("error", "Probe task has no complete matched-state panel")))
+         for missing in result.get("missing_sources", []):
+             issues.append(dict(dataset=key[0], sample_id=key[1], selection_seed=key[2],
+                                status="missing_source_trajectory", reason=missing))
+@@ -497,6 +501,7 @@ def summarize_probes(results, manifest, *, evidence_binding=None):
+     return dict(schema="selection-value-probe-report-v1", evidence_binding=deepcopy(evidence_binding or {"status": "rows_only"}),
+         manifest_hash=digest(manifest), settings=settings, recorded_task_count=len(seen),
+         expected_task_count=len(expected_keys), missing_task_count=len(expected_keys - seen),
++        failed_task_count=sum(result.get("status") == "failed" for result in results),
+         unique_physical_states=len(unique_states), complete_condition_seed_states=len(indexed),
+         source_rows=source_rows, groups=groups, excluded_sources=excluded, issues=issues)
+ 
+@@ -514,6 +519,7 @@ def write_probe_report(results, output, manifest, *, evidence_binding=None):
+         "从 Random/JAR 轨迹冻结同一已购状态，先封存全部选点，再用离线真实返回值重放各个等价费用的根动作。"
+         "所有策略共用当前已购值、模型、剩余预算和候选随机数流；重放结果不反馈给选点。", "",
+         f"记录任务 {summary['recorded_task_count']}/{summary['expected_task_count']}；"
++        f"失败任务 {summary['failed_task_count']}；"
+         f"唯一物理状态 {summary['unique_physical_states']}；缺失任务 {summary['missing_task_count']}；"
+         f"核验状态 `{summary['evidence_binding'].get('status', 'unknown')}`。", "",
+         "每个状态先平均预注册的随机动作，再在源记录内平均选择种子；源记录等权汇总。"
+@@ -532,6 +538,11 @@ def write_probe_report(results, output, manifest, *, evidence_binding=None):
+             group["selector"], f"{group['source_count']}/{group['planned_source_count']}"] + values) + " |")
+     lines += ["", f"排除源记录-条件组合 {len(summary['excluded_sources'])}；记录问题 {len(summary['issues'])}。"
+         "完整排除原因保存在 matched_state_summary.json。描述统计不提供显著性或泛化保证。", ""]
++    if summary["issues"]:
++        lines += ["| 数据集 | 源记录 | 选择种子 | 状态 | 原因 |", "|---|---|---:|---|---|"]
++        for issue in summary["issues"]:
++            lines.append("| " + " | ".join(_safe(issue.get(key, "")) for key in
++                ("dataset", "sample_id", "selection_seed", "status", "reason")) + " |")
+     _atomic_text(output / "MATCHED_STATE_REPORT.md", "\n".join(lines))
+     return summary
+ 
+diff --git a/docs/JAR_SELECTION_VALUE_DIAGNOSIS.md b/docs/JAR_SELECTION_VALUE_DIAGNOSIS.md
+index 02c957c..1ab0d74 100644
+--- a/docs/JAR_SELECTION_VALUE_DIAGNOSIS.md
++++ b/docs/JAR_SELECTION_VALUE_DIAGNOSIS.md
+@@ -92,3 +92,13 @@ Full 的 ρ 仅在 Room、Metro 更低，二者都有达到 `1e-6` 下限的质
+ | 对照仍全面输给 Random | 保留结论，重新设计训练与选择方法，停止用当前模型声称选点优势 |
+ 
+ 无论哪一种，开发集上看见改善后都还需要冻结方案、多个独立训练种子和最终测试集确认。这轮的产物是明确的因果线索与可复核证据，不是预先指定的论文结论。
++
++## 2026-10-24 命令行入口故障修复
++
++远端结果提交 `03a2832eeeefc2336e217463a5e9d76e27ccef74` 的 smoke 完成九条轨迹，但同状态回放在读取数据缓存时失败。`python -m collectbench.selection_value_diagnostics` 以 `__main__` 执行，回放按模块名导入同一文件后得到另一份 `_SOURCES`。旧测试调用导入模块的 `main()`，未覆盖这个进程入口差异。
++
++修复将数据源加载和开发集身份校验抽为 `_load_source(spec)`，轨迹与回放都可独立调用；缓存只是性能优化，不再是回放正确性的前提。冷启动仍检查 val/train_nested 划分、嵌套留出、记录归属及完整数据哈希。算法、模型、随机种子、阈值、候选评分和预算未修改。
++
++新增真正的独立 Python 子进程回归：按文档运行 `python -m`，覆盖 CPU/CUDA 上的九策略、回放、verify-only、报告、另一个新进程的续跑，以及 manifest 变更拒绝。新测试在旧代码上重现九条轨迹成功而回放空缓存失败；修复后检查回放状态/动作非空，续跑不增加 attempt、不改已有预测证据。另补冷缓存回放及错误数据身份拒绝测试。
++
++报告现在明确显示创建状态前的任务失败原因，避免空回放仅显示零状态而隐藏异常。旧 smoke 仍是失败归档，不能用修复后的报告或身份覆盖它。服务器应使用新目录重跑 smoke；回放非空且全部核验通过后才开始原定 504 条轨迹 pilot，见更新后的服务器提示词。
+diff --git a/docs/JAR_SELECTION_VALUE_SERVER_PROMPT.md b/docs/JAR_SELECTION_VALUE_SERVER_PROMPT.md
+index 8e1bfb9..96cf10d 100644
+--- a/docs/JAR_SELECTION_VALUE_SERVER_PROMPT.md
++++ b/docs/JAR_SELECTION_VALUE_SERVER_PROMPT.md
+@@ -1,6 +1,6 @@
+ # 可直接发给服务器 chat 的提示词
+ 
+-请在 `Geminicodedreamer/Data-Collection` 运行 **JAR 选点价值受控诊断 v3**，完成后上传独立结果分支。目标是查清 Full-JAR 为什么输给 Random，以及在相同已购状态下，选中的点是否确实带来重建收益；不预设 JAR 必须赢。
++请在 `Geminicodedreamer/Data-Collection` 运行 **JAR 选点价值受控诊断 v3（命令行入口修复版）**，完成后上传独立结果分支。目标是查清 Full-JAR 为什么输给 Random，以及在相同已购状态下，选中的点是否确实带来重建收益；不预设 JAR 必须赢。
+ 
+ 使用远端 `fix/jar-selection-value-v3` 分支，运行前记录完整代码提交：
+ 
+@@ -9,27 +9,31 @@ git fetch origin refs/heads/fix/jar-selection-value-v3:refs/remotes/origin/fix/j
+ git rev-parse origin/fix/jar-selection-value-v3
+ ```
+ 
++本轮修复 2026-10-24 smoke 暴露的 `python -m` 缓存实例分裂；模型、算法评分、阈值、策略和预算不变。必须获取本分支的最新修复提交，不能继续使用旧提交 `c6c0971`。
++
+ 创建独立 checkout/worktree，保留现有数据、模型、未提交改动及旧结果，不使用 `reset --hard` 或 `clean`。以刚获取的提交作为本轮固定代码；运行中不更新代码。阅读该提交的 `docs/JAR_SELECTION_VALUE_DIAGNOSIS.md`。
+ 
++旧结果 `results/jar-selection-value-v3-20261024` 和旧 artifacts 保留。本轮使用下列全新 `artifacts/jar-selection-value-v3-cli-fix/` 目录，先重新跑九条 smoke 轨迹和回放。**代码身份已改变，禁止向旧目录直接 `--resume`，也不要复制或修改旧 identity 文件来绕过检查。** 新目录上的 `--resume` 仅用于本修复提交执行中断后的续跑。
++
+ 复用 `results/configuration/jar_configs.json` 和 `frozen_protocols.json` 指定的 JAR 检查点和原始准备数据。路径改变时，对 build 命令显式添加 `--path-map OLD=NEW`，必要时添加 `--data-root /实际准备数据根目录`；不要换模型、阈值或样本。无需 ASTS、INLA 或 R，不重训。
+ 
+ 先安装项目要求的 Python 包并确认 CUDA 版 PyTorch 可用，保存 `nvidia-smi`、Python/PyTorch/CUDA 版本和完整 stdout/stderr。然后依次执行：
+ 
+ ```bash
+-python server/selection_value_diagnostics.py build --profile smoke --results results --manifest artifacts/jar-selection-value-v3/smoke.json
+-python server/selection_value_diagnostics.py check --manifest artifacts/jar-selection-value-v3/smoke.json --device cuda:0 --report artifacts/jar-selection-value-v3/smoke-preflight.json
+-python -m collectbench.selection_value_diagnostics --manifest artifacts/jar-selection-value-v3/smoke.json --output artifacts/jar-selection-value-v3/smoke --device cuda:0 --resume
+-python -m collectbench.selection_value_report --results artifacts/jar-selection-value-v3/smoke/results.json --manifest artifacts/jar-selection-value-v3/smoke/manifest.json --output artifacts/jar-selection-value-v3/smoke/report
++python server/selection_value_diagnostics.py build --profile smoke --results results --manifest artifacts/jar-selection-value-v3-cli-fix/smoke.json
++python server/selection_value_diagnostics.py check --manifest artifacts/jar-selection-value-v3-cli-fix/smoke.json --device cuda:0 --report artifacts/jar-selection-value-v3-cli-fix/smoke-preflight.json
++python -m collectbench.selection_value_diagnostics --manifest artifacts/jar-selection-value-v3-cli-fix/smoke.json --output artifacts/jar-selection-value-v3-cli-fix/smoke --device cuda:0 --resume
++python -m collectbench.selection_value_report --results artifacts/jar-selection-value-v3-cli-fix/smoke/results.json --manifest artifacts/jar-selection-value-v3-cli-fix/smoke/manifest.json --output artifacts/jar-selection-value-v3-cli-fix/smoke/report
+ ```
+ 
+-Smoke 应完成九条轨迹及匹配状态回放，自动核验通过后再运行：
++Smoke 应完成九条轨迹及匹配状态回放。确认 `verification.json` 总状态为 `verified`、`matched_state_probes.status` 为 `verified`，且真实状态数和动作数均大于零；同时确认 `MATCHED_STATE_REPORT.md` 有结果行。只完成轨迹而回放为空不算通过。全部通过后再运行：
+ 
+ ```bash
+-python server/selection_value_diagnostics.py build --profile pilot --results results --manifest artifacts/jar-selection-value-v3/pilot.json
+-python server/selection_value_diagnostics.py check --manifest artifacts/jar-selection-value-v3/pilot.json --device cuda:0 --report artifacts/jar-selection-value-v3/pilot-preflight.json
+-python -m collectbench.selection_value_diagnostics --manifest artifacts/jar-selection-value-v3/pilot.json --output artifacts/jar-selection-value-v3/pilot --device cuda:0 --resume
+-python -m collectbench.selection_value_diagnostics --verify-only --output artifacts/jar-selection-value-v3/pilot
+-python -m collectbench.selection_value_report --results artifacts/jar-selection-value-v3/pilot/results.json --manifest artifacts/jar-selection-value-v3/pilot/manifest.json --output artifacts/jar-selection-value-v3/pilot/report
++python server/selection_value_diagnostics.py build --profile pilot --results results --manifest artifacts/jar-selection-value-v3-cli-fix/pilot.json
++python server/selection_value_diagnostics.py check --manifest artifacts/jar-selection-value-v3-cli-fix/pilot.json --device cuda:0 --report artifacts/jar-selection-value-v3-cli-fix/pilot-preflight.json
++python -m collectbench.selection_value_diagnostics --manifest artifacts/jar-selection-value-v3-cli-fix/pilot.json --output artifacts/jar-selection-value-v3-cli-fix/pilot --device cuda:0 --resume
++python -m collectbench.selection_value_diagnostics --verify-only --output artifacts/jar-selection-value-v3-cli-fix/pilot
++python -m collectbench.selection_value_report --results artifacts/jar-selection-value-v3-cli-fix/pilot/results.json --manifest artifacts/jar-selection-value-v3-cli-fix/pilot/manifest.json --output artifacts/jar-selection-value-v3-cli-fix/pilot/report
+ ```
+ 
+ Pilot 固定为七个数据集 × 两个开发记录 × 两个选择种子 × 两个预算（20%、40%）× 九个策略，共 **504 条完整轨迹**；另有初始态和目标已购 20% 状态的匹配选点回放。使用 val/train_nested 开发记录，不使用测试集调参。先单进程使用一块 GPU；禁止静默回退 CPU。中断后只在代码、运行环境和 manifest 完全一致时续跑同一目录。
+@@ -40,9 +44,9 @@ Pilot 固定为七个数据集 × 两个开发记录 × 两个选择种子 × 
+ 
+ 若 smoke 核验或 CUDA 预检失败，保存日志并停止长实验，报告原因。Pilot 某些任务失败时保留全部已完成证据，生成包含失败清单的报告；不要擅改算法来让实验通过。不要开启额外参数搜索、重训、测试集运行或修改论文。完成后停止，等待结果分析。
+ 
+-将本轮 manifest、预检、日志、`REPORT.md`、CSV/JSON、全部轨迹预测/购买账本、`matched_state_probes` 的计划/预测证据和自动核验报告上传到新分支 `results/jar-selection-value-v3-<日期>`，目录使用同名。保留历史结果，不合并 main。大证据档可拆成小于 80 MiB 的有序归档分片，附每片及合并档 SHA-256 和还原说明；上传前验证可还原、可重算。
++将本轮 manifest、预检、日志、`REPORT.md`、CSV/JSON、全部轨迹预测/购买账本、`matched_state_probes` 的计划/预测证据和自动核验报告上传到新分支 `results/jar-selection-value-v3-cli-fix-<日期>`，目录使用同名。保留历史结果，不合并 main。大证据档可拆成小于 80 MiB 的有序归档分片，附每片及合并档 SHA-256 和还原说明；上传前验证可还原、可重算。
+ 
+-最后给我代码提交、结果提交、结果链接、完成/失败数量、GPU 和耗时，并按数据集回答：
++最后给我代码提交、结果提交、结果链接、完成/失败数量、GPU 和耗时，并与旧 smoke 对比相同九条轨迹的购买掩码、NMAE、ρ；若存在超出数值误差的变化，先调查差异，不混写成算法改进。按数据集回答：
+ 
+ 1. 相同费用下 Full/Random 的 NMAE 和 ρ 谁更好？
+ 2. 改目标、去掉 effect 筛选、改单步、改为预测世界误差评分，分别带来什么变化？
+diff --git a/tests/collection/test_selection_value_cli.py b/tests/collection/test_selection_value_cli.py
+new file mode 100644
+index 0000000..6173074
+--- /dev/null
++++ b/tests/collection/test_selection_value_cli.py
+@@ -0,0 +1,92 @@
++"""Exercise the documented module entry points in fresh Python processes."""
++import copy
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++
++import pytest
++
++torch = pytest.importorskip("torch")
++from test_joint_acquisition import trained
++from test_selection_value_diagnostics import registered_manifest
++from collectbench.utils import atomic_json, file_hash, read_json
++
++
++REPO = Path(__file__).resolve().parents[2]
++
++
++def run_module(module, *arguments):
++    environment = os.environ.copy()
++    environment.update(OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
++    return subprocess.run([sys.executable, "-m", module, *map(str, arguments)],
++                          cwd=REPO, env=environment, text=True, capture_output=True,
++                          encoding="utf-8", errors="replace", timeout=180)
++
++
++def require_success(completed, output=None):
++    evidence = ""
++    if output is not None:
++        for relative in ("results.json", "matched_state_probes/results.json"):
++            path = output / relative
++            if path.exists():
++                rows = read_json(path)["results"]
++                summaries = [{key: row.get(key) for key in (
++                    "status", "probe_status", "error", "traceback")} for row in rows]
++                evidence += f"\n{relative}:\n{json.dumps(summaries, indent=2)}"
++    assert completed.returncode == 0, completed.stdout + completed.stderr + evidence
++
++
++@pytest.mark.parametrize("device", ["cpu", pytest.param("cuda", marks=pytest.mark.skipif(
++    not torch.cuda.is_available(), reason="CUDA unavailable"))])
++def test_module_cli_runs_verifies_reports_and_resumes_in_fresh_processes(trained, tmp_path, device):
++    manifest = registered_manifest(trained, tmp_path)
++    manifest["selection_value"]["budget_fractions"] = [.5]
++    manifest["matched_state_probes"] = dict(enabled=True, source_budget_fraction=.5,
++        state_selectors=["random", "jar_full"], state_fractions=[0., .25], random_probes=2)
++    manifest_path = tmp_path / "registered.json"
++    output = tmp_path / "out"
++    atomic_json(manifest_path, manifest)
++    arguments = ("--manifest", manifest_path, "--output", output, "--device", device)
++    require_success(run_module("collectbench.selection_value_diagnostics", *arguments), output)
++
++    result = read_json(output / "results.json")["results"][0]
++    assert result["status"] == result["probe_status"] == "completed"
++    assert len(result["rows"]) == 9
++    assert all(row["status"] == "completed" for row in result["rows"])
++    replay = read_json(output / "matched_state_probes/results.json")["results"][0]
++    assert replay["status"] == "completed" and not replay["missing_sources"]
++    assert sum(len(state["memberships"]) for state in replay["states"]) == 4
++    assert all(len(state["actions"]) == 10 for state in replay["states"])
++    assert all(action["status"] == "completed" for state in replay["states"] for action in state["actions"])
++
++    require_success(run_module("collectbench.selection_value_diagnostics", "--output", output, "--verify-only"))
++    verification = read_json(output / "verification.json")
++    assert verification["verified_trajectories"] == 9
++    assert verification["matched_state_probes"]["status"] == "verified"
++    report = tmp_path / "report"
++    require_success(run_module("collectbench.selection_value_report", "--results", output / "results.json",
++                               "--manifest", manifest_path, "--output", report))
++    assert (report / "REPORT.md").is_file()
++    assert (report / "MATCHED_STATE_REPORT.md").is_file()
++
++    attempts = {str(path.relative_to(output)) for path in output.rglob("attempt-*")}
++    assert len(attempts) == 9 + len(replay["states"])
++    protected = [*output.rglob("metrics.json"), *output.rglob("evidence.npz"),
++                 *output.rglob("plan.json"), *output.rglob("result.json")]
++    fingerprints = {str(path.relative_to(output)): file_hash(path) for path in protected}
++    before = read_json(output / "results.json")
++    require_success(run_module("collectbench.selection_value_diagnostics", *arguments, "--resume"), output)
++    assert {str(path.relative_to(output)) for path in output.rglob("attempt-*")} == attempts
++    assert {relative: file_hash(output / relative) for relative in fingerprints} == fingerprints
++    assert read_json(output / "results.json") == before
++
++    # A new interpreter must still reject changing the registered experiment.
++    changed = copy.deepcopy(manifest)
++    changed["matched_state_probes"]["random_probes"] = 3
++    atomic_json(manifest_path, changed)
++    rejected = run_module("collectbench.selection_value_diagnostics", *arguments, "--resume")
++    assert rejected.returncode != 0
++    assert "manifest, code or runtime changed" in rejected.stderr
++    assert read_json(output / "results.json") == before
+diff --git a/tests/collection/test_selection_value_probes.py b/tests/collection/test_selection_value_probes.py
+index bd0a618..b58e343 100644
+--- a/tests/collection/test_selection_value_probes.py
++++ b/tests/collection/test_selection_value_probes.py
+@@ -109,3 +109,25 @@ def test_unavailable_source_is_reported_not_dropped(trained, tmp_path, monkeypat
+     assert saved["missing_sources"][0]["selector"] == "jar_full"
+     report = diagnostic.verify_output(tmp_path / "out")
+     assert report["matched_state_probes"]["missing_sources"] == 1
++
++
++def test_replay_loads_source_with_empty_caches_and_revalidates_identity(trained, tmp_path):
++    import copy
++    manifest = registered_manifest(trained, tmp_path)
++    settings = dict(arms=["random", "jar_full"], budget_fractions=[.5])
++    probe_settings = probes.checked_probe_settings(dict(enabled=True, source_budget_fraction=.5,
++        state_fractions=[0., .25], random_probes=1), settings)
++    spec = manifest["tasks"][0]
++    output = tmp_path / "out"
++    result = diagnostic.run_task(spec, output, settings=settings, source={"code": "fixture"})
++    diagnostic._SOURCES.clear()
++    diagnostic._DATA_IDENTITIES.clear()
++    diagnostic._MODELS.clear()
++    replay = probes.run_probes_for_task(spec, result, output, probe_settings, settings, source={"code": "fixture"})
++    assert replay["status"] == "completed"
++    assert sum(len(s["memberships"]) for s in replay["states"]) == 4
++    bad = copy.deepcopy(spec)
++    bad["provenance"]["expected_data_identity"]["data_hash"] = "wrong"
++    diagnostic._SOURCES.clear()
++    with pytest.raises(ValueError, match="data identity changed"):
++        probes.run_probes_for_task(bad, result, tmp_path / "wrong", probe_settings, settings)
+diff --git a/tests/collection/test_selection_value_report.py b/tests/collection/test_selection_value_report.py
+index ea5cb0a..704039a 100644
+--- a/tests/collection/test_selection_value_report.py
++++ b/tests/collection/test_selection_value_report.py
+@@ -284,6 +284,19 @@ def test_probe_missing_registered_task_keeps_planned_counts():
+     assert summary["groups"][0]["source_count"] == 1
+ 
+ 
++def test_failure_before_state_creation_is_visible_in_probe_report(tmp_path):
++    result = probe_task()
++    result.update(status="failed", states=[], error="Source loader failed before planning")
++    summary = write_probe_report([result], tmp_path, probe_manifest([result]))
++    assert summary["failed_task_count"] == 1
++    assert summary["unique_physical_states"] == 0
++    assert summary["issues"][0]["status"] == "failed_probe_task"
++    assert not summary["source_rows"]
++    text = (tmp_path / "MATCHED_STATE_REPORT.md").read_text(encoding="utf-8")
++    assert "Source loader failed before planning" in text
++    assert "失败任务 1" in text
++
++
+ def test_real_runner_and_probe_archives_regenerate_reports(tmp_path, tmp_path_factory, monkeypatch):
+     pytest.importorskip("torch")
+     from test_joint_acquisition import trained

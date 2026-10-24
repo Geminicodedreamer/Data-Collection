@@ -1,0 +1,320 @@
+{
+  "identity": {
+    "arm": "random",
+    "budget_fraction": 0.2,
+    "candidate_protocol": "fresh_conditioned_worlds_no_rejection_gate",
+    "checkpoint_hash": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+    "checkpoint_metadata_hash": "bd2591355f815cf564c517896dc0a4f41f7f8dad831cfafdf7142581f1206661",
+    "config_hash": "6bf52f36830e355c0f2b5bdf9710fad07b218243bc03dc246f713245be40b958",
+    "device": "cuda:0",
+    "master_seed": 1,
+    "reference_hash": "529b8f132379523f1577aa6bcaf673420457900affc7ae8bd8209c66038c260f",
+    "schema": "selection-value-diagnostics-v1",
+    "settings_hash": "3ff7c98229c038e38b8be4b43fa853b156d1c663add66d5477f5663f3ec5ba92",
+    "source": {
+      "code_hash": "2c379f17d8f37147c9bafa33681b031232d5ba4fb375d7c555563be795bad207",
+      "source_commit": "929cdaaf3230c66a784ff855b557474ed6ddd667"
+    },
+    "task_hash": "c347789e54cd2ef329d9792beb36ac265c2c044c84b43999beae75b636913674",
+    "task_spec_hash": "2f460ba2a828e0fe42b2c1c960bd165469911329a908c45f9cb6c11addef54a0"
+  },
+  "payments": [
+    {
+      "cost": 1.0,
+      "purpose": "acquisition",
+      "transaction": 0,
+      "unit": 9
+    },
+    {
+      "cost": 1.0,
+      "purpose": "acquisition",
+      "transaction": 0,
+      "unit": 17
+    },
+    {
+      "cost": 1.0,
+      "purpose": "acquisition",
+      "transaction": 0,
+      "unit": 20
+    },
+    {
+      "cost": 1.0,
+      "purpose": "acquisition",
+      "transaction": 0,
+      "unit": 28
+    },
+    {
+      "cost": 1.0,
+      "purpose": "acquisition",
+      "transaction": 1,
+      "unit": 8
+    },
+    {
+      "cost": 1.0,
+      "purpose": "acquisition",
+      "transaction": 1,
+      "unit": 25
+    }
+  ],
+  "steps": [
+    {
+      "column_coverage_range": 0.0,
+      "cost_total": 0.0,
+      "direct_removal": 0.0,
+      "group_observed_fractions": {
+        "columns_0": 0.0,
+        "columns_1": 0.0,
+        "columns_2": 0.0,
+        "columns_3": 0.0,
+        "global": 0.0,
+        "rows_0": 0.0,
+        "rows_1": 0.0,
+        "rows_2": 0.0,
+        "rows_3": 0.0
+      },
+      "mask_hash": "639bff85b97a8c479d420d5cb28c81de678fb59cbf22e94468f3089775541172",
+      "metrics": {
+        "column_mae": {
+          "0": 0.4450260686911687,
+          "1": 0.26713060688734136,
+          "2": 0.36564099308777165,
+          "3": 0.41547722197583725
+        },
+        "fixed_nmae": 0.7309508182722328,
+        "group_losses": {
+          "columns_0": 0.8048381863289453,
+          "columns_1": 0.592538324541428,
+          "columns_2": 0.743737595207008,
+          "columns_3": 0.7826891670115499,
+          "global": 0.7309508182722328,
+          "rows_0": 0.5691660829453928,
+          "rows_1": 0.576449034822966,
+          "rows_2": 0.7915220538282168,
+          "rows_3": 0.9754201570733715
+        },
+        "mse": 0.18406967238241623,
+        "remaining_mae": 0.3733187226605297,
+        "remaining_nmae": 0.7309508182722328,
+        "rho": 7.277929754334449,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 0,
+      "nmae_improvement": 0.0,
+      "prediction_hash": "1f86a72a6a60a75d595eb4a08935d15e502f76621f4bc17eba5abfeac46516ea",
+      "purchased_entry_fraction": 0.0,
+      "remaining_change": 0.0,
+      "spatial_bin_hhi": 0.0,
+      "spatial_bin_hhi_definition": "sum of squared purchased-unit shares in 4x4 normalized coordinate bins; zero if empty",
+      "step": 0,
+      "unit_purchased_fraction": 0.0
+    },
+    {
+      "column_coverage_range": 0.0,
+      "cost_total": 4.0,
+      "decision": {
+        "policy": {
+          "selection_rule": "uniform"
+        },
+        "receipt": {
+          "cost": 4.0,
+          "entry_ids": [
+            36,
+            37,
+            38,
+            39,
+            68,
+            69,
+            70,
+            71,
+            80,
+            81,
+            82,
+            83,
+            112,
+            113,
+            114,
+            115
+          ],
+          "new_units": [
+            9,
+            17,
+            20,
+            28
+          ],
+          "purpose": "acquisition",
+          "state_hash": "769d96bc85c15c0d85b009422c6faf882a309d317c76fa87565b29d706fb5244",
+          "units": [
+            28,
+            20,
+            17,
+            9
+          ],
+          "values": [
+            0.2,
+            0.076923,
+            -0.27273,
+            0.28571,
+            0.73333,
+            0.38462,
+            -0.72727,
+            -0.7619,
+            0.33333,
+            0.38462,
+            -0.59091,
+            -0.57143,
+            0.46667,
+            0.23077,
+            -0.68182,
+            -0.57143
+          ]
+        },
+        "units": [
+          28,
+          20,
+          17,
+          9
+        ]
+      },
+      "direct_removal": 0.07779404913243604,
+      "group_observed_fractions": {
+        "columns_0": 0.11764705882352941,
+        "columns_1": 0.11764705882352941,
+        "columns_2": 0.11764705882352941,
+        "columns_3": 0.11764705882352941,
+        "global": 0.11764705882352941,
+        "rows_0": 0.0,
+        "rows_1": 0.1111111111111111,
+        "rows_2": 0.25,
+        "rows_3": 0.1111111111111111
+      },
+      "mask_hash": "e7b2ee73b6a4e0daa310a1f14b20c14ec653fc03643560d58f6f946620ee10bd",
+      "metrics": {
+        "column_mae": {
+          "0": 0.13689401522454878,
+          "1": 0.22926131720376466,
+          "2": 0.25133657877299576,
+          "3": 0.27196138608736564
+        },
+        "fixed_nmae": 0.44491952619769165,
+        "group_losses": {
+          "columns_0": 0.24757545385295596,
+          "columns_1": 0.5085381954579649,
+          "columns_2": 0.5112349715101902,
+          "columns_3": 0.5123294839696556,
+          "global": 0.44491952619769165,
+          "rows_0": 0.7007788398531842,
+          "rows_1": 0.4343795477879105,
+          "rows_2": 0.2484676649548723,
+          "rows_3": 0.402652880240652
+        },
+        "mse": 0.09781426267755351,
+        "remaining_mae": 0.25201176756512456,
+        "remaining_nmae": 0.5042421296907171,
+        "rho": 4.615616403352221,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 16,
+      "nmae_improvement": 0.2860312920745412,
+      "prediction_hash": "490cd73c21270dd19ee59e43594559d7769c4acbbb48bf28754c281581e3d437",
+      "purchased_entry_fraction": 0.11764705882352941,
+      "remaining_change": 0.2082372429421051,
+      "spatial_bin_hhi": 0.375,
+      "spatial_bin_hhi_definition": "sum of squared purchased-unit shares in 4x4 normalized coordinate bins; zero if empty",
+      "step": 1,
+      "unit_purchased_fraction": 0.11764705882352941
+    },
+    {
+      "column_coverage_range": 0.0,
+      "cost_total": 6.0,
+      "decision": {
+        "policy": {
+          "selection_rule": "uniform"
+        },
+        "receipt": {
+          "cost": 2.0,
+          "entry_ids": [
+            32,
+            33,
+            34,
+            35,
+            100,
+            101,
+            102,
+            103
+          ],
+          "new_units": [
+            8,
+            25
+          ],
+          "purpose": "acquisition",
+          "state_hash": "ff262ce3963923f17a8e3d5c1b7de44ce190e3d7dd33d167ef2a45bc1758f8bc",
+          "units": [
+            25,
+            8
+          ],
+          "values": [
+            0.2,
+            0.076923,
+            -0.27273,
+            -0.90476,
+            0.42222,
+            0.69231,
+            -0.95455,
+            -0.61905
+          ]
+        },
+        "units": [
+          25,
+          8
+        ]
+      },
+      "direct_removal": 0.028564763565211145,
+      "group_observed_fractions": {
+        "columns_0": 0.17647058823529413,
+        "columns_1": 0.17647058823529413,
+        "columns_2": 0.17647058823529413,
+        "columns_3": 0.17647058823529413,
+        "global": 0.17647058823529413,
+        "rows_0": 0.0,
+        "rows_1": 0.2222222222222222,
+        "rows_2": 0.25,
+        "rows_3": 0.2222222222222222
+      },
+      "mask_hash": "c38e6e50a36a7302642315d1392fce1c6cfc41f2fa9bc30944bfce2690ec2409",
+      "metrics": {
+        "column_mae": {
+          "0": 0.13037826910669306,
+          "1": 0.1856054600345232,
+          "2": 0.1707557220723291,
+          "3": 0.22173194522751719
+        },
+        "fixed_nmae": 0.3531320172111162,
+        "group_losses": {
+          "columns_0": 0.23579160194626225,
+          "columns_1": 0.4117025360593712,
+          "columns_2": 0.34732826051433663,
+          "columns_3": 0.4177056703244948,
+          "global": 0.3531320172111162,
+          "rows_0": 0.552813713729648,
+          "rows_1": 0.3778907433361873,
+          "rows_2": 0.24359388091627548,
+          "rows_3": 0.24824568199831962
+        },
+        "mse": 0.05857499750926404,
+        "remaining_mae": 0.21507167391960827,
+        "remaining_nmae": 0.42880316375635535,
+        "rho": 3.64105749200873,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 8,
+      "nmae_improvement": 0.09178750898657545,
+      "prediction_hash": "084775c8523c6f2bff130eed373b97e0e15e41f9b1965029168fc158f591b172",
+      "purchased_entry_fraction": 0.17647058823529413,
+      "remaining_change": 0.06322274542136427,
+      "spatial_bin_hhi": 0.2777777777777778,
+      "spatial_bin_hhi_definition": "sum of squared purchased-unit shares in 4x4 normalized coordinate bins; zero if empty",
+      "step": 2,
+      "unit_purchased_fraction": 0.17647058823529413
+    }
+  ]
+}

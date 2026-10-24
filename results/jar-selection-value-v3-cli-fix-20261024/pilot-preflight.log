@@ -1,0 +1,36 @@
+/data4/ltfeng/conda/envs/rlinf-repro/lib/python3.11/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+{
+  "status": "passed",
+  "runtime": {
+    "python": "3.11.14 | packaged by conda-forge | (main, Jan 26 2026, 23:48:32) [GCC 14.3.0]",
+    "platform": "Linux-6.1.0-17-amd64-x86_64-with-glibc2.36",
+    "numpy": "1.26.4",
+    "torch": "2.6.0+cu124",
+    "torch_cuda": "12.4",
+    "device": "cuda:0",
+    "thread_settings_source": "frozen JAR checkpoint training_config.torch_threads",
+    "gpu_name": "NVIDIA A100-PCIE-40GB",
+    "gpu_capability": [
+      8,
+      0
+    ]
+  },
+  "task_count": 28,
+  "expected_trajectory_count": 504,
+  "actual_inference_datasets": [
+    "har",
+    "metro_traffic",
+    "movement_rss",
+    "occupancy_detection",
+    "room_occupancy",
+    "seoul_bike",
+    "tetouan_power"
+  ],
+  "checkpoints_verified": true,
+  "actual_development_partitions_verified": true,
+  "data_hashes_verified": true,
+  "thresholds_changed": false,
+  "test_records_evaluated": 0,
+  "manifest_hash": "4fe38ad68c3868eac92333b70a6821ffdb1e17302215d2e4710bca1d7002d1f0"
+}

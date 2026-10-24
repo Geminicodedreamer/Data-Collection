@@ -1,0 +1,1424 @@
+{
+  "actions": [
+    {
+      "action_id": "8b036c6a25a85f9adabb",
+      "arm": "jar_full",
+      "cost": 4.0,
+      "direct_removal": 0.057906813979425306,
+      "evaluation": "offline_real_return_only",
+      "evidence_index": 0,
+      "mask_hash": "233b4f8f813de3d133a590731ad8c5439984b6db032e3264374d776861655d34",
+      "max_group_loss": 0.6806175352385635,
+      "metrics": {
+        "column_mae": {
+          "0": 0.3060181544013875,
+          "1": 0.2794100471416652,
+          "2": 0.2100434867797211,
+          "3": 0.26494070630024824
+        },
+        "fixed_nmae": 0.5248904065163417,
+        "group_losses": {
+          "columns_0": 0.5534397054458026,
+          "columns_1": 0.6197760830273816,
+          "columns_2": 0.4272421328561074,
+          "columns_3": 0.49910370473607507,
+          "global": 0.5248904065163417,
+          "rows_0": 0.38645788551166776,
+          "rows_1": 0.3997284908768232,
+          "rows_2": 0.628937062802974,
+          "rows_3": 0.6806175352385635
+        },
+        "mse": 0.11724160038456445,
+        "remaining_mae": 0.30045017847652294,
+        "remaining_nmae": 0.5948757940518538,
+        "rho": 5.004602624368843,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 16,
+      "nmae_improvement": 0.20627879427200002,
+      "objective": "worst_group",
+      "policy_metadata": {
+        "batch_size": 4,
+        "estimated_group_losses": [
+          0.907286457537701,
+          0.8329338722180505,
+          0.9205457040551046,
+          0.9201085459660596,
+          0.9555577079115888,
+          1.026400872999532,
+          0.9754391112958584,
+          0.8398635701081296,
+          0.7931857788619792
+        ],
+        "expected_objective": 1.7408062140305394,
+        "gamma": 14.903005241684149,
+        "global_group_index": null,
+        "lookahead_depth": 2,
+        "method": "joint_acquisition",
+        "model_evaluations": 42,
+        "outcome_samples": 2,
+        "planning_group_names": [
+          "global",
+          "columns_0",
+          "columns_1",
+          "columns_2",
+          "columns_3",
+          "rows_0",
+          "rows_1",
+          "rows_2",
+          "rows_3"
+        ],
+        "planning_loss_units": "threshold_ratio",
+        "planning_mode": "fixed_budget",
+        "planning_objective": "worst_group",
+        "root_choices": [
+          {
+            "cost": 4.0,
+            "expected_objective": 1.7408062140305394,
+            "next_units": [
+              [
+                4,
+                18,
+                12,
+                23
+              ],
+              [
+                29,
+                21,
+                28,
+                17
+              ]
+            ],
+            "units": [
+              3,
+              8,
+              9,
+              2
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 1.7628522751463922,
+            "next_units": [
+              [
+                6,
+                26,
+                21,
+                31
+              ],
+              [
+                18,
+                14,
+                23,
+                8
+              ]
+            ],
+            "units": [
+              0,
+              4,
+              5,
+              1
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 1.756279573117256,
+            "next_units": [
+              [
+                28,
+                4,
+                13,
+                7
+              ],
+              [
+                0,
+                1,
+                2,
+                3
+              ]
+            ],
+            "units": [
+              10,
+              14,
+              19,
+              27
+            ]
+          }
+        ],
+        "root_risk_mode": "learned_sigma",
+        "simulated_observations_are_not_purchases": true,
+        "status": "learned_finite_horizon_heuristic",
+        "uncertainty_is_certificate": false
+      },
+      "prediction_hash": "88be2eb96601e2f63577c5004f2b740473e8f5739e0051c486004c21177a36a1",
+      "remaining_change": 0.14837198029257473,
+      "rho_improvement": 2.281106589791256,
+      "root_risk_mode": "learned_sigma",
+      "selection_rule": "planned",
+      "selector": "jar_full",
+      "status": "completed",
+      "units": [
+        3,
+        8,
+        9,
+        2
+      ]
+    },
+    {
+      "action_id": "f779cb970e2fb249aecd",
+      "arm": "jar_myopic",
+      "cost": 4.0,
+      "direct_removal": 0.08652454710866793,
+      "evaluation": "offline_real_return_only",
+      "evidence_index": 1,
+      "mask_hash": "f5e6d7bef8f298042ab143d58f73809f84dc5d6211759a17fe44d3aae932cb3c",
+      "max_group_loss": 1.0321924893157817,
+      "metrics": {
+        "column_mae": {
+          "0": 0.16497523118373114,
+          "1": 0.21589767015605787,
+          "2": 0.29331448853829967,
+          "3": 0.3191728824990734
+        },
+        "fixed_nmae": 0.49378628434434607,
+        "group_losses": {
+          "columns_0": 0.29836087185997145,
+          "columns_1": 0.4788954932469423,
+          "columns_2": 0.5966207741167634,
+          "columns_3": 0.601267998153707,
+          "global": 0.49378628434434607,
+          "rows_0": 1.0321924893157817,
+          "rows_1": 0.41201455994465436,
+          "rows_2": 0.2784869528590739,
+          "rows_3": 0.28835189897855923
+        },
+        "mse": 0.13500288562787793,
+        "remaining_mae": 0.28145207717352927,
+        "remaining_nmae": 0.5596244555902589,
+        "rho": 6.7984424103059435,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 16,
+      "nmae_improvement": 0.23738291644399562,
+      "objective": "worst_group",
+      "policy_metadata": {
+        "batch_size": 4,
+        "estimated_group_losses": [
+          0.907286457537701,
+          0.8329338722180505,
+          0.9205457040551046,
+          0.9201085459660596,
+          0.9555577079115888,
+          1.026400872999532,
+          0.9754391112958584,
+          0.8398635701081296,
+          0.7931857788619792
+        ],
+        "expected_objective": 2.1646760812816614,
+        "gamma": 14.903005241684149,
+        "global_group_index": null,
+        "lookahead_depth": 1,
+        "method": "jar_myopic",
+        "model_evaluations": 6,
+        "outcome_samples": 2,
+        "planning_group_names": [
+          "global",
+          "columns_0",
+          "columns_1",
+          "columns_2",
+          "columns_3",
+          "rows_0",
+          "rows_1",
+          "rows_2",
+          "rows_3"
+        ],
+        "planning_loss_units": "threshold_ratio",
+        "planning_mode": "fixed_budget",
+        "planning_objective": "worst_group",
+        "root_choices": [
+          {
+            "cost": 4.0,
+            "expected_objective": 2.4099315224797224,
+            "next_units": [
+              null,
+              null
+            ],
+            "units": [
+              3,
+              8,
+              9,
+              2
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 2.545818697476796,
+            "next_units": [
+              null,
+              null
+            ],
+            "units": [
+              0,
+              4,
+              5,
+              1
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 2.1646760812816614,
+            "next_units": [
+              null,
+              null
+            ],
+            "units": [
+              10,
+              14,
+              19,
+              27
+            ]
+          }
+        ],
+        "root_risk_mode": "learned_sigma",
+        "simulated_observations_are_not_purchases": true,
+        "status": "learned_finite_horizon_heuristic",
+        "uncertainty_is_certificate": false
+      },
+      "prediction_hash": "7c9a02488235b8fad1b3e81f004b1db83224868c9093487cd038fd341a88b2a6",
+      "remaining_change": 0.15085836933532765,
+      "rho_improvement": 0.48726680385415566,
+      "root_risk_mode": "learned_sigma",
+      "selection_rule": "planned",
+      "selector": "jar_myopic",
+      "status": "completed",
+      "units": [
+        10,
+        14,
+        19,
+        27
+      ]
+    },
+    {
+      "action_id": "f779cb970e2fb249aecd",
+      "arm": "jar_global",
+      "cost": 4.0,
+      "direct_removal": 0.08652454710866793,
+      "evaluation": "offline_real_return_only",
+      "evidence_index": 2,
+      "mask_hash": "f5e6d7bef8f298042ab143d58f73809f84dc5d6211759a17fe44d3aae932cb3c",
+      "max_group_loss": 1.0321924893157817,
+      "metrics": {
+        "column_mae": {
+          "0": 0.16497523118373114,
+          "1": 0.21589767015605787,
+          "2": 0.29331448853829967,
+          "3": 0.3191728824990734
+        },
+        "fixed_nmae": 0.49378628434434607,
+        "group_losses": {
+          "columns_0": 0.29836087185997145,
+          "columns_1": 0.4788954932469423,
+          "columns_2": 0.5966207741167634,
+          "columns_3": 0.601267998153707,
+          "global": 0.49378628434434607,
+          "rows_0": 1.0321924893157817,
+          "rows_1": 0.41201455994465436,
+          "rows_2": 0.2784869528590739,
+          "rows_3": 0.28835189897855923
+        },
+        "mse": 0.13500288562787793,
+        "remaining_mae": 0.28145207717352927,
+        "remaining_nmae": 0.5596244555902589,
+        "rho": 6.7984424103059435,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 16,
+      "nmae_improvement": 0.23738291644399562,
+      "objective": "global_ratio",
+      "policy_metadata": {
+        "batch_size": 4,
+        "estimated_group_losses": [
+          0.907286457537701,
+          0.8329338722180505,
+          0.9205457040551046,
+          0.9201085459660596,
+          0.9555577079115888,
+          1.026400872999532,
+          0.9754391112958584,
+          0.8398635701081296,
+          0.7931857788619792
+        ],
+        "expected_objective": 1.0318106213036002,
+        "gamma": 14.903005241684149,
+        "global_group_index": null,
+        "lookahead_depth": 2,
+        "method": "jar_global",
+        "model_evaluations": 42,
+        "outcome_samples": 2,
+        "planning_group_names": [
+          "global"
+        ],
+        "planning_loss_units": "threshold_ratio",
+        "planning_mode": "fixed_budget",
+        "planning_objective": "worst_group",
+        "root_choices": [
+          {
+            "cost": 4.0,
+            "expected_objective": 1.0367400560249347,
+            "next_units": [
+              [
+                21,
+                27,
+                31,
+                22
+              ],
+              [
+                17,
+                30,
+                26,
+                27
+              ]
+            ],
+            "units": [
+              3,
+              8,
+              9,
+              2
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 1.0649669342643011,
+            "next_units": [
+              [
+                26,
+                6,
+                21,
+                31
+              ],
+              [
+                18,
+                14,
+                23,
+                8
+              ]
+            ],
+            "units": [
+              0,
+              4,
+              5,
+              1
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 1.0318106213036002,
+            "next_units": [
+              [
+                22,
+                18,
+                16,
+                30
+              ],
+              [
+                0,
+                1,
+                20,
+                2
+              ]
+            ],
+            "units": [
+              10,
+              14,
+              19,
+              27
+            ]
+          }
+        ],
+        "root_risk_mode": "learned_sigma",
+        "simulated_observations_are_not_purchases": true,
+        "status": "learned_finite_horizon_heuristic",
+        "uncertainty_is_certificate": false
+      },
+      "prediction_hash": "7c9a02488235b8fad1b3e81f004b1db83224868c9093487cd038fd341a88b2a6",
+      "remaining_change": 0.15085836933532765,
+      "rho_improvement": 0.48726680385415566,
+      "root_risk_mode": "learned_sigma",
+      "selection_rule": "planned",
+      "selector": "jar_global",
+      "status": "completed",
+      "units": [
+        10,
+        14,
+        19,
+        27
+      ]
+    },
+    {
+      "action_id": "f779cb970e2fb249aecd",
+      "arm": "jar_global_myopic",
+      "cost": 4.0,
+      "direct_removal": 0.08652454710866793,
+      "evaluation": "offline_real_return_only",
+      "evidence_index": 3,
+      "mask_hash": "f5e6d7bef8f298042ab143d58f73809f84dc5d6211759a17fe44d3aae932cb3c",
+      "max_group_loss": 1.0321924893157817,
+      "metrics": {
+        "column_mae": {
+          "0": 0.16497523118373114,
+          "1": 0.21589767015605787,
+          "2": 0.29331448853829967,
+          "3": 0.3191728824990734
+        },
+        "fixed_nmae": 0.49378628434434607,
+        "group_losses": {
+          "columns_0": 0.29836087185997145,
+          "columns_1": 0.4788954932469423,
+          "columns_2": 0.5966207741167634,
+          "columns_3": 0.601267998153707,
+          "global": 0.49378628434434607,
+          "rows_0": 1.0321924893157817,
+          "rows_1": 0.41201455994465436,
+          "rows_2": 0.2784869528590739,
+          "rows_3": 0.28835189897855923
+        },
+        "mse": 0.13500288562787793,
+        "remaining_mae": 0.28145207717352927,
+        "remaining_nmae": 0.5596244555902589,
+        "rho": 6.7984424103059435,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 16,
+      "nmae_improvement": 0.23738291644399562,
+      "objective": "global_nmae",
+      "policy_metadata": {
+        "batch_size": 4,
+        "estimated_group_losses": [
+          0.907286457537701,
+          0.8329338722180505,
+          0.9205457040551046,
+          0.9201085459660596,
+          0.9555577079115888,
+          1.026400872999532,
+          0.9754391112958584,
+          0.8398635701081296,
+          0.7931857788619792
+        ],
+        "expected_objective": 0.2596608108526879,
+        "gamma": 14.903005241684149,
+        "global_group_index": 0,
+        "lookahead_depth": 1,
+        "method": "jar_myopic",
+        "model_evaluations": 6,
+        "outcome_samples": 2,
+        "planning_group_names": [
+          "global"
+        ],
+        "planning_loss_units": "full_table_nmae",
+        "planning_mode": "fixed_budget",
+        "planning_objective": "global_nmae",
+        "root_choices": [
+          {
+            "cost": 4.0,
+            "expected_objective": 0.3115416628209792,
+            "next_units": [
+              null,
+              null
+            ],
+            "units": [
+              3,
+              8,
+              9,
+              2
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 0.3180179336303001,
+            "next_units": [
+              null,
+              null
+            ],
+            "units": [
+              0,
+              4,
+              5,
+              1
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 0.2596608108526879,
+            "next_units": [
+              null,
+              null
+            ],
+            "units": [
+              10,
+              14,
+              19,
+              27
+            ]
+          }
+        ],
+        "root_risk_mode": "learned_sigma",
+        "simulated_observations_are_not_purchases": true,
+        "status": "learned_finite_horizon_heuristic",
+        "uncertainty_is_certificate": false
+      },
+      "prediction_hash": "7c9a02488235b8fad1b3e81f004b1db83224868c9093487cd038fd341a88b2a6",
+      "remaining_change": 0.15085836933532765,
+      "rho_improvement": 0.48726680385415566,
+      "root_risk_mode": "learned_sigma",
+      "selection_rule": "planned",
+      "selector": "jar_global_myopic",
+      "status": "completed",
+      "units": [
+        10,
+        14,
+        19,
+        27
+      ]
+    },
+    {
+      "action_id": "8b036c6a25a85f9adabb",
+      "arm": "jar_variance",
+      "cost": 4.0,
+      "direct_removal": 0.057906813979425306,
+      "evaluation": "offline_real_return_only",
+      "evidence_index": 4,
+      "mask_hash": "233b4f8f813de3d133a590731ad8c5439984b6db032e3264374d776861655d34",
+      "max_group_loss": 0.6806175352385635,
+      "metrics": {
+        "column_mae": {
+          "0": 0.3060181544013875,
+          "1": 0.2794100471416652,
+          "2": 0.2100434867797211,
+          "3": 0.26494070630024824
+        },
+        "fixed_nmae": 0.5248904065163417,
+        "group_losses": {
+          "columns_0": 0.5534397054458026,
+          "columns_1": 0.6197760830273816,
+          "columns_2": 0.4272421328561074,
+          "columns_3": 0.49910370473607507,
+          "global": 0.5248904065163417,
+          "rows_0": 0.38645788551166776,
+          "rows_1": 0.3997284908768232,
+          "rows_2": 0.628937062802974,
+          "rows_3": 0.6806175352385635
+        },
+        "mse": 0.11724160038456445,
+        "remaining_mae": 0.30045017847652294,
+        "remaining_nmae": 0.5948757940518538,
+        "rho": 5.004602624368843,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 16,
+      "nmae_improvement": 0.20627879427200002,
+      "objective": null,
+      "policy_metadata": {
+        "batch_size": 4,
+        "estimated_group_losses": [
+          0.907286457537701,
+          0.8329338722180505,
+          0.9205457040551046,
+          0.9201085459660596,
+          0.9555577079115888,
+          1.026400872999532,
+          0.9754391112958584,
+          0.8398635701081296,
+          0.7931857788619792
+        ],
+        "gamma": 14.903005241684149,
+        "global_group_index": null,
+        "lookahead_depth": 2,
+        "method": "jar_variance",
+        "outcome_samples": 2,
+        "planning_group_names": [
+          "global",
+          "columns_0",
+          "columns_1",
+          "columns_2",
+          "columns_3",
+          "rows_0",
+          "rows_1",
+          "rows_2",
+          "rows_3"
+        ],
+        "planning_loss_units": "threshold_ratio",
+        "planning_objective": "worst_group",
+        "root_risk_mode": "learned_sigma",
+        "simulated_observations_are_not_purchases": true,
+        "status": "learned_finite_horizon_heuristic",
+        "uncertainty_is_certificate": false
+      },
+      "prediction_hash": "88be2eb96601e2f63577c5004f2b740473e8f5739e0051c486004c21177a36a1",
+      "remaining_change": 0.14837198029257473,
+      "rho_improvement": 2.281106589791256,
+      "root_risk_mode": null,
+      "selection_rule": "variance",
+      "selector": "jar_variance",
+      "status": "completed",
+      "units": [
+        8,
+        3,
+        9,
+        2
+      ]
+    },
+    {
+      "action_id": "f779cb970e2fb249aecd",
+      "arm": "jar_no_impact",
+      "cost": 4.0,
+      "direct_removal": 0.08652454710866793,
+      "evaluation": "offline_real_return_only",
+      "evidence_index": 5,
+      "mask_hash": "f5e6d7bef8f298042ab143d58f73809f84dc5d6211759a17fe44d3aae932cb3c",
+      "max_group_loss": 1.0321924893157817,
+      "metrics": {
+        "column_mae": {
+          "0": 0.16497523118373114,
+          "1": 0.21589767015605787,
+          "2": 0.29331448853829967,
+          "3": 0.3191728824990734
+        },
+        "fixed_nmae": 0.49378628434434607,
+        "group_losses": {
+          "columns_0": 0.29836087185997145,
+          "columns_1": 0.4788954932469423,
+          "columns_2": 0.5966207741167634,
+          "columns_3": 0.601267998153707,
+          "global": 0.49378628434434607,
+          "rows_0": 1.0321924893157817,
+          "rows_1": 0.41201455994465436,
+          "rows_2": 0.2784869528590739,
+          "rows_3": 0.28835189897855923
+        },
+        "mse": 0.13500288562787793,
+        "remaining_mae": 0.28145207717352927,
+        "remaining_nmae": 0.5596244555902589,
+        "rho": 6.7984424103059435,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 16,
+      "nmae_improvement": 0.23738291644399562,
+      "objective": "worst_group",
+      "policy_metadata": {
+        "batch_size": 4,
+        "estimated_group_losses": [
+          0.907286457537701,
+          0.8329338722180505,
+          0.9205457040551046,
+          0.9201085459660596,
+          0.9555577079115888,
+          1.026400872999532,
+          0.9754391112958584,
+          0.8398635701081296,
+          0.7931857788619792
+        ],
+        "expected_objective": 1.733554490729878,
+        "gamma": 14.903005241684149,
+        "global_group_index": null,
+        "lookahead_depth": 2,
+        "method": "jar_no_impact",
+        "model_evaluations": 42,
+        "outcome_samples": 2,
+        "planning_group_names": [
+          "global",
+          "columns_0",
+          "columns_1",
+          "columns_2",
+          "columns_3",
+          "rows_0",
+          "rows_1",
+          "rows_2",
+          "rows_3"
+        ],
+        "planning_loss_units": "threshold_ratio",
+        "planning_mode": "fixed_budget",
+        "planning_objective": "worst_group",
+        "root_choices": [
+          {
+            "cost": 4.0,
+            "expected_objective": 1.7453533719065064,
+            "next_units": [
+              [
+                4,
+                18,
+                12,
+                23
+              ],
+              [
+                27,
+                26,
+                20,
+                31
+              ]
+            ],
+            "units": [
+              8,
+              3,
+              9,
+              2
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 1.7787766496891717,
+            "next_units": [
+              [
+                31,
+                26,
+                32,
+                21
+              ],
+              [
+                29,
+                28,
+                30,
+                31
+              ]
+            ],
+            "units": [
+              4,
+              5,
+              0,
+              7
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 1.733554490729878,
+            "next_units": [
+              [
+                28,
+                30,
+                31,
+                4
+              ],
+              [
+                7,
+                4,
+                28,
+                31
+              ]
+            ],
+            "units": [
+              10,
+              14,
+              19,
+              27
+            ]
+          }
+        ],
+        "root_risk_mode": "learned_sigma",
+        "simulated_observations_are_not_purchases": true,
+        "status": "learned_finite_horizon_heuristic",
+        "uncertainty_is_certificate": false
+      },
+      "prediction_hash": "7c9a02488235b8fad1b3e81f004b1db83224868c9093487cd038fd341a88b2a6",
+      "remaining_change": 0.15085836933532765,
+      "rho_improvement": 0.48726680385415566,
+      "root_risk_mode": "learned_sigma",
+      "selection_rule": "planned",
+      "selector": "jar_no_impact",
+      "status": "completed",
+      "units": [
+        10,
+        14,
+        19,
+        27
+      ]
+    },
+    {
+      "action_id": "f779cb970e2fb249aecd",
+      "arm": "world_error_rho",
+      "cost": 4.0,
+      "direct_removal": 0.08652454710866793,
+      "evaluation": "offline_real_return_only",
+      "evidence_index": 6,
+      "mask_hash": "f5e6d7bef8f298042ab143d58f73809f84dc5d6211759a17fe44d3aae932cb3c",
+      "max_group_loss": 1.0321924893157817,
+      "metrics": {
+        "column_mae": {
+          "0": 0.16497523118373114,
+          "1": 0.21589767015605787,
+          "2": 0.29331448853829967,
+          "3": 0.3191728824990734
+        },
+        "fixed_nmae": 0.49378628434434607,
+        "group_losses": {
+          "columns_0": 0.29836087185997145,
+          "columns_1": 0.4788954932469423,
+          "columns_2": 0.5966207741167634,
+          "columns_3": 0.601267998153707,
+          "global": 0.49378628434434607,
+          "rows_0": 1.0321924893157817,
+          "rows_1": 0.41201455994465436,
+          "rows_2": 0.2784869528590739,
+          "rows_3": 0.28835189897855923
+        },
+        "mse": 0.13500288562787793,
+        "remaining_mae": 0.28145207717352927,
+        "remaining_nmae": 0.5596244555902589,
+        "rho": 6.7984424103059435,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 16,
+      "nmae_improvement": 0.23738291644399562,
+      "objective": "worst_group",
+      "policy_metadata": {
+        "batch_size": 4,
+        "estimated_group_losses": [
+          0.907286457537701,
+          0.8329338722180505,
+          0.9205457040551046,
+          0.9201085459660596,
+          0.9555577079115888,
+          1.026400872999532,
+          0.9754391112958584,
+          0.8398635701081296,
+          0.7931857788619792
+        ],
+        "expected_objective": 2.2083050030873315,
+        "gamma": 14.903005241684149,
+        "global_group_index": null,
+        "lookahead_depth": 1,
+        "method": "jar_myopic",
+        "model_evaluations": 6,
+        "outcome_samples": 2,
+        "planning_group_names": [
+          "global",
+          "columns_0",
+          "columns_1",
+          "columns_2",
+          "columns_3",
+          "rows_0",
+          "rows_1",
+          "rows_2",
+          "rows_3"
+        ],
+        "planning_loss_units": "threshold_ratio",
+        "planning_mode": "fixed_budget",
+        "planning_objective": "worst_group",
+        "root_choices": [
+          {
+            "cost": 4.0,
+            "expected_objective": 2.500210070550487,
+            "next_units": [
+              null,
+              null
+            ],
+            "units": [
+              3,
+              8,
+              9,
+              2
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 2.2898001714628657,
+            "next_units": [
+              null,
+              null
+            ],
+            "units": [
+              0,
+              4,
+              5,
+              1
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 2.2083050030873315,
+            "next_units": [
+              null,
+              null
+            ],
+            "units": [
+              10,
+              14,
+              19,
+              27
+            ]
+          }
+        ],
+        "root_risk_mode": "sampled_world",
+        "sampled_world_common_roots": true,
+        "sampled_world_count": 2,
+        "sampled_world_reference": "current_prior_predictive_samples",
+        "sampled_world_scope": "one_step_within_screened_candidate_batches",
+        "simulated_observations_are_not_purchases": true,
+        "status": "learned_finite_horizon_heuristic",
+        "uncertainty_is_certificate": false
+      },
+      "prediction_hash": "7c9a02488235b8fad1b3e81f004b1db83224868c9093487cd038fd341a88b2a6",
+      "remaining_change": 0.15085836933532765,
+      "rho_improvement": 0.48726680385415566,
+      "root_risk_mode": "sampled_world",
+      "selection_rule": "planned",
+      "selector": "world_error_rho",
+      "status": "completed",
+      "units": [
+        10,
+        14,
+        19,
+        27
+      ]
+    },
+    {
+      "action_id": "f779cb970e2fb249aecd",
+      "arm": "world_error_global",
+      "cost": 4.0,
+      "direct_removal": 0.08652454710866793,
+      "evaluation": "offline_real_return_only",
+      "evidence_index": 7,
+      "mask_hash": "f5e6d7bef8f298042ab143d58f73809f84dc5d6211759a17fe44d3aae932cb3c",
+      "max_group_loss": 1.0321924893157817,
+      "metrics": {
+        "column_mae": {
+          "0": 0.16497523118373114,
+          "1": 0.21589767015605787,
+          "2": 0.29331448853829967,
+          "3": 0.3191728824990734
+        },
+        "fixed_nmae": 0.49378628434434607,
+        "group_losses": {
+          "columns_0": 0.29836087185997145,
+          "columns_1": 0.4788954932469423,
+          "columns_2": 0.5966207741167634,
+          "columns_3": 0.601267998153707,
+          "global": 0.49378628434434607,
+          "rows_0": 1.0321924893157817,
+          "rows_1": 0.41201455994465436,
+          "rows_2": 0.2784869528590739,
+          "rows_3": 0.28835189897855923
+        },
+        "mse": 0.13500288562787793,
+        "remaining_mae": 0.28145207717352927,
+        "remaining_nmae": 0.5596244555902589,
+        "rho": 6.7984424103059435,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 16,
+      "nmae_improvement": 0.23738291644399562,
+      "objective": "global_nmae",
+      "policy_metadata": {
+        "batch_size": 4,
+        "estimated_group_losses": [
+          0.907286457537701,
+          0.8329338722180505,
+          0.9205457040551046,
+          0.9201085459660596,
+          0.9555577079115888,
+          1.026400872999532,
+          0.9754391112958584,
+          0.8398635701081296,
+          0.7931857788619792
+        ],
+        "expected_objective": 0.26496948545816323,
+        "gamma": 14.903005241684149,
+        "global_group_index": 0,
+        "lookahead_depth": 1,
+        "method": "jar_myopic",
+        "model_evaluations": 6,
+        "outcome_samples": 2,
+        "planning_group_names": [
+          "global"
+        ],
+        "planning_loss_units": "full_table_nmae",
+        "planning_mode": "fixed_budget",
+        "planning_objective": "global_nmae",
+        "root_choices": [
+          {
+            "cost": 4.0,
+            "expected_objective": 0.28388181025960924,
+            "next_units": [
+              null,
+              null
+            ],
+            "units": [
+              3,
+              8,
+              9,
+              2
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 0.2705237213899757,
+            "next_units": [
+              null,
+              null
+            ],
+            "units": [
+              0,
+              4,
+              5,
+              1
+            ]
+          },
+          {
+            "cost": 4.0,
+            "expected_objective": 0.26496948545816323,
+            "next_units": [
+              null,
+              null
+            ],
+            "units": [
+              10,
+              14,
+              19,
+              27
+            ]
+          }
+        ],
+        "root_risk_mode": "sampled_world",
+        "sampled_world_common_roots": true,
+        "sampled_world_count": 2,
+        "sampled_world_reference": "current_prior_predictive_samples",
+        "sampled_world_scope": "one_step_within_screened_candidate_batches",
+        "simulated_observations_are_not_purchases": true,
+        "status": "learned_finite_horizon_heuristic",
+        "uncertainty_is_certificate": false
+      },
+      "prediction_hash": "7c9a02488235b8fad1b3e81f004b1db83224868c9093487cd038fd341a88b2a6",
+      "remaining_change": 0.15085836933532765,
+      "rho_improvement": 0.48726680385415566,
+      "root_risk_mode": "sampled_world",
+      "selection_rule": "planned",
+      "selector": "world_error_global",
+      "status": "completed",
+      "units": [
+        10,
+        14,
+        19,
+        27
+      ]
+    },
+    {
+      "action_id": "d8d0b274aa112289bc8d",
+      "arm": "random",
+      "cost": 4.0,
+      "direct_removal": 0.09563389945836667,
+      "evaluation": "offline_real_return_only",
+      "evidence_index": 8,
+      "mask_hash": "e9237d387fb50cda316a2317985fb17809dfe40d75c5f72c247c9e882895c12f",
+      "max_group_loss": 0.7293779098865937,
+      "metrics": {
+        "column_mae": {
+          "0": 0.17870723154990115,
+          "1": 0.27020328605419647,
+          "2": 0.19990895332286054,
+          "3": 0.25666337833801
+        },
+        "fixed_nmae": 0.45317197974654055,
+        "group_losses": {
+          "columns_0": 0.32319545807169825,
+          "columns_1": 0.5993540173839539,
+          "columns_2": 0.4066278317130704,
+          "columns_3": 0.4835106118174398,
+          "global": 0.45317197974654055,
+          "rows_0": 0.3961875699418716,
+          "rows_1": 0.7293779098865937,
+          "rows_2": 0.3833550253866044,
+          "rows_3": 0.28967837330835866
+        },
+        "mse": 0.09035119845424312,
+        "remaining_mae": 0.25655347395840766,
+        "remaining_nmae": 0.5135949103794126,
+        "rho": 4.005094417294123,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 16,
+      "nmae_improvement": 0.27799722104180113,
+      "objective": null,
+      "policy_metadata": {
+        "selection_rule": "uniform"
+      },
+      "prediction_hash": "34d8afa812527bdb10052e0c54ff94e1154812066b19a1de52f6d0c8f2629dcb",
+      "remaining_change": 0.18236332158343438,
+      "rho_improvement": 3.280614796865976,
+      "root_risk_mode": null,
+      "selection_rule": "uniform",
+      "selector": "random_0",
+      "status": "completed",
+      "units": [
+        32,
+        0,
+        4,
+        33
+      ]
+    },
+    {
+      "action_id": "7526b20fb79117bf6598",
+      "arm": "random",
+      "cost": 4.0,
+      "direct_removal": 0.0873062787015392,
+      "evaluation": "offline_real_return_only",
+      "evidence_index": 9,
+      "mask_hash": "348683e6edd761e9a1607a78fdd47f638430eb380a71e2af72294f1de84c0836",
+      "max_group_loss": 0.4778854577682705,
+      "metrics": {
+        "column_mae": {
+          "0": 0.18411334378976837,
+          "1": 0.19099448242518535,
+          "2": 0.157536983239844,
+          "3": 0.2536773610580486
+        },
+        "fixed_nmae": 0.3887386765587014,
+        "group_losses": {
+          "columns_0": 0.3329725158135557,
+          "columns_1": 0.4236562478990102,
+          "columns_2": 0.3204404847539694,
+          "columns_3": 0.4778854577682705,
+          "global": 0.3887386765587014,
+          "rows_0": 0.4163840107059979,
+          "rows_1": 0.3731687283731117,
+          "rows_2": 0.4188109316641125,
+          "rows_3": 0.3530041009641067
+        },
+        "mse": 0.0634230317090134,
+        "remaining_mae": 0.22279128164530645,
+        "remaining_nmae": 0.4405705000998617,
+        "rho": 3.01097863070904,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 16,
+      "nmae_improvement": 0.34243052422964027,
+      "objective": null,
+      "policy_metadata": {
+        "selection_rule": "uniform"
+      },
+      "prediction_hash": "fc8ab8f9e98addded219992f908fe1a62b2aa808d221ae36e7bf320bd488f824",
+      "remaining_change": 0.25512424552810103,
+      "rho_improvement": 4.27473058345106,
+      "root_risk_mode": null,
+      "selection_rule": "uniform",
+      "selector": "random_1",
+      "status": "completed",
+      "units": [
+        3,
+        5,
+        10,
+        16
+      ]
+    },
+    {
+      "action_id": "0e0c0973c3c2017590e6",
+      "arm": "random",
+      "cost": 4.0,
+      "direct_removal": 0.060642499596709434,
+      "evaluation": "offline_real_return_only",
+      "evidence_index": 10,
+      "mask_hash": "e6100109d344e61a36d4959ec0d855313e60da5fe8c87d252481371fb6c09015",
+      "max_group_loss": 0.8289612697737838,
+      "metrics": {
+        "column_mae": {
+          "0": 0.24714576375561545,
+          "1": 0.2236021849729612,
+          "2": 0.3139680854349236,
+          "3": 0.3130735613634192
+        },
+        "fixed_nmae": 0.5428406582356405,
+        "group_losses": {
+          "columns_0": 0.4469678570627493,
+          "columns_1": 0.4959853368788919,
+          "columns_2": 0.6386315354336235,
+          "columns_3": 0.5897779035672973,
+          "global": 0.5428406582356405,
+          "rows_0": 0.38827983562179136,
+          "rows_1": 0.4622184240962086,
+          "rows_2": 0.46621580627593934,
+          "rows_3": 0.8289612697737838
+        },
+        "mse": 0.11757972480757323,
+        "remaining_mae": 0.31104038539929385,
+        "remaining_nmae": 0.6152194126670592,
+        "rho": 4.66027110386884,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 16,
+      "nmae_improvement": 0.18832854255270115,
+      "objective": null,
+      "policy_metadata": {
+        "selection_rule": "uniform"
+      },
+      "prediction_hash": "03ebf2a12938b1fbf928a55c5c45a8436b71417a2632c613ebf4e4133235bcf2",
+      "remaining_change": 0.12768604295599173,
+      "rho_improvement": 2.6254381102912596,
+      "root_risk_mode": null,
+      "selection_rule": "uniform",
+      "selector": "random_2",
+      "status": "completed",
+      "units": [
+        2,
+        3,
+        14,
+        20
+      ]
+    },
+    {
+      "action_id": "dd354ace28fb5c0d0194",
+      "arm": "random",
+      "cost": 4.0,
+      "direct_removal": 0.0678092463195221,
+      "evaluation": "offline_real_return_only",
+      "evidence_index": 11,
+      "mask_hash": "ad36bbb1fd64d64eb35eec343dd4113569e627eea361e7aaa1d23d928cb9936d",
+      "max_group_loss": 0.6004370911018995,
+      "metrics": {
+        "column_mae": {
+          "0": 0.13753924276931087,
+          "1": 0.19139010204169185,
+          "2": 0.19304889640993272,
+          "3": 0.22976322362971324
+        },
+        "fixed_nmae": 0.3746963580055992,
+        "group_losses": {
+          "columns_0": 0.24874236025109814,
+          "columns_1": 0.424533795355859,
+          "columns_2": 0.39267402913661964,
+          "columns_3": 0.43283524727881995,
+          "global": 0.3746963580055992,
+          "rows_0": 0.6004370911018995,
+          "rows_1": 0.3545335690119088,
+          "rows_2": 0.2485704461203568,
+          "rows_3": 0.30631263925612706
+        },
+        "mse": 0.06676690213877351,
+        "remaining_mae": 0.21299341504101713,
+        "remaining_nmae": 0.4246558724063458,
+        "rho": 3.9547245568254246,
+        "true_quality_pass": false
+      },
+      "newly_observed_entries": 16,
+      "nmae_improvement": 0.3564728427827425,
+      "objective": null,
+      "policy_metadata": {
+        "selection_rule": "uniform"
+      },
+      "prediction_hash": "5ce1d449614ed4c008cb684663e1271a032cc0e92a40e870943690d0e4ffe652",
+      "remaining_change": 0.2886635964632204,
+      "rho_improvement": 3.3309846573346746,
+      "root_risk_mode": null,
+      "selection_rule": "uniform",
+      "selector": "random_3",
+      "status": "completed",
+      "units": [
+        11,
+        24,
+        20,
+        15
+      ]
+    }
+  ],
+  "actual_fraction": 0.0,
+  "before": {
+    "column_mae": {
+      "0": 0.4455017619912707,
+      "1": 0.26735505666639126,
+      "2": 0.36548334864038073,
+      "3": 0.415390177703627
+    },
+    "fixed_nmae": 0.7311692007883417,
+    "group_losses": {
+      "columns_0": 0.8056984867918573,
+      "columns_1": 0.5930361899772596,
+      "columns_2": 0.7434169361331714,
+      "columns_3": 0.7825251902510784,
+      "global": 0.7311692007883417,
+      "rows_0": 0.5693071791303543,
+      "rows_1": 0.5768247340748562,
+      "rows_2": 0.7916588066739363,
+      "rows_3": 0.9756224815217318
+    },
+    "mse": 0.18412172755986084,
+    "remaining_mae": 0.3734325862504175,
+    "remaining_nmae": 0.7311692007883417,
+    "rho": 7.285709214160099,
+    "true_quality_pass": false
+  },
+  "bounds": null,
+  "budget_cap": 13.600000000000001,
+  "cost_before": 0.0,
+  "evidence_file": "attempt-0001/evidence.npz",
+  "evidence_hash": "de6bd55cdc7e3c0ec262cead6e31e6a282c3ff48042535778aef6c840b8167ff",
+  "group_names": [
+    "global",
+    "columns_0",
+    "columns_1",
+    "columns_2",
+    "columns_3",
+    "rows_0",
+    "rows_1",
+    "rows_2",
+    "rows_3"
+  ],
+  "identity": {
+    "arms": [
+      "random",
+      "jar_full",
+      "jar_myopic",
+      "jar_global",
+      "jar_global_myopic",
+      "jar_variance",
+      "jar_no_impact",
+      "world_error_rho",
+      "world_error_global"
+    ],
+    "checkpoint_hash": "292e11b10a4301750ccb58d3781f3b4092920ed85c537e3e7895cd6789e9946a",
+    "checkpoint_metadata_hash": "bd2591355f815cf564c517896dc0a4f41f7f8dad831cfafdf7142581f1206661",
+    "device": "cuda:0",
+    "reference_hash": "529b8f132379523f1577aa6bcaf673420457900affc7ae8bd8209c66038c260f",
+    "schema": "selection-value-probes-v1",
+    "settings": {
+      "enabled": true,
+      "random_probes": 4,
+      "source_budget_fraction": 0.4,
+      "state_fractions": [
+        0.0,
+        0.2
+      ],
+      "state_selectors": [
+        "random",
+        "jar_full"
+      ]
+    },
+    "source": {
+      "code_hash": "2c379f17d8f37147c9bafa33681b031232d5ba4fb375d7c555563be795bad207",
+      "source_commit": "929cdaaf3230c66a784ff855b557474ed6ddd667"
+    },
+    "spec_hash": "2f460ba2a828e0fe42b2c1c960bd165469911329a908c45f9cb6c11addef54a0",
+    "state_id": "23da776874b81415a55dcfc1",
+    "task_hash": "907dad2462878fd56ef3014e884989307cad82773aaa582605bab85c85cdc25f"
+  },
+  "initial_state_version": 0,
+  "interpretation": "Fresh paired root choices at a frozen paid state; one real batch, not historical-root replay or long-horizon value",
+  "loss": "nmae",
+  "memberships": [
+    {
+      "actual_fraction": 0.0,
+      "requested_fraction": 0.0,
+      "selector": "random",
+      "step": 0
+    },
+    {
+      "actual_fraction": 0.0,
+      "requested_fraction": 0.0,
+      "selector": "jar_full",
+      "step": 0
+    }
+  ],
+  "plan_file": "attempt-0001/plan.json",
+  "plan_hash": "ec9a533f01c0abf00a0457d6512962072186558a855c3cc128f32efc2922d3b8",
+  "schema": "selection-value-probes-v1",
+  "state_directory": "/data4/ybwang/Data-Collection-selection-v3-cli-fix-20261024/artifacts/jar-selection-value-v3-cli-fix/pilot/matched_state_probes/movement_rss/53515864a713291d89e2bcb6/23da776874b81415a55dcfc1",
+  "state_hash": "17b063f321a9be99cf2396ada0c0bf17cba2fc828e3d4f4a34111f29e90b4f08",
+  "state_id": "23da776874b81415a55dcfc1",
+  "status": "completed",
+  "tolerance": 1.0
+}

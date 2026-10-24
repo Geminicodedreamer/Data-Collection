@@ -1,0 +1,77 @@
+{
+  "status": "completed",
+  "code_commit": "929cdaaf3230c66a784ff855b557474ed6ddd667",
+  "code_hash": "2c379f17d8f37147c9bafa33681b031232d5ba4fb375d7c555563be795bad207",
+  "counts": {
+    "smoke": {
+      "trajectory_tasks_completed": 1,
+      "trajectory_tasks_failed": 0,
+      "trajectories_completed": 9,
+      "trajectories_failed": 0,
+      "probe_tasks_completed": 1,
+      "probe_tasks_failed": 0,
+      "states_completed": 3,
+      "states_failed": 0,
+      "actions_completed": 36,
+      "actions_failed": 0,
+      "verification": {
+        "failed_trajectories": 0,
+        "failures": [],
+        "matched_state_probes": {
+          "failed_actions": 0,
+          "failed_states": 0,
+          "missing_sources": 0,
+          "schema": "selection-value-probes-v1",
+          "status": "verified",
+          "verified_actions": 36,
+          "verified_states": 3
+        },
+        "schema": "selection-value-diagnostics-v1",
+        "status": "verified",
+        "verified_prefixes": 45,
+        "verified_trajectories": 9
+      }
+    },
+    "pilot": {
+      "trajectory_tasks_completed": 28,
+      "trajectory_tasks_failed": 0,
+      "trajectories_completed": 504,
+      "trajectories_failed": 0,
+      "probe_tasks_completed": 28,
+      "probe_tasks_failed": 0,
+      "states_completed": 84,
+      "states_failed": 0,
+      "actions_completed": 1008,
+      "actions_failed": 0,
+      "verification": {
+        "failed_trajectories": 0,
+        "failures": [],
+        "matched_state_probes": {
+          "failed_actions": 0,
+          "failed_states": 0,
+          "missing_sources": 0,
+          "schema": "selection-value-probes-v1",
+          "status": "verified",
+          "verified_actions": 1008,
+          "verified_states": 84
+        },
+        "schema": "selection-value-diagnostics-v1",
+        "status": "verified",
+        "verified_prefixes": 2016,
+        "verified_trajectories": 504
+      }
+    }
+  },
+  "pilot_expected_trajectories": 504,
+  "no_experimental_retries": true,
+  "all_attempts": "attempt-0001",
+  "attempt_directory_count": 600,
+  "smoke_comparison": "all nine original evidence arrays exactly equal; masks/NMAE/rho unchanged",
+  "no_old_identity_or_prediction_reuse": true,
+  "old_results_preserved": true,
+  "thresholds_changed": false,
+  "test_records_evaluated": 0,
+  "shared_environment_modified": false,
+  "dependency_resolver_notes": "Local pinned install returned 0. pip reported pre-existing conflicts with unused inherited OpenCV/CuPy NumPy requirements and vLLM/xgrammar; their packages were not changed.",
+  "caching": "Frozen weights, per-module model/data caches and task/state inference caches reused in-process. Duplicate probe batches share an evaluated prediction only within the same frozen state. No old experiment result reused; cache hit counts not instrumented."
+}
