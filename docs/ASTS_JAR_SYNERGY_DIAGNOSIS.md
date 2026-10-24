@@ -14,8 +14,16 @@ training-seed-0 rate-0.4 ASTS checkpoints. Verify checkpoint bytes, sidecars,
 normalization, full data hashes, and actual/configured training IDs. Path maps
 are explicit build/registration arguments. Never replace a failed sample.
 
-Keep the v3 pilot's same two development records per dataset and selection seeds
-0/1, val/train_nested only. The budget is 40% because the frozen ASTS was fitted
+Use two jointly held-out development records per dataset and selection seeds
+0/1, val/train_nested only. The first build stopped before any trajectories:
+Seoul Bike's `seoul_bike_0004704` was in the configured ASTS training population
+(not its six actual fitting records). The user explicitly authorized a new
+common panel excluding the union of actual/configured JAR and ASTS training IDs.
+Use the same deterministic metadata ordering as v3 on that eligible population;
+retain both original and new IDs in the manifest. The other six datasets keep
+their original two records. Preserve the failed `aa44c95` build and use a new
+artifact directory; do not modify identity files to resume it.
+The budget is 40% because the frozen ASTS was fitted
 at that rate. Unit costs, zero initial purchases, quality groups, thresholds,
 fresh-conditioned-worlds sampling, and batch cap remain fixed. Floor the payable
 budget: compare actual bought units, payload entries, and actual fees, not a

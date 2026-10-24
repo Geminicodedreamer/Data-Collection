@@ -23,9 +23,10 @@ def build_manifest(results, *, profile="pilot", mappings=(), data_root=None):
     if profile not in ("smoke", "pilot"):
         raise ValueError("Use smoke or pilot")
     datasets = list(read_json(Path(results) / "configuration/jar_configs.json"))
-    manifest = selection.build_manifest(results, profile=profile, datasets=datasets,
+    manifest = selection.build_manifest(results, profile="pilot", datasets=datasets,
         budgets=[.4], mappings=mappings, data_root=data_root, arms=ARMS)
     protocols = read_json(Path(results) / "configuration/frozen_protocols.json")
+    registered_models = {}
     for spec in manifest["tasks"]:
         dataset = spec["dataset"]
         protocol = checked_protocol(protocols["baseline_" + dataset])
@@ -35,14 +36,35 @@ def build_manifest(results, *, profile="pilot", mappings=(), data_root=None):
             raise ValueError(dataset + ": require exactly one frozen training-seed-0 rate-.4 ASTS checkpoint")
         model = candidates[0]
         trained = checkpoint_training_ids(model["metadata"], "asts", dataset)
-        # Never replace the already registered development records if overlap exists.
-        if trained & set(manifest["validation_panel"][dataset]["ids"]):
-            raise ValueError(dataset + ": ASTS checkpoint overlaps fixed development panel")
+        registered_models[dataset] = trained
         spec.update(asts_checkpoint=remap(model["checkpoint"], mappings),
             asts_checkpoint_hash=model["checkpoint_hash"], asts_metadata_hash=digest(model["metadata"]))
         spec["provenance"]["checkpoint_training_records"]["asts"] = sorted(trained)
         spec["provenance"].update(asts_protocol_hash=protocol["protocol_hash"],
             original_asts_checkpoint=model["checkpoint"])
+    # Explicitly authorized new study registration after the original strict
+    # smoke build stopped on a configured ASTS training-ID overlap. Never edit
+    # or resume the failed registration. Ordering uses metadata only, not errors.
+    tasks = []
+    for dataset, panel in manifest["validation_panel"].items():
+        template = next(s for s in manifest["tasks"] if s["dataset"] == dataset)
+        excluded = registered_models[dataset] | set(template["provenance"]["checkpoint_training_records"]["jar"])
+        eligible = set(template["provenance"]["development_source"]["ids"]) - excluded
+        ids = sorted(eligible, key=lambda sample: digest(["jar-action-value-panel-v1", dataset, sample]))[:2]
+        if len(ids) != 2:
+            raise ValueError(dataset + ": fewer than two jointly held-out development records")
+        panel.update(previous_v3_ids=panel["ids"], jointly_heldout_ids=ids,
+            excluded_union_training_ids=sorted(excluded), common_panel_eligible=len(eligible),
+            registration_reason="user-authorized common JAR/ASTS-held-out panel; original failed build preserved")
+        panel["ids"] = ids[:1] if profile == "smoke" else ids
+        for sample in panel["ids"]:
+            for seed in ([0] if profile == "smoke" else [0, 1]):
+                entry = copy.deepcopy(template)
+                entry.update(sample_id=sample, master_seed=seed)
+                entry["provenance"]["selection_seed"] = seed
+                tasks.append(entry)
+    manifest.update(tasks=tasks, selection_seeds=[0] if profile == "smoke" else [0, 1],
+        requested_profile=profile, expected_task_count=len(tasks), expected_trajectory_count=len(tasks) * len(ARMS))
     manifest.update(experiment="native_asts_jar_and_adaptive_proposals_v1",
         purpose="Separate frozen ASTS selection + JAR reconstruction from ASTS proposals scored by JAR",
         budget_reason="existing fitted ASTS checkpoints were trained at rate 0.4",
