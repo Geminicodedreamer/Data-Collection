@@ -28,6 +28,8 @@ from .utils import array_hash, atomic_json, digest, file_hash, read_json, seed_f
 SCHEMA = "selection-value-diagnostics-v1"
 ARMS = ("random", "jar_full", "jar_myopic", "jar_global", "jar_global_myopic",
         "jar_variance", "jar_no_impact", "world_error_rho", "world_error_global")
+EXPERIMENTAL_ARMS = ("jar_full_complementary",)
+KNOWN_ARMS = ARMS + EXPERIMENTAL_ARMS
 CANDIDATE_PROTOCOL = "fresh_conditioned_worlds_no_rejection_gate"
 _MODELS, _SOURCES, _DATA_IDENTITIES = {}, {}, {}
 
@@ -55,7 +57,7 @@ def checked_settings(settings):
     result.setdefault("arms", list(ARMS))
     result.setdefault("budget_fractions", [.1, .2, .4])
     arms, budgets = result["arms"], result["budget_fractions"]
-    if not arms or len(set(arms)) != len(arms) or set(arms) - set(ARMS) or "random" not in arms:
+    if not arms or len(set(arms)) != len(arms) or set(arms) - set(KNOWN_ARMS) or "random" not in arms:
         raise ValueError("Use unique known arms including random")
     if (not budgets or len(set(budgets)) != len(budgets)
             or any(not np.isfinite(b) or not 0 < b <= 1 for b in budgets)):
@@ -66,20 +68,25 @@ def checked_settings(settings):
 
 def arm_config(arm, policy_config):
     """Explicit factorial interventions; legacy JAR defaults remain untouched."""
-    if arm not in ARMS:
+    if arm not in KNOWN_ARMS:
         raise ValueError("Unknown selection arm: " + arm)
     config = copy.deepcopy(policy_config)
-    if "planning_objective" in config or "root_risk_mode" in config:
-        raise ValueError("Specify objective/risk mode through registered arms, not shared config")
+    if set(config) & {"planning_objective", "root_risk_mode", "batch_construction"}:
+        raise ValueError("Specify objective/risk mode/batch construction through registered arms, not shared config")
     method = {"jar_full": "joint_acquisition", "jar_global_myopic": "jar_myopic",
-              "world_error_rho": "jar_myopic", "world_error_global": "jar_myopic"}.get(arm, arm)
+              "world_error_rho": "jar_myopic", "world_error_global": "jar_myopic",
+              "jar_full_complementary": "joint_acquisition"}.get(arm, arm)
     objective = "global_ratio" if arm == "jar_global" else "global_nmae" if arm in ("jar_global_myopic", "world_error_global") else "worst_group"
     risk_mode = "sampled_world" if arm.startswith("world_error_") else "learned_sigma"
     if arm in ("jar_global_myopic", "world_error_rho", "world_error_global"):
         config.update(planning_objective=objective, root_risk_mode=risk_mode)
-    return method, config, dict(objective=None if arm in ("random", "jar_variance") else objective,
+    metadata = dict(objective=None if arm in ("random", "jar_variance") else objective,
         root_risk_mode=None if arm in ("random", "jar_variance") else risk_mode,
         selection_rule="uniform" if arm == "random" else "variance" if arm == "jar_variance" else "planned")
+    if arm == "jar_full_complementary":
+        config["batch_construction"] = "conditional_covariance"
+        metadata["batch_construction"] = "conditional_covariance"
+    return method, config, metadata
 
 
 def error_decomposition(task, reference, before, after, previous_mask, current_mask):

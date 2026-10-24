@@ -45,6 +45,19 @@ def test_smoke_and_remapping_keep_same_inputs():
     assert y["jar_checkpoint"].startswith("/scratch/")
 
 
+def test_explicit_complementarity_panel_preserves_original_tasks_and_defaults():
+    original = builder.build_manifest(RESULTS)
+    arms = ["random", "jar_full", "jar_full_complementary"]
+    experiment = builder.build_manifest(RESULTS, arms=arms)
+    assert experiment["tasks"] == original["tasks"]
+    assert experiment["validation_panel"] == original["validation_panel"]
+    assert experiment["selection_value"]["arms"] == arms
+    assert experiment["expected_trajectory_count"] == 168
+    assert original["expected_trajectory_count"] == 504
+    with pytest.raises(ValueError, match="source arms"):
+        builder.build_manifest(RESULTS, arms=["random", "jar_full_complementary"])
+
+
 @pytest.mark.parametrize("kwargs", [dict(seeds=[]), dict(seeds=[0, 0]), dict(limit=0),
     dict(budgets=[.2]), dict(datasets=["missing"]), dict(profile="expanded")])
 def test_invalid_registration_rejected(kwargs):

@@ -25,6 +25,9 @@ class JointPolicy:
         self.outcomes = int(config.get("outcome_samples", 3))
         self.planning_objective = config.get("planning_objective", "worst_group")
         self.root_risk_mode = config.get("root_risk_mode", "learned_sigma")
+        self.batch_construction = config.get("batch_construction", "ranked")
+        if self.batch_construction not in ("ranked", "conditional_covariance"):
+            raise ValueError("Unknown JAR batch_construction")
         if self.planning_objective not in ("worst_group", "global_nmae"):
             raise ValueError("Unknown JAR planning_objective")
         if self.root_risk_mode not in ("learned_sigma", "sampled_world"):
@@ -109,9 +112,16 @@ class JointPolicy:
             score = np.concatenate(parts)
         order = np.lexsort((available, -score))
         ordered = available[order]
+        builder = None
+        if self.batch_construction == "conditional_covariance":
+            from .batches import ConditionalBatchBuilder
+            builder = ConditionalBatchBuilder(task, state, field, self.model.prior.residual_std)
+            unit_scores = np.zeros(task.n_units)
+            unit_scores[available] = score
         selected = []
         while len(ordered) and len(selected) < self.width:
-            batch = self._batch(ordered, remaining)
+            batch = (self._batch(ordered, remaining) if builder is None else
+                     builder.batch(ordered, unit_scores, remaining, self.batch_size))
             if not batch:
                 break
             selected.append(batch)
@@ -193,6 +203,10 @@ class JointPolicy:
             planning_group_names=[self.task.quality_contract.groups[i].name for i in self.plan_groups],
             planning_loss_units="full_table_nmae" if self.planning_objective == "global_nmae" else "threshold_ratio",
             global_group_index=self.global_group_index)
+        if self.batch_construction != "ranked":
+            self.metadata.update(batch_construction=self.batch_construction,
+                batch_novelty="conditional_variance_fraction_with_fixed_neural_marginals",
+                batch_returns_used=False)
         if self.root_risk_mode == "sampled_world":
             self.metadata.update(sampled_world_reference="current_prior_predictive_samples",
                 sampled_world_common_roots=True,

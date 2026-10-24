@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from collectbench.development import checkpoint_training_ids
-from collectbench.selection_value_diagnostics import ARMS, SCHEMA, checked_settings
+from collectbench.selection_value_diagnostics import ARMS, KNOWN_ARMS, SCHEMA, checked_settings
 from collectbench.utils import atomic_json, digest, file_hash, read_json
 from server.action_value_diagnostics import checked_validation_protocol
 from server.acquisition_diagnostics import remap
@@ -24,7 +24,7 @@ PROFILES = {
 
 
 def build_manifest(results, *, profile="pilot", datasets=None, seeds=None, limit=None,
-                   budgets=None, mappings=(), data_root=None, include_probes=True):
+                   budgets=None, mappings=(), data_root=None, include_probes=True, arms=None):
     if profile not in PROFILES:
         raise ValueError("Use smoke or pilot; a larger study requires a new registration")
     defaults = PROFILES[profile]
@@ -41,7 +41,8 @@ def build_manifest(results, *, profile="pilot", datasets=None, seeds=None, limit
         raise ValueError("Specify unique nonnegative selection seeds")
     if type(limit) is not int or limit < 1:
         raise ValueError("Positive source-record limit required")
-    settings = checked_settings(dict(arms=list(ARMS), budget_fractions=list(defaults["budgets"] if budgets is None else budgets)))
+    settings = checked_settings(dict(arms=list(ARMS if arms is None else arms),
+        budget_fractions=list(defaults["budgets"] if budgets is None else budgets)))
     tasks, panels = [], {}
     for dataset in chosen:
         original = configs[dataset]
@@ -95,9 +96,11 @@ def build_manifest(results, *, profile="pilot", datasets=None, seeds=None, limit
         state_selectors=["random", "jar_full"], state_fractions=[0., .2], random_probes=4)
     if include_probes and .4 not in settings["budget_fractions"]:
         raise ValueError("Matched-state probes require the registered .4 trajectory")
+    if include_probes and not set(probes["state_selectors"]) <= set(settings["arms"]):
+        raise ValueError("Matched-state probes require random and jar_full source arms")
     manifest = dict(schema=SCHEMA, requested_profile=profile, tasks=tasks, selection_value=settings,
         matched_state_probes=probes, validation_panel=panels, selection_seeds=seeds,
-        expected_task_count=len(tasks), expected_trajectory_count=len(tasks)*len(ARMS)*len(settings["budget_fractions"]),
+        expected_task_count=len(tasks), expected_trajectory_count=len(tasks)*len(settings["arms"])*len(settings["budget_fractions"]),
         thresholds_changed=False, checkpoint_training_master_seed=0, test_records_evaluated=0,
         purpose="diagnose selected-report value at identical decoder, state, price and budget; outcomes may favor random",
         questions=[
@@ -223,6 +226,8 @@ def main(argv=None):
     build.add_argument("--seeds", nargs="+", type=int)
     build.add_argument("--limit-per-dataset", type=int)
     build.add_argument("--budget-fractions", nargs="+", type=float)
+    build.add_argument("--arms", nargs="+", choices=KNOWN_ARMS,
+                       help="Explicit registered arms; defaults to the original nine v3 controls")
     build.add_argument("--path-map", action="append", default=[])
     build.add_argument("--data-root")
     build.add_argument("--without-probes", action="store_true")
@@ -237,7 +242,7 @@ def main(argv=None):
             raise ValueError("Use --path-map OLD=NEW")
         manifest = build_manifest(args.results, profile=args.profile, datasets=args.datasets, seeds=args.seeds,
             limit=args.limit_per_dataset, budgets=args.budget_fractions, mappings=mappings, data_root=args.data_root,
-            include_probes=not args.without_probes)
+            include_probes=not args.without_probes, arms=args.arms)
         atomic_json(args.manifest, manifest)
         print(json.dumps({k: manifest[k] for k in ("requested_profile", "expected_task_count", "expected_trajectory_count",
                                                    "selection_value", "matched_state_probes")}, indent=2))
