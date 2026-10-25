@@ -1,0 +1,87 @@
+{
+  "dataset": "movement_rss",
+  "title": "Indoor User Movement Prediction from RSS data",
+  "layout": "continuous",
+  "shape": [
+    13197,
+    4
+  ],
+  "dtype": "float64",
+  "channels": [
+    "RSS_anchor1",
+    "RSS_anchor2",
+    "RSS_anchor3",
+    "RSS_anchor4"
+  ],
+  "window_length": null,
+  "stride": null,
+  "split_counts": {
+    "train": 104,
+    "val": 106,
+    "test": 104
+  },
+  "total_samples": 314,
+  "grouped_channels": true,
+  "temporal_masks": true,
+  "observation_unit": "one 8 Hz timestamp, all four anchor RSS channels together",
+  "reference_definition": "Parsed original numeric measurements; no interpolation, smoothing, clipping or resampling",
+  "missing_representation": "NaN for source missing markers or absent timestamps; original finite values retained even when invalid",
+  "source_page": "https://archive.ics.uci.edu/dataset/348",
+  "creator": "Bacciu, D., Barsocchi, P., Chessa, S., Gallicchio, C., & Micheli, A. (2014)",
+  "doi": "10.24432/C5761H",
+  "license": "CC BY 4.0",
+  "source_receipt": "raw/source.json",
+  "protocol_version": "1.0.0",
+  "quality": {
+    "total_values": 52788,
+    "valid_values": 52788,
+    "invalid_values": 0,
+    "nonfinite_values": 0,
+    "finite_values_excluded": 0,
+    "outlier_candidates_12iqr": 0,
+    "candidate_outliers_deleted": 0,
+    "outlier_rule": "12 IQR using training references; if full-training IQR is zero, use nonmodal training values when their IQR is positive; otherwise not applicable"
+  },
+  "domain": "wireless_sensor_rss",
+  "raw_observation_rows": 13197,
+  "sampling_frequency_hz": 8,
+  "variable_window_length": true,
+  "native_sequence_lengths": {
+    "minimum": 19,
+    "maximum": 129
+  },
+  "split_environments": {
+    "train": [
+      1
+    ],
+    "val": [
+      2
+    ],
+    "test": [
+      3
+    ]
+  },
+  "split_policy": "Publisher environmental groups 1/2/3 assigned train/val/test; every original trajectory retained at native length, no trajectory crosses splits",
+  "source_preprocessing": "Publisher rescaled each anchor over its collected traces to [-1,1] before release; raw dBm and scaling parameters not supplied. Source-wide scaling cannot be undone; additional project z-score uses train only.",
+  "timestamp_policy": "Temporal order and 8 Hz source sampling retained; no absolute timestamps invented.",
+  "validity": "Finite supplied RSS values; source-scaled units, not dBm; labels and path IDs are metadata only",
+  "units": "Publisher-scaled RSS",
+  "reference_row_count": 13197,
+  "reference_format_version": "3.0.0",
+  "mask_protocol_version": "1.0.0",
+  "original_source_receipt": "datasets/raw/expansion_v3/movement_rss.source.json",
+  "consolidated_layout": {
+    "layout_version": "1.0.0",
+    "reference_file": "values.npy",
+    "sample_index": "index.jsonl",
+    "normalization_file": "normalization.json",
+    "observed_masks_file": "masks/observed_masks.npy",
+    "mask_metadata_file": "masks/metadata.json",
+    "conditions_file": "masks/conditions.json",
+    "unit_counts_file": "masks/unit_counts.npy",
+    "valid_mask_file": "valid_mask.npy",
+    "source_receipt": "raw/source.json"
+  },
+  "completion_release": "source-completion-20261020",
+  "completion": {}
+}

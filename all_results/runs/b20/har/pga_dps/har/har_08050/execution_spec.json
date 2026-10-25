@@ -1,0 +1,222 @@
+{
+  "checkpoint": null,
+  "config": {
+    "budget_fraction": 0.2,
+    "budget_fractions": [
+      0.2
+    ],
+    "candidates": {
+      "count": 16,
+      "max_regenerations": 1,
+      "observation_tolerance": 3.0,
+      "reconstructor": "native"
+    },
+    "cost_model": "unit",
+    "cost_ratio": 1.0,
+    "data_layout": "current",
+    "data_release": "source-completion-20261020",
+    "data_root": "/data4/ltfeng/qmix-budget235-20261023/datasets",
+    "datasets": [
+      "har"
+    ],
+    "device": "cuda",
+    "environment_paths": {
+      "dspo": "/data4/ltfeng/qmix/venv/bin/python",
+      "pga_dps": "/data4/ltfeng/qmix/venv/bin/python",
+      "physense": "/data4/ltfeng/qmix/venv/bin/python",
+      "sgp_aipp": "/data4/ltfeng/qmix/sgp-env/bin/python",
+      "shared": "/data4/ltfeng/qmix/venv/bin/python"
+    },
+    "evaluation_scope": "formal_seven_budget235",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "execution": {
+      "memory_mb": 16384,
+      "preserve_failure_runs": true,
+      "prohibit_test_feedback": true,
+      "task_seconds": 180,
+      "training_seconds": 3600
+    },
+    "frozen_protocol_hash": "2d561dc8023065e0465959b5a7e873044ab9dc23147f91bef744e5e134ed3ca3",
+    "grid_assignments": {},
+    "groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    },
+    "initial_fraction": 0.0,
+    "loss": "nmae",
+    "manifest_name": "run_manifest.json",
+    "master_seeds": [
+      0
+    ],
+    "measurement_kind": "measured",
+    "methods": [
+      "pga_dps"
+    ],
+    "minimum_threshold": "1e-06",
+    "mode": "fixed_budget",
+    "native_stages": [
+      0.2
+    ],
+    "native_training_rates": [
+      0.2
+    ],
+    "output": "/data4/ltfeng/qmix-budget235-20261023/evaluation/b20/har/baseline",
+    "policy": {
+      "action_limit": 4,
+      "batch_fraction": 0.1,
+      "batch_size": 4,
+      "lookahead_depth": 1,
+      "planner_seconds": 1.0
+    },
+    "protocol": "quality-acquisition-v1",
+    "quality_level": "medium",
+    "quality_levels": [
+      "medium"
+    ],
+    "queries": {
+      "har": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ]
+    },
+    "reconstructor": "native",
+    "reconstructors": [
+      "native"
+    ],
+    "record_limit": null,
+    "resume": true,
+    "sample_manifest": "/data4/ltfeng/qmix-budget235-20261023/queue/panel.json",
+    "scope_revision": "seven-budget235-gpu-20261023",
+    "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+    "split": "test",
+    "strict": false,
+    "suite_path": "/data4/ltfeng/qmix-budget235-20261023/queue/configs/b20_har_baseline_evaluate.json",
+    "threshold_reference": "interpolation",
+    "tolerance": 1.0,
+    "training_grid": [
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 8,
+        "time_bins": 64
+      },
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 16,
+        "time_bins": 64
+      }
+    ],
+    "tuning_records": 8,
+    "variant_id": "44136fa355b3",
+    "verifier": {
+      "allocation": "round_robin",
+      "alpha": 0.05,
+      "budget_share": 1.0,
+      "design": "sequential",
+      "enabled": true,
+      "max_draws": 512,
+      "on_unsupported_loss": "estimated_only"
+    }
+  },
+  "data_root": "/data4/ltfeng/collection-20261021/datasets",
+  "dataset": "har",
+  "device": "cuda",
+  "directory": "/data4/ltfeng/qmix-budget235-20261023/evaluation/b20/har/baseline/runs/11183b5018501cd361c44b814987220a44d94498a417890301dba6c148a28954",
+  "identity": {
+    "audit_seed": 3242146545700445402,
+    "candidate_count": null,
+    "candidate_generator": "native_decoder",
+    "candidate_seed": 17019817877144574781,
+    "checkpoint_hash": "fe587714e169ccb1c746c228417ac9b3da7e61806062fd1b54428c8a9ecc3db7",
+    "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+    "config_hash": "f3321e2f08e40d513beb13f94ae8ee6f15e7cf0924209246e27195bc867cc779",
+    "data_hash": "b859c6936c58e4ad9609458b2c9261768202ac2da2d3d0895fc85ebb49d7f804",
+    "effective_task_seconds": 180,
+    "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "master_seed": 0,
+    "model_references": [
+      {
+        "checkpoint_hash": "479edf555dcb0bfd30d26150778b76e128be3fc2474413cec46180a7a18e8da5",
+        "dataset": "har",
+        "deterministic_training": false,
+        "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+        "kind": "pga_dps",
+        "train_seed": 13727123748333799365,
+        "training_seconds": 13.933661848015618
+      }
+    ],
+    "offline_training_seconds": 13.933661848015618,
+    "policy_seed": 15385410648940799169,
+    "run_id": "11183b5018501cd361c44b814987220a44d94498a417890301dba6c148a28954",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33",
+    "train_seed": 13727123748333799365
+  },
+  "layout": "current",
+  "method": "pga_dps",
+  "native_checkpoints": {
+    "0.2": "/data4/ltfeng/qmix-budget235-20261023/models/native/b20/har/pga_dps/models/har/pga_dps/13727123748333799365_ed0ae410c9c9.checkpoint"
+  },
+  "queries": [
+    {
+      "column": 0,
+      "group": "global",
+      "op": "AVG"
+    },
+    {
+      "column": 0,
+      "group": "rows_0",
+      "op": "SUM"
+    },
+    {
+      "column": 0,
+      "group": "global",
+      "op": "COUNT",
+      "threshold": 0.0
+    }
+  ],
+  "sample_id": "har_08050",
+  "split": "test",
+  "stopper_checkpoint": null,
+  "thresholds": {
+    "columns_0": 0.04134267310519536,
+    "columns_1": 0.06091334399378129,
+    "columns_2": 0.08935378416902165,
+    "columns_3": 0.08949322362610876,
+    "default": 0.06389317366551395,
+    "global": 0.06389317366551395,
+    "rows_0": 0.09042324943313379,
+    "rows_1": 0.04056212825436735,
+    "rows_2": 0.06790869482866439,
+    "rows_3": 0.04616845756027335
+  }
+}

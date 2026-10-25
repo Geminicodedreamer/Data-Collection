@@ -1,0 +1,454 @@
+{
+  "checkpoint": null,
+  "config": {
+    "budget_fraction": 0.4,
+    "budget_fractions": [
+      0.4
+    ],
+    "candidates": {
+      "count": 16,
+      "max_regenerations": 1,
+      "observation_tolerance": 3.0,
+      "reconstructor": "native"
+    },
+    "cost_model": "unit",
+    "cost_ratio": 1.0,
+    "data_layout": "current",
+    "data_release": "source-completion-20261020",
+    "data_root": "/data4/ltfeng/collection-20261021/datasets",
+    "datasets": [
+      "seoul_bike"
+    ],
+    "device": "cuda",
+    "environment_paths": {
+      "dspo": "/data4/ltfeng/qmix/venv/bin/python",
+      "pga_dps": "/data4/ltfeng/qmix/venv/bin/python",
+      "physense": "/data4/ltfeng/qmix/venv/bin/python",
+      "sgp_aipp": "/data4/ltfeng/qmix/sgp-env/bin/python",
+      "shared": "/data4/ltfeng/qmix/venv/bin/python"
+    },
+    "evaluation_scope": "formal_all14_extension",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "execution": {
+      "memory_mb": 16384,
+      "preserve_failure_runs": true,
+      "prohibit_test_feedback": true,
+      "task_seconds": null,
+      "training_seconds": 3600
+    },
+    "frozen_protocol_hash": "be11121fd262e51be67b7fbd8256524728755e30e9137b1e46b8ecbc7641bd01",
+    "grid_assignments": {},
+    "groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    },
+    "initial_fraction": 0.0,
+    "loss": "nmae",
+    "manifest_name": "run_manifest.json",
+    "master_seeds": [
+      0
+    ],
+    "measurement_kind": "measured",
+    "methods": [
+      "sgp_aipp"
+    ],
+    "minimum_threshold": "1e-06",
+    "mode": "fixed_budget",
+    "native_stages": [
+      0.4
+    ],
+    "native_training_rates": [
+      0.4
+    ],
+    "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r13-budget-floor-complete/evaluation/seoul_bike40",
+    "policy": {
+      "action_limit": 4,
+      "batch_fraction": 0.1,
+      "batch_size": 4,
+      "lookahead_depth": 1,
+      "planner_seconds": 1.0
+    },
+    "protocol": "quality-acquisition-v1",
+    "quality_level": "medium",
+    "quality_levels": [
+      "medium"
+    ],
+    "queries": {
+      "appliances_energy": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "beijing_air": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "bsds500": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "daily_sports": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "electricity": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "har": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "household_power": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "metro_traffic": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "mhealth": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "movement_rss": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "occupancy_detection": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "room_occupancy": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "seoul_bike": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "tetouan_power": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ]
+    },
+    "reconstructor": "native",
+    "reconstructors": [
+      "native"
+    ],
+    "resume": true,
+    "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/panels/r11_fastcore40.json",
+    "scope_revision": "fastcore40-seven-s0-r11",
+    "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+    "split": "test",
+    "strict": false,
+    "suite_path": "/data4/ltfeng/collection-single-20261021-r1/queue/configs/r13-budget-floor-complete/seoul_bike_budget40.yaml",
+    "threshold_reference": "interpolation",
+    "training_grid": [
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 8,
+        "time_bins": 64
+      },
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 16,
+        "time_bins": 64
+      }
+    ],
+    "tuning_records": 8,
+    "variant_id": "44136fa355b3",
+    "verifier": {
+      "allocation": "round_robin",
+      "alpha": 0.05,
+      "budget_share": 1.0,
+      "design": "sequential",
+      "enabled": true,
+      "max_draws": 512,
+      "on_unsupported_loss": "estimated_only"
+    }
+  },
+  "data_root": "/data4/ltfeng/collection-20261021/datasets",
+  "dataset": "seoul_bike",
+  "device": "cuda",
+  "directory": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r13-budget-floor-complete/evaluation/seoul_bike40/runs/5a02014fb4167de4ce3ccb03533a3c749e647ec332cb5cd81f3bfeaa15e5680d",
+  "identity": {
+    "audit_seed": 1642484558175058407,
+    "candidate_count": null,
+    "candidate_generator": "native_decoder",
+    "candidate_seed": 13330658056341141591,
+    "checkpoint_hash": "e7ce4ac10b7f13b20c638fa689b5746c8634033e7406e4c92d313df6703dcb16",
+    "code_hash": "81451ee73f34d1c0e7689671dd55b256a215c0c1f91592c9ba4b7aa8f45cbedc",
+    "config_hash": "5df498b8e0bf30903d1b123a9ba19125bedcd94034841f12c117a7b6f5ca206e",
+    "data_hash": "d41bedc738be2bf522e8d3698b9563d39a59edd54d13c1a16901eacd9022e55d",
+    "effective_task_seconds": null,
+    "environment_id": "bbf116934b41d540729e3ce7a40549884f6647fc667d954613ff2cb5a43aa624",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "master_seed": 0,
+    "model_references": [
+      {
+        "checkpoint_hash": "7b3c275bd954fc4c9e07a50c9e016877ec42c8b48f5a411af586804413cec71b",
+        "dataset": "seoul_bike",
+        "deterministic_training": false,
+        "environment_id": "8cd7d5bf2431e9ad22544bdf20531672c8bc28c3bf2e55b6fe5ecc60ae919401",
+        "kind": "sgp_aipp",
+        "train_seed": 2843140195101904446,
+        "training_seconds": 49.327833796007326
+      }
+    ],
+    "offline_training_seconds": 49.327833796007326,
+    "policy_seed": 8133228932696141665,
+    "run_id": "5a02014fb4167de4ce3ccb03533a3c749e647ec332cb5cd81f3bfeaa15e5680d",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33",
+    "train_seed": 2843140195101904446
+  },
+  "layout": "current",
+  "method": "sgp_aipp",
+  "native_checkpoints": {
+    "0.4": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r6-all14-extension-b40-r2/models/native/s0/seoul_bike/sgp_aipp/models/seoul_bike/sgp_aipp/2843140195101904446_58e4e10e9642.checkpoint"
+  },
+  "queries": [
+    {
+      "column": 0,
+      "group": "global",
+      "op": "AVG"
+    },
+    {
+      "column": 0,
+      "group": "rows_0",
+      "op": "SUM"
+    },
+    {
+      "column": 0,
+      "group": "global",
+      "op": "COUNT",
+      "threshold": 0.0
+    }
+  ],
+  "sample_id": "seoul_bike_0007392",
+  "split": "test",
+  "stopper_checkpoint": null,
+  "thresholds": {
+    "columns_0": 0.13892204198011043,
+    "columns_1": 0.18706258388376634,
+    "columns_2": 0.08188025941271393,
+    "columns_3": 0.038794951259412375,
+    "default": 0.11923115019800712,
+    "global": 0.11923115019800712,
+    "rows_0": 0.10429252278069738,
+    "rows_1": 0.09231661745688209,
+    "rows_2": 0.11676046340124213,
+    "rows_3": 0.14234244957842074
+  }
+}

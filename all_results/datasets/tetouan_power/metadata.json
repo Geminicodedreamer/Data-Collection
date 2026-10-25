@@ -1,0 +1,116 @@
+{
+  "dataset": "tetouan_power",
+  "title": "Power Consumption of Tetouan City",
+  "layout": "continuous",
+  "shape": [
+    52416,
+    8
+  ],
+  "dtype": "float64",
+  "channels": [
+    "temperature",
+    "humidity",
+    "wind_speed",
+    "general_diffuse_flows",
+    "diffuse_flows",
+    "zone1_power",
+    "zone2_power",
+    "zone3_power"
+  ],
+  "window_length": 144,
+  "stride": 144,
+  "split_counts": {
+    "train": 254,
+    "val": 37,
+    "test": 73
+  },
+  "total_samples": 364,
+  "grouped_channels": false,
+  "temporal_masks": true,
+  "observation_unit": "one channel reading at one timestamp",
+  "reference_definition": "Parsed original numeric measurements; no interpolation, smoothing, clipping or resampling",
+  "missing_representation": "NaN for source missing markers or absent timestamps; original finite values retained even when invalid",
+  "source_page": "https://archive.ics.uci.edu/dataset/849",
+  "creator": "Salam, A. & El Hibaoui, A. (2018)",
+  "doi": "10.24432/C5B034",
+  "license": "CC BY 4.0",
+  "source_receipt": "raw/source.json",
+  "protocol_version": "1.0.0",
+  "quality": {
+    "total_values": 419328,
+    "valid_values": 419328,
+    "invalid_values": 0,
+    "nonfinite_values": 0,
+    "finite_values_excluded": 0,
+    "outlier_candidates_12iqr": 0,
+    "candidate_outliers_deleted": 0,
+    "outlier_rule": "12 IQR using training references; if full-training IQR is zero, use nonmodal training values when their IQR is positive; otherwise not applicable"
+  },
+  "domain": "city_power_weather",
+  "raw_observation_rows": 52416,
+  "source_columns": [
+    "Temperature",
+    "Humidity",
+    "Wind Speed",
+    "general diffuse flows",
+    "diffuse flows",
+    "Zone 1 Power Consumption",
+    "Zone 2  Power Consumption",
+    "Zone 3  Power Consumption"
+  ],
+  "column_mapping": {
+    "temperature": "Temperature",
+    "humidity": "Humidity",
+    "wind_speed": "Wind Speed",
+    "general_diffuse_flows": "general diffuse flows",
+    "diffuse_flows": "diffuse flows",
+    "zone1_power": "Zone 1 Power Consumption",
+    "zone2_power": "Zone 2  Power Consumption",
+    "zone3_power": "Zone 3  Power Consumption"
+  },
+  "row_count_note": "Source website lists 52,417 instances; actual CSV has 52,416 data rows plus one header. No missing row fabricated.",
+  "units": "Original source numerical units retained. The source variable table does not specify all units; power units are not inferred.",
+  "validity": "Finite; humidity 0..100; wind/flows/power nonnegative; Celsius negatives remain valid",
+  "split_ranges": {
+    "train": [
+      0,
+      36576
+    ],
+    "val": [
+      36576,
+      41904
+    ],
+    "test": [
+      41904,
+      52416
+    ]
+  },
+  "split_policy": "Chronological approximately 70/10/20; boundaries aligned to complete windows; all groups use identical time bounds",
+  "sampling_interval_seconds": 600,
+  "timestamps": "Source local wall time without timezone conversion; not asserted to be UTC",
+  "minimum_window_valid_fraction": 0.5,
+  "window_tail_rows": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "skipped_windows": 0,
+  "reference_row_count": 52416,
+  "reference_format_version": "3.0.0",
+  "mask_protocol_version": "1.0.0",
+  "original_source_receipt": "datasets/raw/expansion_v3/tetouan_power.source.json",
+  "consolidated_layout": {
+    "layout_version": "1.0.0",
+    "reference_file": "values.npy",
+    "sample_index": "index.jsonl",
+    "normalization_file": "normalization.json",
+    "observed_masks_file": "masks/observed_masks.npy",
+    "mask_metadata_file": "masks/metadata.json",
+    "conditions_file": "masks/conditions.json",
+    "unit_counts_file": "masks/unit_counts.npy",
+    "valid_mask_file": "valid_mask.npy",
+    "source_receipt": "raw/source.json"
+  },
+  "completion_release": "source-completion-20261020",
+  "completion": {}
+}

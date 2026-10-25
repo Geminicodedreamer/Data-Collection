@@ -1,0 +1,152 @@
+{
+  "capabilities": {
+    "budget_dependent": true,
+    "implementation_label": "reference-core direct-observation port",
+    "native_rounds": true,
+    "requires_training": true,
+    "supports_anytime": false,
+    "supports_external_observations": false,
+    "supports_heterogeneous_costs": false
+  },
+  "checkpoint_hash": "dc820b74103fe73393dd26c9e11c38ae5f01f44ba1c6ced717a55c4cae921a4d",
+  "config": {
+    "epochs": 8,
+    "group_fraction": 0.3,
+    "learning_rate": 0.0002,
+    "logit_learning_rate": 0.002,
+    "prior_fraction": 0.3,
+    "rate": 0.4,
+    "seed": 21254627,
+    "temperature": 2,
+    "tiles_per_record": 2,
+    "training_record_ids": {
+      "room_occupancy": [
+        "room_occupancy_0001104",
+        "room_occupancy_0006445",
+        "room_occupancy_0004581",
+        "room_occupancy_0004035",
+        "room_occupancy_0007053",
+        "room_occupancy_0001031",
+        "room_occupancy_0005621",
+        "room_occupancy_0005094",
+        "room_occupancy_0002593",
+        "room_occupancy_0007021",
+        "room_occupancy_0000798",
+        "room_occupancy_0005917",
+        "room_occupancy_0004970",
+        "room_occupancy_0003946",
+        "room_occupancy_0000325",
+        "room_occupancy_0005577",
+        "room_occupancy_0004273",
+        "room_occupancy_0002169",
+        "room_occupancy_0001292",
+        "room_occupancy_0006983",
+        "room_occupancy_0004820",
+        "room_occupancy_0002934",
+        "room_occupancy_0000758",
+        "room_occupancy_0005401"
+      ]
+    },
+    "weight_disc": 5e-06,
+    "weight_disc_features": 1e-07,
+    "weight_mse": 1,
+    "width": 64
+  },
+  "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+  "dataset": "room_occupancy",
+  "fidelity": "baselines/pga_dps/FIDELITY.md",
+  "field_visits": 384,
+  "history": [
+    {
+      "discriminator": 0.6820327912767729,
+      "epoch": 0,
+      "reconstruction": 0.9657870161657532
+    },
+    {
+      "discriminator": 0.5768038282791773,
+      "epoch": 1,
+      "reconstruction": 0.9504235216105977
+    },
+    {
+      "discriminator": 0.38835769177724916,
+      "epoch": 2,
+      "reconstruction": 0.9223380363546312
+    },
+    {
+      "discriminator": 0.38765629411985475,
+      "epoch": 3,
+      "reconstruction": 0.8457573400810361
+    },
+    {
+      "discriminator": 0.4629300677527984,
+      "epoch": 4,
+      "reconstruction": 0.7044792380960038
+    },
+    {
+      "discriminator": 0.5374093583474556,
+      "epoch": 5,
+      "reconstruction": 0.5589418725576252
+    },
+    {
+      "discriminator": 0.5458394686381022,
+      "epoch": 6,
+      "reconstruction": 0.534342129326736
+    },
+    {
+      "discriminator": 0.5274332845583558,
+      "epoch": 7,
+      "reconstruction": 0.522832328841711
+    }
+  ],
+  "layout": {
+    "dataset": "room_occupancy",
+    "features": 1,
+    "geometry": "normalized_local_index_lattice",
+    "grid_shape": [
+      32,
+      8
+    ],
+    "grouped": false,
+    "observation_unit": "one channel reading at one timestamp"
+  },
+  "method": "pga_dps",
+  "normalization_hash": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+  "split": "train",
+  "training_environment_id": "22d7024a1ad8de3ec9b91a9ff280f3386670e0cdf88d1f3156172bfe0d45d3cd",
+  "training_field_limit": 48,
+  "training_fields_provided": 48,
+  "training_population_records": 24,
+  "training_record_ids": [
+    "room_occupancy_0000325",
+    "room_occupancy_0000758",
+    "room_occupancy_0000798",
+    "room_occupancy_0001031",
+    "room_occupancy_0001104",
+    "room_occupancy_0001292",
+    "room_occupancy_0002169",
+    "room_occupancy_0002593",
+    "room_occupancy_0002934",
+    "room_occupancy_0003946",
+    "room_occupancy_0004035",
+    "room_occupancy_0004273",
+    "room_occupancy_0004581",
+    "room_occupancy_0004820",
+    "room_occupancy_0004970",
+    "room_occupancy_0005094",
+    "room_occupancy_0005401",
+    "room_occupancy_0005577",
+    "room_occupancy_0005621",
+    "room_occupancy_0005917",
+    "room_occupancy_0006445",
+    "room_occupancy_0006983",
+    "room_occupancy_0007021",
+    "room_occupancy_0007053"
+  ],
+  "training_record_limit": null,
+  "training_records": 24,
+  "training_seconds": 27.416582639001717,
+  "training_source": {
+    "code_hash": "d1c3c0d51ad4f8adbaa1a1aa11ef6bb88e28c1f964185f2e09cf5d4fc352febc",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+  }
+}

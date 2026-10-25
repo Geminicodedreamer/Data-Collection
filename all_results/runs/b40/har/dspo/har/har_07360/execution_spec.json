@@ -1,0 +1,444 @@
+{
+  "checkpoint": null,
+  "config": {
+    "budget_fraction": 0.4,
+    "budget_fractions": [
+      0.2,
+      0.4
+    ],
+    "candidates": {
+      "count": 16,
+      "max_regenerations": 1,
+      "observation_tolerance": 3.0,
+      "reconstructor": "native"
+    },
+    "cost_model": "unit",
+    "cost_ratio": 1.0,
+    "data_layout": "current",
+    "data_release": "source-completion-20261020",
+    "data_root": "/data4/ltfeng/collection-20261021/datasets",
+    "datasets": [
+      "beijing_air",
+      "har",
+      "bsds500"
+    ],
+    "device": "cuda",
+    "environment_paths": {
+      "dspo": "/data4/ltfeng/qmix/venv/bin/python",
+      "pga_dps": "/data4/ltfeng/qmix/venv/bin/python",
+      "physense": "/data4/ltfeng/qmix/venv/bin/python",
+      "sgp_aipp": "/data4/ltfeng/qmix/sgp-env/bin/python",
+      "shared": "/data4/ltfeng/qmix/venv/bin/python"
+    },
+    "evaluation_scope": "formal_core",
+    "execution": {
+      "memory_mb": 16384,
+      "preserve_failure_runs": true,
+      "prohibit_test_feedback": true,
+      "task_seconds": 180,
+      "training_seconds": 3600
+    },
+    "frozen_protocol_hash": "02bc1b2c0ab7a16b3714961c709625b30602d82c2a574457cf58d527b5b4336c",
+    "grid_assignments": {},
+    "groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    },
+    "initial_fraction": 0.0,
+    "loss": "nmae",
+    "manifest_name": "run_manifest.json",
+    "master_seeds": [
+      0
+    ],
+    "measurement_kind": "measured",
+    "methods": [
+      "dspo"
+    ],
+    "minimum_threshold": "1e-06",
+    "mode": "fixed_budget",
+    "native_stages": [
+      0.4
+    ],
+    "native_training_rates": [
+      0.2,
+      0.4
+    ],
+    "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r9-sgp-whitened-init/evaluation/s0_E2_budget",
+    "policy": {
+      "action_limit": 4,
+      "batch_fraction": 0.1,
+      "batch_size": 4,
+      "lookahead_depth": 1,
+      "planner_seconds": 1.0
+    },
+    "protocol": "quality-acquisition-v1",
+    "quality_level": "medium",
+    "quality_levels": [
+      "medium"
+    ],
+    "queries": {
+      "appliances_energy": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "beijing_air": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "bsds500": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "daily_sports": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "electricity": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "har": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "household_power": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "metro_traffic": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "mhealth": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "movement_rss": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "occupancy_detection": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "room_occupancy": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "seoul_bike": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ],
+      "tetouan_power": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ]
+    },
+    "reconstructor": "native",
+    "reconstructors": [
+      "native"
+    ],
+    "resume": true,
+    "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/panels/formal_core.json",
+    "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+    "split": "test",
+    "strict": false,
+    "suite_path": "/data4/ltfeng/collection-single-20261021-r1/queue/configs/r9-sgp-whitened-init/baselines-only-r1/s0_E2_budget.yaml",
+    "threshold_reference": "interpolation",
+    "training_grid": [
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 8,
+        "time_bins": 64
+      },
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 16,
+        "time_bins": 64
+      }
+    ],
+    "tuning_records": 8,
+    "variant_id": "44136fa355b3",
+    "verifier": {
+      "allocation": "round_robin",
+      "alpha": 0.05,
+      "budget_share": 1.0,
+      "design": "sequential",
+      "enabled": true,
+      "max_draws": 512,
+      "on_unsupported_loss": "estimated_only"
+    }
+  },
+  "data_root": "/data4/ltfeng/collection-20261021/datasets",
+  "dataset": "har",
+  "device": "cuda",
+  "directory": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r9-sgp-whitened-init/evaluation/s0_E2_budget/runs/0507528ef9120f96731ffebe46d2eab6665bd5f9033dbf85725913c0ef373246",
+  "identity": {
+    "audit_seed": 5364368225800737584,
+    "candidate_count": null,
+    "candidate_generator": "native_decoder",
+    "candidate_seed": 145029970955099447,
+    "checkpoint_hash": "7d3957ee8429148b5c51729ac5af50c219aeafef84e3906c6ed99a0cdfc7da74",
+    "code_hash": "a40f2e06e89177e08e2618ea8a4cb98566e09b479f8b17b8b1ae552375cf1576",
+    "config_hash": "b742482fb11b88b6dd36ee12f14dee33c4cf8579e6551f59329916454f641b89",
+    "data_hash": "b859c6936c58e4ad9609458b2c9261768202ac2da2d3d0895fc85ebb49d7f804",
+    "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+    "master_seed": 0,
+    "model_references": [
+      {
+        "checkpoint_hash": "b26e43c7166781fc3afda63178321f289c7da5e4e5379343ea58b3594ab0307b",
+        "dataset": "har",
+        "deterministic_training": false,
+        "environment_id": "8f395923ddd89962c8cc6441194c2b00d3691bf97d6cd4112e60d266390aaeca",
+        "kind": "dspo",
+        "train_seed": 13710614264961161767,
+        "training_seconds": 55.548422724001284
+      }
+    ],
+    "offline_training_seconds": 55.548422724001284,
+    "policy_seed": 13383904090736574348,
+    "run_id": "0507528ef9120f96731ffebe46d2eab6665bd5f9033dbf85725913c0ef373246",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33",
+    "train_seed": 13710614264961161767
+  },
+  "layout": "current",
+  "method": "dspo",
+  "native_checkpoints": {
+    "0.4": "/data4/ltfeng/collection-single-20261021-r1/artifacts/models/native/s0/dspo/models/har/dspo/13710614264961161767_4ed2502a0568.checkpoint"
+  },
+  "queries": [
+    {
+      "column": 0,
+      "group": "global",
+      "op": "AVG"
+    },
+    {
+      "column": 0,
+      "group": "rows_0",
+      "op": "SUM"
+    },
+    {
+      "column": 0,
+      "group": "global",
+      "op": "COUNT",
+      "threshold": 0.0
+    }
+  ],
+  "sample_id": "har_07360",
+  "split": "test",
+  "stopper_checkpoint": null,
+  "thresholds": {
+    "columns_0": 0.04134267310519536,
+    "columns_1": 0.06091334399378129,
+    "columns_2": 0.08935378416902165,
+    "columns_3": 0.08949322362610876,
+    "default": 0.06389317366551395,
+    "global": 0.06389317366551395,
+    "rows_0": 0.09042324943313379,
+    "rows_1": 0.04056212825436735,
+    "rows_2": 0.06790869482866439,
+    "rows_3": 0.04616845756027335
+  }
+}

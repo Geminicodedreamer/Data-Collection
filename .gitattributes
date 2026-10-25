@@ -4,5 +4,8 @@
 # Preserve byte-for-byte hashes of vendored baseline source snapshots.
 baselines/** -text
 
+# Preserve exported experiment files and their recorded SHA-256 hashes.
+all_results/** -text
+
 # Original pretrained checkpoints retained with the upstream snapshots.
 baselines/pga_dps/**/MRI_Reconstruction/checkpoints/*.tar filter=lfs diff=lfs merge=lfs -text

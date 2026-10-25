@@ -1,0 +1,152 @@
+{
+  "capabilities": {
+    "budget_dependent": true,
+    "implementation_label": "reference-core direct-observation port",
+    "native_rounds": true,
+    "requires_training": true,
+    "supports_anytime": false,
+    "supports_external_observations": false,
+    "supports_heterogeneous_costs": false
+  },
+  "checkpoint_hash": "4646745b35f7232bb81dd84bf99746b2da04d5413ee0646c50512cc06d57de3b",
+  "config": {
+    "epochs": 8,
+    "group_fraction": 0.3,
+    "learning_rate": 0.0002,
+    "logit_learning_rate": 0.002,
+    "prior_fraction": 0.3,
+    "rate": 0.5,
+    "seed": 1111445701,
+    "temperature": 2,
+    "tiles_per_record": 2,
+    "training_record_ids": {
+      "occupancy_detection": [
+        "occupancy_detection_0011064",
+        "occupancy_detection_0013240",
+        "occupancy_detection_0004585",
+        "occupancy_detection_0000128",
+        "occupancy_detection_0009065",
+        "occupancy_detection_0011704",
+        "occupancy_detection_0000896",
+        "occupancy_detection_0008169",
+        "occupancy_detection_0014264",
+        "occupancy_detection_0010601",
+        "occupancy_detection_0002304",
+        "occupancy_detection_0003689",
+        "occupancy_detection_0005993",
+        "occupancy_detection_0011320",
+        "occupancy_detection_0013752",
+        "occupancy_detection_0005097",
+        "occupancy_detection_0000384",
+        "occupancy_detection_0009321",
+        "occupancy_detection_0011576",
+        "occupancy_detection_0001664",
+        "occupancy_detection_0008297",
+        "occupancy_detection_0010729",
+        "occupancy_detection_0002432",
+        "occupancy_detection_0004457"
+      ]
+    },
+    "weight_disc": 5e-06,
+    "weight_disc_features": 1e-07,
+    "weight_mse": 1,
+    "width": 64
+  },
+  "data_hash": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+  "dataset": "occupancy_detection",
+  "fidelity": "baselines/pga_dps/FIDELITY.md",
+  "field_visits": 384,
+  "history": [
+    {
+      "discriminator": 0.6840799016257127,
+      "epoch": 0,
+      "reconstruction": 0.716598619086047
+    },
+    {
+      "discriminator": 0.6036858931183815,
+      "epoch": 1,
+      "reconstruction": 0.6923568813751141
+    },
+    {
+      "discriminator": 0.419010301741461,
+      "epoch": 2,
+      "reconstruction": 0.6020073622154692
+    },
+    {
+      "discriminator": 0.5047034633656343,
+      "epoch": 3,
+      "reconstruction": 0.43093497965795297
+    },
+    {
+      "discriminator": 0.6111452771971623,
+      "epoch": 4,
+      "reconstruction": 0.34433694890079397
+    },
+    {
+      "discriminator": 0.5847828394422928,
+      "epoch": 5,
+      "reconstruction": 0.31540445746698725
+    },
+    {
+      "discriminator": 0.5989274072150389,
+      "epoch": 6,
+      "reconstruction": 0.2892880541427682
+    },
+    {
+      "discriminator": 0.5804494873931011,
+      "epoch": 7,
+      "reconstruction": 0.2775576028507203
+    }
+  ],
+  "layout": {
+    "dataset": "occupancy_detection",
+    "features": 1,
+    "geometry": "normalized_local_index_lattice",
+    "grid_shape": [
+      32,
+      8
+    ],
+    "grouped": false,
+    "observation_unit": "one channel reading at one timestamp"
+  },
+  "method": "pga_dps",
+  "normalization_hash": "67bfd4728235e9424a6d026a9fc18ddc2f969fc17b38aa4be721df214d2a9f54",
+  "split": "train",
+  "training_environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "training_field_limit": 48,
+  "training_fields_provided": 48,
+  "training_population_records": 24,
+  "training_record_ids": [
+    "occupancy_detection_0000128",
+    "occupancy_detection_0000384",
+    "occupancy_detection_0000896",
+    "occupancy_detection_0001664",
+    "occupancy_detection_0002304",
+    "occupancy_detection_0002432",
+    "occupancy_detection_0003689",
+    "occupancy_detection_0004457",
+    "occupancy_detection_0004585",
+    "occupancy_detection_0005097",
+    "occupancy_detection_0005993",
+    "occupancy_detection_0008169",
+    "occupancy_detection_0008297",
+    "occupancy_detection_0009065",
+    "occupancy_detection_0009321",
+    "occupancy_detection_0010601",
+    "occupancy_detection_0010729",
+    "occupancy_detection_0011064",
+    "occupancy_detection_0011320",
+    "occupancy_detection_0011576",
+    "occupancy_detection_0011704",
+    "occupancy_detection_0013240",
+    "occupancy_detection_0013752",
+    "occupancy_detection_0014264"
+  ],
+  "training_record_limit": null,
+  "training_records": 24,
+  "training_seconds": 26.30414451798424,
+  "training_source": {
+    "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+  }
+}

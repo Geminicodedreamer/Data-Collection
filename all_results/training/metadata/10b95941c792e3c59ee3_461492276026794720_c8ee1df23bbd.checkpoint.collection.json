@@ -1,0 +1,316 @@
+{
+  "capabilities": {
+    "budget_dependent": true,
+    "implementation_label": "reference-core direct-observation port",
+    "native_rounds": false,
+    "requires_training": true,
+    "supports_anytime": false,
+    "supports_external_observations": false,
+    "supports_heterogeneous_costs": false
+  },
+  "checkpoint_hash": "a81116c9f34f2b7edbc3b7191343fdd6d1eb8cb58356d6e26dbcb8409044e264",
+  "config": {
+    "depth": 12,
+    "flow_steps": 10,
+    "head_dim": 32,
+    "heads": 8,
+    "learning_rate": 0.0002,
+    "patch_size": [
+      3,
+      3
+    ],
+    "placement_epochs": 20,
+    "placement_lr": 0.0002,
+    "pretrain_epochs": 20,
+    "rate": 0.3,
+    "repulsion": 0,
+    "seed": 724165344,
+    "tiles_per_record": 2,
+    "training_record_ids": {
+      "metro_traffic": [
+        "metro_traffic_metro_traffic_0001512",
+        "metro_traffic_metro_traffic_0032256",
+        "metro_traffic_metro_traffic_0034440",
+        "metro_traffic_metro_traffic_0006216",
+        "metro_traffic_metro_traffic_0035784",
+        "metro_traffic_metro_traffic_0011088",
+        "metro_traffic_metro_traffic_0026712",
+        "metro_traffic_metro_traffic_0024360",
+        "metro_traffic_metro_traffic_0025872",
+        "metro_traffic_metro_traffic_0015120",
+        "metro_traffic_metro_traffic_0032928",
+        "metro_traffic_metro_traffic_0026040",
+        "metro_traffic_metro_traffic_0013104",
+        "metro_traffic_metro_traffic_0004200",
+        "metro_traffic_metro_traffic_0010584",
+        "metro_traffic_metro_traffic_0011256",
+        "metro_traffic_metro_traffic_0035280",
+        "metro_traffic_metro_traffic_0011424",
+        "metro_traffic_metro_traffic_0003192",
+        "metro_traffic_metro_traffic_0011592",
+        "metro_traffic_metro_traffic_0029400",
+        "metro_traffic_metro_traffic_0014280",
+        "metro_traffic_metro_traffic_0030408",
+        "metro_traffic_metro_traffic_0033768"
+      ]
+    },
+    "width": 374
+  },
+  "data_hash": "4e27539ca2c29f87b19a7533053bfad4a7a6e966a513ca7307bc983b79966a78",
+  "dataset": "metro_traffic",
+  "fidelity": "baselines/physense/FIDELITY.md",
+  "field_visits": 1920,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 1.6776404504974682,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 1,
+      "loss": 1.6689700484275818,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 2,
+      "loss": 1.583825013289849,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 3,
+      "loss": 1.4504952107866604,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 4,
+      "loss": 1.3896821091572444,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 5,
+      "loss": 1.172885121156772,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 6,
+      "loss": 1.094692312180996,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 7,
+      "loss": 0.9061883675555388,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 8,
+      "loss": 0.8732638731598854,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 9,
+      "loss": 0.889855562398831,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 10,
+      "loss": 0.7892539290090402,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 11,
+      "loss": 0.8127248231321573,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 12,
+      "loss": 0.6816469555099806,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 13,
+      "loss": 0.6746023241430521,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 14,
+      "loss": 0.6429981676240762,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 15,
+      "loss": 0.6581238592043519,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 16,
+      "loss": 0.6433376905818781,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 17,
+      "loss": 0.6596924395610889,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 18,
+      "loss": 0.6208603978157043,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 19,
+      "loss": 0.6531771680650612,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 0,
+      "loss": 0.6672696980337302,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 1,
+      "loss": 0.7145153104017178,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 2,
+      "loss": 0.6340362423410019,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 3,
+      "loss": 0.6756587661802769,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 4,
+      "loss": 0.6553102191537619,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 5,
+      "loss": 0.6735705565661192,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 6,
+      "loss": 0.6382412904252609,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 7,
+      "loss": 0.657753796937565,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 8,
+      "loss": 0.7163438908755779,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 9,
+      "loss": 0.7003319865713517,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 10,
+      "loss": 0.626248742453754,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 11,
+      "loss": 0.7120013128345212,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 12,
+      "loss": 0.6887499112635851,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 13,
+      "loss": 0.6597460204114517,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 14,
+      "loss": 0.7425534172604481,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 15,
+      "loss": 0.6632659351453185,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 16,
+      "loss": 0.6616216916590929,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 17,
+      "loss": 0.6840248067552844,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 18,
+      "loss": 0.607393233726422,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 19,
+      "loss": 0.7307924640675386,
+      "stage": "projected_flow_matching_placement"
+    }
+  ],
+  "layout": {
+    "dataset": "metro_traffic",
+    "features": 1,
+    "geometry": "normalized_local_index_lattice",
+    "grid_shape": [
+      32,
+      8
+    ],
+    "grouped": false,
+    "observation_unit": "one channel reading at one timestamp"
+  },
+  "method": "physense",
+  "normalization_hash": "e05757eed900c04ae63258bf0852d2eacc8083dc8d7213ce4332ed1900f70770",
+  "split": "train",
+  "training_environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "training_field_limit": 48,
+  "training_fields_provided": 48,
+  "training_population_records": 24,
+  "training_record_ids": [
+    "metro_traffic_metro_traffic_0001512",
+    "metro_traffic_metro_traffic_0003192",
+    "metro_traffic_metro_traffic_0004200",
+    "metro_traffic_metro_traffic_0006216",
+    "metro_traffic_metro_traffic_0010584",
+    "metro_traffic_metro_traffic_0011088",
+    "metro_traffic_metro_traffic_0011256",
+    "metro_traffic_metro_traffic_0011424",
+    "metro_traffic_metro_traffic_0011592",
+    "metro_traffic_metro_traffic_0013104",
+    "metro_traffic_metro_traffic_0014280",
+    "metro_traffic_metro_traffic_0015120",
+    "metro_traffic_metro_traffic_0024360",
+    "metro_traffic_metro_traffic_0025872",
+    "metro_traffic_metro_traffic_0026040",
+    "metro_traffic_metro_traffic_0026712",
+    "metro_traffic_metro_traffic_0029400",
+    "metro_traffic_metro_traffic_0030408",
+    "metro_traffic_metro_traffic_0032256",
+    "metro_traffic_metro_traffic_0032928",
+    "metro_traffic_metro_traffic_0033768",
+    "metro_traffic_metro_traffic_0034440",
+    "metro_traffic_metro_traffic_0035280",
+    "metro_traffic_metro_traffic_0035784"
+  ],
+  "training_record_limit": null,
+  "training_records": 24,
+  "training_seconds": 108.75734929001192,
+  "training_source": {
+    "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+  }
+}

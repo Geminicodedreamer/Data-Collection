@@ -1,0 +1,152 @@
+{
+  "capabilities": {
+    "budget_dependent": true,
+    "implementation_label": "reference-core direct-observation port",
+    "native_rounds": true,
+    "requires_training": true,
+    "supports_anytime": false,
+    "supports_external_observations": false,
+    "supports_heterogeneous_costs": false
+  },
+  "checkpoint_hash": "6ba9946121cf01182cbeb8d0b71f2a01e80f233ccbbf4a2286eae8617f897eae",
+  "config": {
+    "epochs": 8,
+    "group_fraction": 0.3,
+    "learning_rate": 0.0002,
+    "logit_learning_rate": 0.002,
+    "prior_fraction": 0.3,
+    "rate": 0.3,
+    "seed": 2059978719,
+    "temperature": 2,
+    "tiles_per_record": 2,
+    "training_record_ids": {
+      "metro_traffic": [
+        "metro_traffic_metro_traffic_0001512",
+        "metro_traffic_metro_traffic_0032256",
+        "metro_traffic_metro_traffic_0034440",
+        "metro_traffic_metro_traffic_0006216",
+        "metro_traffic_metro_traffic_0035784",
+        "metro_traffic_metro_traffic_0011088",
+        "metro_traffic_metro_traffic_0026712",
+        "metro_traffic_metro_traffic_0024360",
+        "metro_traffic_metro_traffic_0025872",
+        "metro_traffic_metro_traffic_0015120",
+        "metro_traffic_metro_traffic_0032928",
+        "metro_traffic_metro_traffic_0026040",
+        "metro_traffic_metro_traffic_0013104",
+        "metro_traffic_metro_traffic_0004200",
+        "metro_traffic_metro_traffic_0010584",
+        "metro_traffic_metro_traffic_0011256",
+        "metro_traffic_metro_traffic_0035280",
+        "metro_traffic_metro_traffic_0011424",
+        "metro_traffic_metro_traffic_0003192",
+        "metro_traffic_metro_traffic_0011592",
+        "metro_traffic_metro_traffic_0029400",
+        "metro_traffic_metro_traffic_0014280",
+        "metro_traffic_metro_traffic_0030408",
+        "metro_traffic_metro_traffic_0033768"
+      ]
+    },
+    "weight_disc": 5e-06,
+    "weight_disc_features": 1e-07,
+    "weight_mse": 1,
+    "width": 64
+  },
+  "data_hash": "4e27539ca2c29f87b19a7533053bfad4a7a6e966a513ca7307bc983b79966a78",
+  "dataset": "metro_traffic",
+  "fidelity": "baselines/pga_dps/FIDELITY.md",
+  "field_visits": 384,
+  "history": [
+    {
+      "discriminator": 0.6793747084836165,
+      "epoch": 0,
+      "reconstruction": 0.6456772862002254
+    },
+    {
+      "discriminator": 0.5439331382513046,
+      "epoch": 1,
+      "reconstruction": 0.617651485837996
+    },
+    {
+      "discriminator": 0.3496852054571112,
+      "epoch": 2,
+      "reconstruction": 0.5735470121726394
+    },
+    {
+      "discriminator": 0.28033826826140285,
+      "epoch": 3,
+      "reconstruction": 0.5349172980835041
+    },
+    {
+      "discriminator": 0.32324071709687513,
+      "epoch": 4,
+      "reconstruction": 0.48402030812576413
+    },
+    {
+      "discriminator": 0.4410730029145877,
+      "epoch": 5,
+      "reconstruction": 0.42969403012345236
+    },
+    {
+      "discriminator": 0.45288285954544943,
+      "epoch": 6,
+      "reconstruction": 0.39931182749569416
+    },
+    {
+      "discriminator": 0.5042184954509139,
+      "epoch": 7,
+      "reconstruction": 0.3558036806061864
+    }
+  ],
+  "layout": {
+    "dataset": "metro_traffic",
+    "features": 1,
+    "geometry": "normalized_local_index_lattice",
+    "grid_shape": [
+      32,
+      8
+    ],
+    "grouped": false,
+    "observation_unit": "one channel reading at one timestamp"
+  },
+  "method": "pga_dps",
+  "normalization_hash": "e05757eed900c04ae63258bf0852d2eacc8083dc8d7213ce4332ed1900f70770",
+  "split": "train",
+  "training_environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "training_field_limit": 48,
+  "training_fields_provided": 48,
+  "training_population_records": 24,
+  "training_record_ids": [
+    "metro_traffic_metro_traffic_0001512",
+    "metro_traffic_metro_traffic_0003192",
+    "metro_traffic_metro_traffic_0004200",
+    "metro_traffic_metro_traffic_0006216",
+    "metro_traffic_metro_traffic_0010584",
+    "metro_traffic_metro_traffic_0011088",
+    "metro_traffic_metro_traffic_0011256",
+    "metro_traffic_metro_traffic_0011424",
+    "metro_traffic_metro_traffic_0011592",
+    "metro_traffic_metro_traffic_0013104",
+    "metro_traffic_metro_traffic_0014280",
+    "metro_traffic_metro_traffic_0015120",
+    "metro_traffic_metro_traffic_0024360",
+    "metro_traffic_metro_traffic_0025872",
+    "metro_traffic_metro_traffic_0026040",
+    "metro_traffic_metro_traffic_0026712",
+    "metro_traffic_metro_traffic_0029400",
+    "metro_traffic_metro_traffic_0030408",
+    "metro_traffic_metro_traffic_0032256",
+    "metro_traffic_metro_traffic_0032928",
+    "metro_traffic_metro_traffic_0033768",
+    "metro_traffic_metro_traffic_0034440",
+    "metro_traffic_metro_traffic_0035280",
+    "metro_traffic_metro_traffic_0035784"
+  ],
+  "training_record_limit": null,
+  "training_records": 24,
+  "training_seconds": 25.978021073009586,
+  "training_source": {
+    "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+  }
+}

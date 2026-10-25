@@ -1,0 +1,316 @@
+{
+  "capabilities": {
+    "budget_dependent": true,
+    "implementation_label": "reference-core direct-observation port",
+    "native_rounds": false,
+    "requires_training": true,
+    "supports_anytime": false,
+    "supports_external_observations": false,
+    "supports_heterogeneous_costs": false
+  },
+  "checkpoint_hash": "5663e609f793001f2a1065db9bf3cb6db9704ed0492fa3a91289a75528f6efc9",
+  "config": {
+    "depth": 12,
+    "flow_steps": 10,
+    "head_dim": 32,
+    "heads": 8,
+    "learning_rate": 0.0002,
+    "patch_size": [
+      3,
+      3
+    ],
+    "placement_epochs": 20,
+    "placement_lr": 0.0002,
+    "pretrain_epochs": 20,
+    "rate": 0.2,
+    "repulsion": 0,
+    "seed": 2770295,
+    "tiles_per_record": 2,
+    "training_record_ids": {
+      "occupancy_detection": [
+        "occupancy_detection_0011064",
+        "occupancy_detection_0013240",
+        "occupancy_detection_0004585",
+        "occupancy_detection_0000128",
+        "occupancy_detection_0009065",
+        "occupancy_detection_0011704",
+        "occupancy_detection_0000896",
+        "occupancy_detection_0008169",
+        "occupancy_detection_0014264",
+        "occupancy_detection_0010601",
+        "occupancy_detection_0002304",
+        "occupancy_detection_0003689",
+        "occupancy_detection_0005993",
+        "occupancy_detection_0011320",
+        "occupancy_detection_0013752",
+        "occupancy_detection_0005097",
+        "occupancy_detection_0000384",
+        "occupancy_detection_0009321",
+        "occupancy_detection_0011576",
+        "occupancy_detection_0001664",
+        "occupancy_detection_0008297",
+        "occupancy_detection_0010729",
+        "occupancy_detection_0002432",
+        "occupancy_detection_0004457"
+      ]
+    },
+    "width": 374
+  },
+  "data_hash": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+  "dataset": "occupancy_detection",
+  "fidelity": "baselines/physense/FIDELITY.md",
+  "field_visits": 1920,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 1.6706676334142685,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 1,
+      "loss": 1.6086827504138153,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 2,
+      "loss": 1.3701638927062352,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 3,
+      "loss": 1.2104038620988529,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 4,
+      "loss": 1.1185148221751053,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 5,
+      "loss": 0.9120319789896408,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 6,
+      "loss": 0.8482268992811441,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 7,
+      "loss": 0.7428515292704105,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 8,
+      "loss": 0.7152725420892239,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 9,
+      "loss": 0.6082774388293425,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 10,
+      "loss": 0.5733353681862354,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 11,
+      "loss": 0.5288638242830833,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 12,
+      "loss": 0.4795870464295149,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 13,
+      "loss": 0.4512428731347124,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 14,
+      "loss": 0.40936913775901,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 15,
+      "loss": 0.38003387736777466,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 16,
+      "loss": 0.3650446725077927,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 17,
+      "loss": 0.3263630187138915,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 18,
+      "loss": 0.3095264568304022,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 19,
+      "loss": 0.2860269166218738,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 0,
+      "loss": 0.7364702594156066,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 1,
+      "loss": 0.7018105611205101,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 2,
+      "loss": 0.6194211523979902,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 3,
+      "loss": 0.691317641797165,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 4,
+      "loss": 0.7072624557962021,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 5,
+      "loss": 0.6829746871565779,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 6,
+      "loss": 0.7026360919699073,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 7,
+      "loss": 0.6921808701008558,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 8,
+      "loss": 0.7188700418919325,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 9,
+      "loss": 0.6505522762114803,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 10,
+      "loss": 0.725409417723616,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 11,
+      "loss": 0.6651827491198977,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 12,
+      "loss": 0.6865208627035221,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 13,
+      "loss": 0.6384778845434388,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 14,
+      "loss": 0.7087745713070035,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 15,
+      "loss": 0.6869155736640096,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 16,
+      "loss": 0.6857545394450426,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 17,
+      "loss": 0.6715836667766174,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 18,
+      "loss": 0.6567120598629117,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 19,
+      "loss": 0.6915649470562736,
+      "stage": "projected_flow_matching_placement"
+    }
+  ],
+  "layout": {
+    "dataset": "occupancy_detection",
+    "features": 1,
+    "geometry": "normalized_local_index_lattice",
+    "grid_shape": [
+      32,
+      8
+    ],
+    "grouped": false,
+    "observation_unit": "one channel reading at one timestamp"
+  },
+  "method": "physense",
+  "normalization_hash": "67bfd4728235e9424a6d026a9fc18ddc2f969fc17b38aa4be721df214d2a9f54",
+  "split": "train",
+  "training_environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "training_field_limit": 48,
+  "training_fields_provided": 48,
+  "training_population_records": 24,
+  "training_record_ids": [
+    "occupancy_detection_0000128",
+    "occupancy_detection_0000384",
+    "occupancy_detection_0000896",
+    "occupancy_detection_0001664",
+    "occupancy_detection_0002304",
+    "occupancy_detection_0002432",
+    "occupancy_detection_0003689",
+    "occupancy_detection_0004457",
+    "occupancy_detection_0004585",
+    "occupancy_detection_0005097",
+    "occupancy_detection_0005993",
+    "occupancy_detection_0008169",
+    "occupancy_detection_0008297",
+    "occupancy_detection_0009065",
+    "occupancy_detection_0009321",
+    "occupancy_detection_0010601",
+    "occupancy_detection_0010729",
+    "occupancy_detection_0011064",
+    "occupancy_detection_0011320",
+    "occupancy_detection_0011576",
+    "occupancy_detection_0011704",
+    "occupancy_detection_0013240",
+    "occupancy_detection_0013752",
+    "occupancy_detection_0014264"
+  ],
+  "training_record_limit": null,
+  "training_records": 24,
+  "training_seconds": 108.93104833699181,
+  "training_source": {
+    "code_hash": "ba5f9744383340916f22030f8a714af94ac848b417d5ab745155f982eb9cc7cc",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+  }
+}

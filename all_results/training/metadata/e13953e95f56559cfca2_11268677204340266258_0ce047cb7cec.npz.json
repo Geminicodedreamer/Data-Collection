@@ -1,0 +1,406 @@
+{
+  "acquisition_targets": "actual train-only before/after group loss, current decoder",
+  "checkpoint_hash": "55c6101c01b51ccaf4f1f59b9cf7896c55a3b942004e23b141ead4c65f9341fc",
+  "cuda_peak_allocated_bytes": 21301760,
+  "data_hash": "53c4192d3e32b6a0531228fb6e42a7a977fe868b18110559e061bcc6ac0647d6",
+  "dataset": "tetouan_power",
+  "deterministic_training": false,
+  "features": [
+    "row",
+    "column",
+    "channel",
+    "observed",
+    "paid_value",
+    "prior_mean",
+    "prior_std",
+    "fine_residual",
+    "coarse_residual",
+    "global_residual",
+    "fine_coverage",
+    "coarse_coverage",
+    "global_coverage",
+    "unit_price",
+    "budget_remaining",
+    "unit_payload_fraction"
+  ],
+  "fit_split": "train",
+  "format_version": "jar-v1",
+  "history_records": 24,
+  "model_kind": "joint",
+  "network_seed": 695359427,
+  "neural_record_ids": [
+    "tetouan_power_tetouan_power_0000000",
+    "tetouan_power_tetouan_power_0001008",
+    "tetouan_power_tetouan_power_0002448",
+    "tetouan_power_tetouan_power_0003168",
+    "tetouan_power_tetouan_power_0004896",
+    "tetouan_power_tetouan_power_0006336",
+    "tetouan_power_tetouan_power_0006624",
+    "tetouan_power_tetouan_power_0009648",
+    "tetouan_power_tetouan_power_0014256",
+    "tetouan_power_tetouan_power_0014400",
+    "tetouan_power_tetouan_power_0015840",
+    "tetouan_power_tetouan_power_0020592",
+    "tetouan_power_tetouan_power_0020880",
+    "tetouan_power_tetouan_power_0023040",
+    "tetouan_power_tetouan_power_0025056",
+    "tetouan_power_tetouan_power_0025920",
+    "tetouan_power_tetouan_power_0027936",
+    "tetouan_power_tetouan_power_0029232",
+    "tetouan_power_tetouan_power_0030528",
+    "tetouan_power_tetouan_power_0031392",
+    "tetouan_power_tetouan_power_0033264",
+    "tetouan_power_tetouan_power_0033552",
+    "tetouan_power_tetouan_power_0033984",
+    "tetouan_power_tetouan_power_0035568"
+  ],
+  "normalization_hash": "30e74907ad05ddf2d473acf43e8557b5d779471ff170e9c29e823e17313ec87a",
+  "rank": 8,
+  "record_ids": [
+    "tetouan_power_tetouan_power_0000000",
+    "tetouan_power_tetouan_power_0001008",
+    "tetouan_power_tetouan_power_0002448",
+    "tetouan_power_tetouan_power_0003168",
+    "tetouan_power_tetouan_power_0004896",
+    "tetouan_power_tetouan_power_0006336",
+    "tetouan_power_tetouan_power_0006624",
+    "tetouan_power_tetouan_power_0009648",
+    "tetouan_power_tetouan_power_0014256",
+    "tetouan_power_tetouan_power_0014400",
+    "tetouan_power_tetouan_power_0015840",
+    "tetouan_power_tetouan_power_0020592",
+    "tetouan_power_tetouan_power_0020880",
+    "tetouan_power_tetouan_power_0023040",
+    "tetouan_power_tetouan_power_0025056",
+    "tetouan_power_tetouan_power_0025920",
+    "tetouan_power_tetouan_power_0027936",
+    "tetouan_power_tetouan_power_0029232",
+    "tetouan_power_tetouan_power_0030528",
+    "tetouan_power_tetouan_power_0031392",
+    "tetouan_power_tetouan_power_0033264",
+    "tetouan_power_tetouan_power_0033552",
+    "tetouan_power_tetouan_power_0033984",
+    "tetouan_power_tetouan_power_0035568"
+  ],
+  "source_index_hash": "211522eeb90f5b9a294378a2e01dd640dc9b2b182cef11a989412e5007b23858",
+  "torch_cuda_version": "12.4",
+  "torch_device": "cuda:0",
+  "training_config": {
+    "actions_per_state": 4,
+    "episodes_per_epoch": 64,
+    "epochs": 40,
+    "hidden": 64,
+    "history_fraction": 1.0,
+    "image_bins": 16,
+    "impact_weight": 1.0,
+    "kind": "joint",
+    "learning_rate": 0.001,
+    "loss": "nmae",
+    "max_history_records": 24,
+    "max_train_units": 256,
+    "minimum_noise": 0.05,
+    "on_policy_steps": 3,
+    "rank": 8,
+    "time_bins": 64,
+    "tolerance": 1.0,
+    "torch_threads": 1,
+    "training_cost_model": "independent",
+    "training_cost_ratio": 4.0,
+    "training_groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    }
+  },
+  "training_environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "training_history": [
+    {
+      "epoch": 0,
+      "impact_loss": 2.091627107034583,
+      "loss": 2.2234744055458577,
+      "reconstruction_loss": 0.07013715733410208,
+      "states": 64
+    },
+    {
+      "epoch": 1,
+      "impact_loss": 0.4196590823776205,
+      "loss": 0.4759818502352573,
+      "reconstruction_loss": 0.028915389941175818,
+      "states": 64
+    },
+    {
+      "epoch": 2,
+      "impact_loss": 0.6284809406133718,
+      "loss": 0.6523146330437157,
+      "reconstruction_loss": 0.013029867080149415,
+      "states": 64
+    },
+    {
+      "epoch": 3,
+      "impact_loss": 0.5328296824882273,
+      "loss": 0.5227676606737077,
+      "reconstruction_loss": -0.0038445738373411587,
+      "states": 64
+    },
+    {
+      "epoch": 4,
+      "impact_loss": 0.833858537611377,
+      "loss": 0.7995191184309078,
+      "reconstruction_loss": -0.015396625298023991,
+      "states": 64
+    },
+    {
+      "epoch": 5,
+      "impact_loss": 0.3838736852994771,
+      "loss": 0.34873072360642254,
+      "reconstruction_loss": -0.016827081504743546,
+      "states": 64
+    },
+    {
+      "epoch": 6,
+      "impact_loss": 0.6684791317093186,
+      "loss": 0.6863579883647617,
+      "reconstruction_loss": 0.010060439338531069,
+      "states": 64
+    },
+    {
+      "epoch": 7,
+      "impact_loss": 0.725481889960065,
+      "loss": 0.7045499368105084,
+      "reconstruction_loss": -0.010434994197566994,
+      "states": 64
+    },
+    {
+      "epoch": 8,
+      "impact_loss": 0.38147251838381635,
+      "loss": 0.33394726978440303,
+      "reconstruction_loss": -0.023526789736934006,
+      "states": 64
+    },
+    {
+      "epoch": 9,
+      "impact_loss": 0.654698681741138,
+      "loss": 0.6242405412049266,
+      "reconstruction_loss": -0.01361198213407988,
+      "states": 64
+    },
+    {
+      "epoch": 10,
+      "impact_loss": 0.8893395451523247,
+      "loss": 0.8577161237626569,
+      "reconstruction_loss": -0.013589181755378377,
+      "states": 64
+    },
+    {
+      "epoch": 11,
+      "impact_loss": 0.46327018678130116,
+      "loss": 0.4399994151535793,
+      "reconstruction_loss": -0.010562014598690439,
+      "states": 64
+    },
+    {
+      "epoch": 12,
+      "impact_loss": 1.9775076994264964,
+      "loss": 1.9850530314870412,
+      "reconstruction_loss": 0.007354550383752212,
+      "states": 64
+    },
+    {
+      "epoch": 13,
+      "impact_loss": 0.672161445429083,
+      "loss": 0.6538895088888239,
+      "reconstruction_loss": -0.007874733976677817,
+      "states": 64
+    },
+    {
+      "epoch": 14,
+      "impact_loss": 0.3258168105458026,
+      "loss": 0.27998541688430123,
+      "reconstruction_loss": -0.022707823367113633,
+      "states": 64
+    },
+    {
+      "epoch": 15,
+      "impact_loss": 0.402046568604419,
+      "loss": 0.34152619104861515,
+      "reconstruction_loss": -0.029878749003273697,
+      "states": 64
+    },
+    {
+      "epoch": 16,
+      "impact_loss": 1.0460088434338104,
+      "loss": 1.0170665220357478,
+      "reconstruction_loss": -0.013417110742352634,
+      "states": 64
+    },
+    {
+      "epoch": 17,
+      "impact_loss": 1.5644945032036048,
+      "loss": 1.5552606545534218,
+      "reconstruction_loss": -0.0020786336335731903,
+      "states": 64
+    },
+    {
+      "epoch": 18,
+      "impact_loss": 1.2371738621077384,
+      "loss": 1.2545184171467554,
+      "reconstruction_loss": 0.006317196206509834,
+      "states": 64
+    },
+    {
+      "epoch": 19,
+      "impact_loss": 0.24763744985102676,
+      "loss": 0.17902527464320883,
+      "reconstruction_loss": -0.03410773885298113,
+      "states": 64
+    },
+    {
+      "epoch": 20,
+      "impact_loss": 0.8049567048874451,
+      "loss": 0.7714123411569744,
+      "reconstruction_loss": -0.015541897759248968,
+      "states": 64
+    },
+    {
+      "epoch": 21,
+      "impact_loss": 0.718622038999456,
+      "loss": 0.680275426740991,
+      "reconstruction_loss": -0.017615301163459662,
+      "states": 64
+    },
+    {
+      "epoch": 22,
+      "impact_loss": 0.674747845492675,
+      "loss": 0.6327710085024592,
+      "reconstruction_loss": -0.0197162354846796,
+      "states": 64
+    },
+    {
+      "epoch": 23,
+      "impact_loss": 0.8513876047472877,
+      "loss": 0.8287306978309061,
+      "reconstruction_loss": -0.008059366580710048,
+      "states": 64
+    },
+    {
+      "epoch": 24,
+      "impact_loss": 0.6310285601757641,
+      "loss": 0.5890069199085701,
+      "reconstruction_loss": -0.02040423021753668,
+      "states": 64
+    },
+    {
+      "epoch": 25,
+      "impact_loss": 0.2751860406133346,
+      "loss": 0.18164689594414085,
+      "reconstruction_loss": -0.046238764762165374,
+      "states": 64
+    },
+    {
+      "epoch": 26,
+      "impact_loss": 0.8645862607081654,
+      "loss": 0.8425149590621004,
+      "reconstruction_loss": -0.009466079544836248,
+      "states": 64
+    },
+    {
+      "epoch": 27,
+      "impact_loss": 0.4502968710148707,
+      "loss": 0.3982118095154874,
+      "reconstruction_loss": -0.025287283359830326,
+      "states": 64
+    },
+    {
+      "epoch": 28,
+      "impact_loss": 0.4895344683609437,
+      "loss": 0.4522187468173797,
+      "reconstruction_loss": -0.017969619799714565,
+      "states": 64
+    },
+    {
+      "epoch": 29,
+      "impact_loss": 0.5019269964941486,
+      "loss": 0.4435433260514401,
+      "reconstruction_loss": -0.028876225051135407,
+      "states": 64
+    },
+    {
+      "epoch": 30,
+      "impact_loss": 0.5518979470798513,
+      "loss": 0.5152594059909461,
+      "reconstruction_loss": -0.017236734802281717,
+      "states": 64
+    },
+    {
+      "epoch": 31,
+      "impact_loss": 1.3813748500251677,
+      "loss": 1.3407909650268266,
+      "reconstruction_loss": -0.017069527129933704,
+      "states": 64
+    },
+    {
+      "epoch": 32,
+      "impact_loss": 0.7901364997887868,
+      "loss": 0.7492379227478523,
+      "reconstruction_loss": -0.019891322366675013,
+      "states": 64
+    },
+    {
+      "epoch": 33,
+      "impact_loss": 1.5085811414464843,
+      "loss": 1.4663383143779356,
+      "reconstruction_loss": -0.018418212629057962,
+      "states": 64
+    },
+    {
+      "epoch": 34,
+      "impact_loss": 0.6863382953270047,
+      "loss": 0.6618232325999998,
+      "reconstruction_loss": -0.011304389549309235,
+      "states": 64
+    },
+    {
+      "epoch": 35,
+      "impact_loss": 0.9511755034982343,
+      "loss": 0.9440189788219868,
+      "reconstruction_loss": -0.0036817646432609763,
+      "states": 64
+    },
+    {
+      "epoch": 36,
+      "impact_loss": 0.8697749945167743,
+      "loss": 0.8658609174890444,
+      "reconstruction_loss": -0.002028889924986288,
+      "states": 64
+    },
+    {
+      "epoch": 37,
+      "impact_loss": 0.30103841222444316,
+      "loss": 0.23807107284665108,
+      "reconstruction_loss": -0.030848674245135044,
+      "states": 64
+    },
+    {
+      "epoch": 38,
+      "impact_loss": 1.1783824312533397,
+      "loss": 1.1605230634158943,
+      "reconstruction_loss": -0.0061798782780897454,
+      "states": 64
+    },
+    {
+      "epoch": 39,
+      "impact_loss": 0.6905143831882015,
+      "loss": 0.6419452760892455,
+      "reconstruction_loss": -0.022884015254021506,
+      "states": 64
+    }
+  ],
+  "training_seconds": 110.03419733300689,
+  "training_source": {
+    "code_hash": "4e39c09394f6a70dc3fc1cd6cb2d7929fee1c6ddea05ed75b3da0d32237eeaf0",
+    "source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f"
+  },
+  "training_subsampling": "whole units; native values",
+  "uncertainty": "learned Gaussian planning approximation; not a confidence bound"
+}

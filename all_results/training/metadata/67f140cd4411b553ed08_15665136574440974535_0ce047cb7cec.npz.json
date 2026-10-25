@@ -1,0 +1,406 @@
+{
+  "acquisition_targets": "actual train-only before/after group loss, current decoder",
+  "checkpoint_hash": "1d4f0fc158471c0dc09320f6ab22d9a79771f6933eba714b2aeafdb9c95b61a1",
+  "cuda_peak_allocated_bytes": 21301760,
+  "data_hash": "d41bedc738be2bf522e8d3698b9563d39a59edd54d13c1a16901eacd9022e55d",
+  "dataset": "seoul_bike",
+  "deterministic_training": false,
+  "features": [
+    "row",
+    "column",
+    "channel",
+    "observed",
+    "paid_value",
+    "prior_mean",
+    "prior_std",
+    "fine_residual",
+    "coarse_residual",
+    "global_residual",
+    "fine_coverage",
+    "coarse_coverage",
+    "global_coverage",
+    "unit_price",
+    "budget_remaining",
+    "unit_payload_fraction"
+  ],
+  "fit_split": "train",
+  "format_version": "jar-v1",
+  "history_records": 24,
+  "model_kind": "joint",
+  "network_seed": 1079456817,
+  "neural_record_ids": [
+    "seoul_bike_0000000",
+    "seoul_bike_0000168",
+    "seoul_bike_0000504",
+    "seoul_bike_0000672",
+    "seoul_bike_0000840",
+    "seoul_bike_0001008",
+    "seoul_bike_0001344",
+    "seoul_bike_0001512",
+    "seoul_bike_0001848",
+    "seoul_bike_0002016",
+    "seoul_bike_0002184",
+    "seoul_bike_0002352",
+    "seoul_bike_0002520",
+    "seoul_bike_0002688",
+    "seoul_bike_0002856",
+    "seoul_bike_0003024",
+    "seoul_bike_0003192",
+    "seoul_bike_0003360",
+    "seoul_bike_0003528",
+    "seoul_bike_0003696",
+    "seoul_bike_0003864",
+    "seoul_bike_0004032",
+    "seoul_bike_0004368",
+    "seoul_bike_0004536"
+  ],
+  "normalization_hash": "b2253659142a1644cf874c6650fcaabbcd417cff8abe1a328dea9566083f8b92",
+  "rank": 8,
+  "record_ids": [
+    "seoul_bike_0000000",
+    "seoul_bike_0000168",
+    "seoul_bike_0000504",
+    "seoul_bike_0000672",
+    "seoul_bike_0000840",
+    "seoul_bike_0001008",
+    "seoul_bike_0001344",
+    "seoul_bike_0001512",
+    "seoul_bike_0001848",
+    "seoul_bike_0002016",
+    "seoul_bike_0002184",
+    "seoul_bike_0002352",
+    "seoul_bike_0002520",
+    "seoul_bike_0002688",
+    "seoul_bike_0002856",
+    "seoul_bike_0003024",
+    "seoul_bike_0003192",
+    "seoul_bike_0003360",
+    "seoul_bike_0003528",
+    "seoul_bike_0003696",
+    "seoul_bike_0003864",
+    "seoul_bike_0004032",
+    "seoul_bike_0004368",
+    "seoul_bike_0004536"
+  ],
+  "source_index_hash": "585012695d7b4e2635468a5613c2be8ce53b4a78ec35453ab467cf0ed8f18765",
+  "torch_cuda_version": "12.4",
+  "torch_device": "cuda:0",
+  "training_config": {
+    "actions_per_state": 4,
+    "episodes_per_epoch": 64,
+    "epochs": 40,
+    "hidden": 64,
+    "history_fraction": 1.0,
+    "image_bins": 16,
+    "impact_weight": 1.0,
+    "kind": "joint",
+    "learning_rate": 0.001,
+    "loss": "nmae",
+    "max_history_records": 24,
+    "max_train_units": 256,
+    "minimum_noise": 0.05,
+    "on_policy_steps": 3,
+    "rank": 8,
+    "time_bins": 64,
+    "tolerance": 1.0,
+    "torch_threads": 1,
+    "training_cost_model": "independent",
+    "training_cost_ratio": 4.0,
+    "training_groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    }
+  },
+  "training_environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "training_history": [
+    {
+      "epoch": 0,
+      "impact_loss": 0.999427612288855,
+      "loss": 1.5722878489177674,
+      "reconstruction_loss": 0.28655911807436496,
+      "states": 64
+    },
+    {
+      "epoch": 1,
+      "impact_loss": 1.4510223171091639,
+      "loss": 2.0022571100853384,
+      "reconstruction_loss": 0.2781639760360122,
+      "states": 64
+    },
+    {
+      "epoch": 2,
+      "impact_loss": 0.6370137002377305,
+      "loss": 1.1373098231852055,
+      "reconstruction_loss": 0.2503865594044328,
+      "states": 64
+    },
+    {
+      "epoch": 3,
+      "impact_loss": 0.6796258220274467,
+      "loss": 1.2109500095248222,
+      "reconstruction_loss": 0.26586550776846707,
+      "states": 64
+    },
+    {
+      "epoch": 4,
+      "impact_loss": 0.7565588589932304,
+      "loss": 1.2631231157574803,
+      "reconstruction_loss": 0.25422120408620685,
+      "states": 64
+    },
+    {
+      "epoch": 5,
+      "impact_loss": 0.6202487058471888,
+      "loss": 1.0771888189483434,
+      "reconstruction_loss": 0.22906513267662376,
+      "states": 64
+    },
+    {
+      "epoch": 6,
+      "impact_loss": 0.5830155595904216,
+      "loss": 1.0450964357005432,
+      "reconstruction_loss": 0.23202878941083327,
+      "states": 64
+    },
+    {
+      "epoch": 7,
+      "impact_loss": 0.6723858356417622,
+      "loss": 1.137759955250658,
+      "reconstruction_loss": 0.2338459943421185,
+      "states": 64
+    },
+    {
+      "epoch": 8,
+      "impact_loss": 1.1587569196999539,
+      "loss": 1.666230852715671,
+      "reconstruction_loss": 0.2549475646810606,
+      "states": 64
+    },
+    {
+      "epoch": 9,
+      "impact_loss": 1.0006393646472134,
+      "loss": 1.4892655489966273,
+      "reconstruction_loss": 0.24581940559437498,
+      "states": 64
+    },
+    {
+      "epoch": 10,
+      "impact_loss": 1.5166731298377272,
+      "loss": 2.053903806488961,
+      "reconstruction_loss": 0.2710957342060283,
+      "states": 64
+    },
+    {
+      "epoch": 11,
+      "impact_loss": 0.6203265166841447,
+      "loss": 1.107772879418917,
+      "reconstruction_loss": 0.24449689013999887,
+      "states": 64
+    },
+    {
+      "epoch": 12,
+      "impact_loss": 1.1815209207270527,
+      "loss": 1.6996506629511714,
+      "reconstruction_loss": 0.25981926705571823,
+      "states": 64
+    },
+    {
+      "epoch": 13,
+      "impact_loss": 0.7112058520433493,
+      "loss": 1.1887727801222354,
+      "reconstruction_loss": 0.2395323084492702,
+      "states": 64
+    },
+    {
+      "epoch": 14,
+      "impact_loss": 1.4323377291148063,
+      "loss": 1.9321927062701434,
+      "reconstruction_loss": 0.25250850163865834,
+      "states": 64
+    },
+    {
+      "epoch": 15,
+      "impact_loss": 0.7472875347011723,
+      "loss": 1.2156456215307117,
+      "reconstruction_loss": 0.23602740454953164,
+      "states": 64
+    },
+    {
+      "epoch": 16,
+      "impact_loss": 0.6892301421612501,
+      "loss": 1.2200231824535877,
+      "reconstruction_loss": 0.2657059250632301,
+      "states": 64
+    },
+    {
+      "epoch": 17,
+      "impact_loss": 0.8908410632284358,
+      "loss": 1.3559455394279212,
+      "reconstruction_loss": 0.23329352971632034,
+      "states": 64
+    },
+    {
+      "epoch": 18,
+      "impact_loss": 1.4920845499291318,
+      "loss": 2.0846630572341383,
+      "reconstruction_loss": 0.2987344824941829,
+      "states": 64
+    },
+    {
+      "epoch": 19,
+      "impact_loss": 1.026688562502386,
+      "loss": 1.4855631954269484,
+      "reconstruction_loss": 0.22902743924350943,
+      "states": 64
+    },
+    {
+      "epoch": 20,
+      "impact_loss": 0.9436696531774942,
+      "loss": 1.4450899851508439,
+      "reconstruction_loss": 0.2514358616899699,
+      "states": 64
+    },
+    {
+      "epoch": 21,
+      "impact_loss": 1.1829479000589345,
+      "loss": 1.7048963378183544,
+      "reconstruction_loss": 0.2611823352635838,
+      "states": 64
+    },
+    {
+      "epoch": 22,
+      "impact_loss": 0.7004066072695423,
+      "loss": 1.1956114775966853,
+      "reconstruction_loss": 0.24775109929032624,
+      "states": 64
+    },
+    {
+      "epoch": 23,
+      "impact_loss": 1.6533438504266087,
+      "loss": 2.1550760716199875,
+      "reconstruction_loss": 0.2537914162967354,
+      "states": 64
+    },
+    {
+      "epoch": 24,
+      "impact_loss": 0.7635942079941742,
+      "loss": 1.2572793094441295,
+      "reconstruction_loss": 0.24798812938388437,
+      "states": 64
+    },
+    {
+      "epoch": 25,
+      "impact_loss": 0.942473676695954,
+      "loss": 1.4501344067975879,
+      "reconstruction_loss": 0.254379142774269,
+      "states": 64
+    },
+    {
+      "epoch": 26,
+      "impact_loss": 0.6313279940222856,
+      "loss": 1.107417622464709,
+      "reconstruction_loss": 0.23881191848340677,
+      "states": 64
+    },
+    {
+      "epoch": 27,
+      "impact_loss": 0.5633952107746154,
+      "loss": 1.0461009806022048,
+      "reconstruction_loss": 0.24213161680381745,
+      "states": 64
+    },
+    {
+      "epoch": 28,
+      "impact_loss": 0.30555130146967713,
+      "loss": 0.7367572034709156,
+      "reconstruction_loss": 0.21531390634481795,
+      "states": 64
+    },
+    {
+      "epoch": 29,
+      "impact_loss": 0.5837897328892723,
+      "loss": 1.0490390984341502,
+      "reconstruction_loss": 0.23276502534281462,
+      "states": 64
+    },
+    {
+      "epoch": 30,
+      "impact_loss": 1.0006776169175282,
+      "loss": 1.4602045826613903,
+      "reconstruction_loss": 0.23129721864825115,
+      "states": 64
+    },
+    {
+      "epoch": 31,
+      "impact_loss": 0.5053696851391578,
+      "loss": 0.9732459053630009,
+      "reconstruction_loss": 0.2337626520456979,
+      "states": 64
+    },
+    {
+      "epoch": 32,
+      "impact_loss": 0.7603926869633142,
+      "loss": 1.2092914145905524,
+      "reconstruction_loss": 0.22570111346431077,
+      "states": 64
+    },
+    {
+      "epoch": 33,
+      "impact_loss": 0.8988488053437322,
+      "loss": 1.396008861833252,
+      "reconstruction_loss": 0.24984689184930176,
+      "states": 64
+    },
+    {
+      "epoch": 34,
+      "impact_loss": 1.115455842227675,
+      "loss": 1.6011712176259607,
+      "reconstruction_loss": 0.24407971871551126,
+      "states": 64
+    },
+    {
+      "epoch": 35,
+      "impact_loss": 0.464342521969229,
+      "loss": 0.9149874184513465,
+      "reconstruction_loss": 0.22611844067432685,
+      "states": 64
+    },
+    {
+      "epoch": 36,
+      "impact_loss": 0.8418681161128916,
+      "loss": 1.3467627544887364,
+      "reconstruction_loss": 0.2535756544675678,
+      "states": 64
+    },
+    {
+      "epoch": 37,
+      "impact_loss": 0.6023030215292238,
+      "loss": 1.188574353698641,
+      "reconstruction_loss": 0.2934728731488576,
+      "states": 64
+    },
+    {
+      "epoch": 38,
+      "impact_loss": 0.9667701066064183,
+      "loss": 1.461599885718897,
+      "reconstruction_loss": 0.2484627690864727,
+      "states": 64
+    },
+    {
+      "epoch": 39,
+      "impact_loss": 1.11351158467005,
+      "loss": 1.6574797267094254,
+      "reconstruction_loss": 0.2735280509805307,
+      "states": 64
+    }
+  ],
+  "training_seconds": 117.48002969101071,
+  "training_source": {
+    "code_hash": "4e39c09394f6a70dc3fc1cd6cb2d7929fee1c6ddea05ed75b3da0d32237eeaf0",
+    "source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f"
+  },
+  "training_subsampling": "whole units; native values",
+  "uncertainty": "learned Gaussian planning approximation; not a confidence bound"
+}

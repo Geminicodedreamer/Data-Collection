@@ -1,0 +1,403 @@
+{
+  "acquisition_targets": "actual train-only before/after group loss, current decoder",
+  "checkpoint_hash": "9e43d58fe8be1e47fb89bf87fd537eb1833803a5e65f8242c7595e5b2fd4ff9b",
+  "data_hash": "b859c6936c58e4ad9609458b2c9261768202ac2da2d3d0895fc85ebb49d7f804",
+  "dataset": "har",
+  "deterministic_training": false,
+  "features": [
+    "row",
+    "column",
+    "channel",
+    "observed",
+    "paid_value",
+    "prior_mean",
+    "prior_std",
+    "fine_residual",
+    "coarse_residual",
+    "global_residual",
+    "fine_coverage",
+    "coarse_coverage",
+    "global_coverage",
+    "unit_price",
+    "budget_remaining",
+    "unit_payload_fraction"
+  ],
+  "fit_split": "train",
+  "format_version": "jar-v1",
+  "history_records": 24,
+  "model_kind": "joint",
+  "network_seed": 840418259,
+  "neural_record_ids": [
+    "har_00712",
+    "har_01225",
+    "har_01776",
+    "har_01905",
+    "har_02000",
+    "har_02023",
+    "har_02586",
+    "har_02761",
+    "har_02911",
+    "har_03064",
+    "har_03324",
+    "har_03538",
+    "har_04068",
+    "har_04178",
+    "har_04333",
+    "har_04447",
+    "har_06055",
+    "har_06252",
+    "har_06367",
+    "har_06526",
+    "har_06619",
+    "har_07068",
+    "har_07262",
+    "har_07283"
+  ],
+  "normalization_hash": "13cb770c9e54647269b9172b4c0b6d9d3ece5db7e50937f1f67acb47326a9360",
+  "rank": 8,
+  "record_ids": [
+    "har_00712",
+    "har_01225",
+    "har_01776",
+    "har_01905",
+    "har_02000",
+    "har_02023",
+    "har_02586",
+    "har_02761",
+    "har_02911",
+    "har_03064",
+    "har_03324",
+    "har_03538",
+    "har_04068",
+    "har_04178",
+    "har_04333",
+    "har_04447",
+    "har_06055",
+    "har_06252",
+    "har_06367",
+    "har_06526",
+    "har_06619",
+    "har_07068",
+    "har_07262",
+    "har_07283"
+  ],
+  "source_index_hash": "9ff31eb7163eddc7b03de3069c9e4811e7608f46bee0b5c5392a60ebba618643",
+  "training_config": {
+    "actions_per_state": 4,
+    "episodes_per_epoch": 64,
+    "epochs": 40,
+    "hidden": 64,
+    "history_fraction": 1.0,
+    "image_bins": 16,
+    "impact_weight": 1.0,
+    "kind": "joint",
+    "learning_rate": 0.001,
+    "loss": "nmae",
+    "max_history_records": 24,
+    "max_train_units": 256,
+    "minimum_noise": 0.05,
+    "on_policy_steps": 3,
+    "rank": 8,
+    "time_bins": 64,
+    "tolerance": 1.0,
+    "torch_threads": 1,
+    "training_cost_model": "independent",
+    "training_cost_ratio": 4.0,
+    "training_groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    }
+  },
+  "training_environment_id": "fa18271bb8161823713ab136552096b63a157237208f7242a09d29e74a22d0e8",
+  "training_history": [
+    {
+      "epoch": 0,
+      "impact_loss": 0.4253065265074838,
+      "loss": 0.6027358956926037,
+      "reconstruction_loss": 0.09004202767727065,
+      "states": 64
+    },
+    {
+      "epoch": 1,
+      "impact_loss": 0.3383097913610982,
+      "loss": 0.3998351058035041,
+      "reconstruction_loss": 0.032470590022512624,
+      "states": 64
+    },
+    {
+      "epoch": 2,
+      "impact_loss": 0.1858548161944782,
+      "loss": 0.1776114942622371,
+      "reconstruction_loss": -0.003501701168715954,
+      "states": 64
+    },
+    {
+      "epoch": 3,
+      "impact_loss": 0.557038035694859,
+      "loss": 0.6227293981937692,
+      "reconstruction_loss": 0.03604262296721572,
+      "states": 64
+    },
+    {
+      "epoch": 4,
+      "impact_loss": 0.2648527506971732,
+      "loss": 0.26742179022403434,
+      "reconstruction_loss": 0.002005178015679121,
+      "states": 64
+    },
+    {
+      "epoch": 5,
+      "impact_loss": 0.08679971312812995,
+      "loss": 0.06823328585596755,
+      "reconstruction_loss": -0.008731072955924901,
+      "states": 64
+    },
+    {
+      "epoch": 6,
+      "impact_loss": 0.1646248027755064,
+      "loss": 0.20967075186490547,
+      "reconstruction_loss": 0.02332846523495391,
+      "states": 64
+    },
+    {
+      "epoch": 7,
+      "impact_loss": 0.13643231630703667,
+      "loss": 0.11128323990851641,
+      "reconstruction_loss": -0.011627284897258505,
+      "states": 64
+    },
+    {
+      "epoch": 8,
+      "impact_loss": 0.09353398831080995,
+      "loss": 0.10018330320599489,
+      "reconstruction_loss": 0.003466461486823391,
+      "states": 64
+    },
+    {
+      "epoch": 9,
+      "impact_loss": 0.874134515550395,
+      "loss": 0.9946628315665293,
+      "reconstruction_loss": 0.06390367366111604,
+      "states": 64
+    },
+    {
+      "epoch": 10,
+      "impact_loss": 1.0386601286954829,
+      "loss": 1.0269562421308365,
+      "reconstruction_loss": 0.0003263623711973196,
+      "states": 64
+    },
+    {
+      "epoch": 11,
+      "impact_loss": 0.09376186003282783,
+      "loss": 0.09002300520660356,
+      "reconstruction_loss": -0.001415458703377226,
+      "states": 64
+    },
+    {
+      "epoch": 12,
+      "impact_loss": 0.17896152198591153,
+      "loss": 0.17214001684624236,
+      "reconstruction_loss": -0.0027082471733592683,
+      "states": 64
+    },
+    {
+      "epoch": 13,
+      "impact_loss": 0.9761650447690045,
+      "loss": 0.9780063586076722,
+      "reconstruction_loss": 0.004893419281870592,
+      "states": 64
+    },
+    {
+      "epoch": 14,
+      "impact_loss": 0.5021895677564316,
+      "loss": 0.4920504045803682,
+      "reconstruction_loss": -0.002730722019350651,
+      "states": 64
+    },
+    {
+      "epoch": 15,
+      "impact_loss": 0.8950730096221378,
+      "loss": 0.9182558246975532,
+      "reconstruction_loss": 0.01593628009504755,
+      "states": 64
+    },
+    {
+      "epoch": 16,
+      "impact_loss": 0.721017085841595,
+      "loss": 0.7356466458877549,
+      "reconstruction_loss": 0.011186495874426328,
+      "states": 64
+    },
+    {
+      "epoch": 17,
+      "impact_loss": 0.1594056257563352,
+      "loss": 0.15407660335768014,
+      "reconstruction_loss": -0.0016692065928509692,
+      "states": 64
+    },
+    {
+      "epoch": 18,
+      "impact_loss": 0.13701583904548897,
+      "loss": 0.07053561840439215,
+      "reconstruction_loss": -0.032612719077860675,
+      "states": 64
+    },
+    {
+      "epoch": 19,
+      "impact_loss": 0.7867167570875608,
+      "loss": 0.7768118204548955,
+      "reconstruction_loss": -0.00010476801628556132,
+      "states": 64
+    },
+    {
+      "epoch": 20,
+      "impact_loss": 1.5058311507746112,
+      "loss": 1.52974170941161,
+      "reconstruction_loss": 0.020369852640214958,
+      "states": 64
+    },
+    {
+      "epoch": 21,
+      "impact_loss": 0.08088277250135434,
+      "loss": -0.022628607257502154,
+      "reconstruction_loss": -0.0513153475631043,
+      "states": 64
+    },
+    {
+      "epoch": 22,
+      "impact_loss": 0.16018686287861783,
+      "loss": 0.13813216592825484,
+      "reconstruction_loss": -0.010133704601912541,
+      "states": 64
+    },
+    {
+      "epoch": 23,
+      "impact_loss": 1.3068836718557577,
+      "loss": 1.2626030293176882,
+      "reconstruction_loss": -0.016252954039373435,
+      "states": 64
+    },
+    {
+      "epoch": 24,
+      "impact_loss": 0.4369207557683694,
+      "loss": 0.4354791153600672,
+      "reconstruction_loss": -0.0030080856740823947,
+      "states": 64
+    },
+    {
+      "epoch": 25,
+      "impact_loss": 0.7847785906342324,
+      "loss": 0.7789528301509563,
+      "reconstruction_loss": 0.0019670661858981475,
+      "states": 64
+    },
+    {
+      "epoch": 26,
+      "impact_loss": 0.14530032849506824,
+      "loss": 0.042655261990148574,
+      "reconstruction_loss": -0.05024871147134036,
+      "states": 64
+    },
+    {
+      "epoch": 27,
+      "impact_loss": 0.11664571266373969,
+      "loss": 0.011960889904003125,
+      "reconstruction_loss": -0.051239636735772365,
+      "states": 64
+    },
+    {
+      "epoch": 28,
+      "impact_loss": 0.1624160453757213,
+      "loss": 0.08026816380879609,
+      "reconstruction_loss": -0.04018996569675437,
+      "states": 64
+    },
+    {
+      "epoch": 29,
+      "impact_loss": 1.6318527071889548,
+      "loss": 1.6045041655597743,
+      "reconstruction_loss": -0.004531427189249371,
+      "states": 64
+    },
+    {
+      "epoch": 30,
+      "impact_loss": 0.07854777390457457,
+      "loss": -0.020460633902985137,
+      "reconstruction_loss": -0.049042549610021524,
+      "states": 64
+    },
+    {
+      "epoch": 31,
+      "impact_loss": 0.2142607509122172,
+      "loss": 0.1893248726555612,
+      "reconstruction_loss": -0.011499263346195221,
+      "states": 64
+    },
+    {
+      "epoch": 32,
+      "impact_loss": 0.21989037386447308,
+      "loss": 0.18432369279616978,
+      "reconstruction_loss": -0.016305423225276172,
+      "states": 64
+    },
+    {
+      "epoch": 33,
+      "impact_loss": 0.4091410467699461,
+      "loss": 0.29346094459469896,
+      "reconstruction_loss": -0.05613350169301157,
+      "states": 64
+    },
+    {
+      "epoch": 34,
+      "impact_loss": 1.2026112189923879,
+      "loss": 1.1281564527889714,
+      "reconstruction_loss": -0.03151124196665478,
+      "states": 64
+    },
+    {
+      "epoch": 35,
+      "impact_loss": 0.5244543223652727,
+      "loss": 0.42978206305997446,
+      "reconstruction_loss": -0.04842427050789411,
+      "states": 64
+    },
+    {
+      "epoch": 36,
+      "impact_loss": 0.3851937791077944,
+      "loss": 0.3384930621832609,
+      "reconstruction_loss": -0.024398933198426676,
+      "states": 64
+    },
+    {
+      "epoch": 37,
+      "impact_loss": 0.06148916312486108,
+      "loss": -0.11345158508629538,
+      "reconstruction_loss": -0.08698457883292576,
+      "states": 64
+    },
+    {
+      "epoch": 38,
+      "impact_loss": 0.32430635948185227,
+      "loss": 0.298123642540304,
+      "reconstruction_loss": -0.011296841937110003,
+      "states": 64
+    },
+    {
+      "epoch": 39,
+      "impact_loss": 0.1687714965246414,
+      "loss": 0.15979642521415371,
+      "reconstruction_loss": -0.0035761960721174546,
+      "states": 64
+    }
+  ],
+  "training_seconds": 71.87870656400628,
+  "training_source": {
+    "code_hash": "78487c8013528cfd9088965aaedc182532d6e433fcdd025326fc895f852ae01b",
+    "source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f"
+  },
+  "training_subsampling": "whole units; native values",
+  "uncertainty": "learned Gaussian planning approximation; not a confidence bound"
+}

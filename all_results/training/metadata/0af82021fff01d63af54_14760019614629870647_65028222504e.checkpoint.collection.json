@@ -1,0 +1,316 @@
+{
+  "capabilities": {
+    "budget_dependent": true,
+    "implementation_label": "reference-core direct-observation port",
+    "native_rounds": false,
+    "requires_training": true,
+    "supports_anytime": false,
+    "supports_external_observations": false,
+    "supports_heterogeneous_costs": false
+  },
+  "checkpoint_hash": "315df88c54b9b9781b12d86620022d2a192df983fd954440768671659d3e32ff",
+  "config": {
+    "depth": 12,
+    "flow_steps": 10,
+    "head_dim": 32,
+    "heads": 8,
+    "learning_rate": 0.0002,
+    "patch_size": [
+      3,
+      3
+    ],
+    "placement_epochs": 20,
+    "placement_lr": 0.0002,
+    "pretrain_epochs": 20,
+    "rate": 0.5,
+    "repulsion": 0,
+    "seed": 936361015,
+    "tiles_per_record": 2,
+    "training_record_ids": {
+      "tetouan_power": [
+        "tetouan_power_tetouan_power_0010512",
+        "tetouan_power_tetouan_power_0016272",
+        "tetouan_power_tetouan_power_0032832",
+        "tetouan_power_tetouan_power_0024336",
+        "tetouan_power_tetouan_power_0003600",
+        "tetouan_power_tetouan_power_0024192",
+        "tetouan_power_tetouan_power_0030384",
+        "tetouan_power_tetouan_power_0025056",
+        "tetouan_power_tetouan_power_0009504",
+        "tetouan_power_tetouan_power_0013392",
+        "tetouan_power_tetouan_power_0031536",
+        "tetouan_power_tetouan_power_0013824",
+        "tetouan_power_tetouan_power_0032400",
+        "tetouan_power_tetouan_power_0011952",
+        "tetouan_power_tetouan_power_0026640",
+        "tetouan_power_tetouan_power_0022320",
+        "tetouan_power_tetouan_power_0027648",
+        "tetouan_power_tetouan_power_0032256",
+        "tetouan_power_tetouan_power_0035280",
+        "tetouan_power_tetouan_power_0018288",
+        "tetouan_power_tetouan_power_0034992",
+        "tetouan_power_tetouan_power_0021024",
+        "tetouan_power_tetouan_power_0035136",
+        "tetouan_power_tetouan_power_0011232"
+      ]
+    },
+    "width": 374
+  },
+  "data_hash": "53c4192d3e32b6a0531228fb6e42a7a977fe868b18110559e061bcc6ac0647d6",
+  "dataset": "tetouan_power",
+  "fidelity": "baselines/physense/FIDELITY.md",
+  "field_visits": 1920,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 1.9875208213925362,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 1,
+      "loss": 2.121699412663778,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 2,
+      "loss": 1.9119354685147603,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 3,
+      "loss": 1.8362421964605649,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 4,
+      "loss": 1.7611836567521095,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 5,
+      "loss": 1.799218828479449,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 6,
+      "loss": 1.595497931043307,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 7,
+      "loss": 1.3602001008888085,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 8,
+      "loss": 1.1728090792894363,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 9,
+      "loss": 1.051900797833999,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 10,
+      "loss": 0.9505148070553938,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 11,
+      "loss": 0.8738311479489008,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 12,
+      "loss": 0.7901278957724571,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 13,
+      "loss": 0.7810572168479363,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 14,
+      "loss": 0.719185333698988,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 15,
+      "loss": 0.6924649390081564,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 16,
+      "loss": 0.6669575478881598,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 17,
+      "loss": 0.6108889449387789,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 18,
+      "loss": 0.6264015771448612,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 19,
+      "loss": 0.5857271229227384,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 0,
+      "loss": 0.5853117598841587,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 1,
+      "loss": 0.6356187984347343,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 2,
+      "loss": 0.6106642000377178,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5956327579915524,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 4,
+      "loss": 0.617416720216473,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 5,
+      "loss": 0.5938126438607773,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 6,
+      "loss": 0.6171375568956137,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 7,
+      "loss": 0.6113325450569391,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 8,
+      "loss": 0.5765724778175354,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 9,
+      "loss": 0.5721647695948681,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 10,
+      "loss": 0.5984737363954385,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 11,
+      "loss": 0.5887960096200308,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 12,
+      "loss": 0.599116607879599,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 13,
+      "loss": 0.6258285380899906,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 14,
+      "loss": 0.6287473812699318,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 15,
+      "loss": 0.6032218082497517,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 16,
+      "loss": 0.6130778888861338,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 17,
+      "loss": 0.5906401282797257,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 18,
+      "loss": 0.6253858593602976,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 19,
+      "loss": 0.5912914983928204,
+      "stage": "projected_flow_matching_placement"
+    }
+  ],
+  "layout": {
+    "dataset": "tetouan_power",
+    "features": 1,
+    "geometry": "normalized_local_index_lattice",
+    "grid_shape": [
+      32,
+      8
+    ],
+    "grouped": false,
+    "observation_unit": "one channel reading at one timestamp"
+  },
+  "method": "physense",
+  "normalization_hash": "30e74907ad05ddf2d473acf43e8557b5d779471ff170e9c29e823e17313ec87a",
+  "split": "train",
+  "training_environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "training_field_limit": 48,
+  "training_fields_provided": 48,
+  "training_population_records": 24,
+  "training_record_ids": [
+    "tetouan_power_tetouan_power_0003600",
+    "tetouan_power_tetouan_power_0009504",
+    "tetouan_power_tetouan_power_0010512",
+    "tetouan_power_tetouan_power_0011232",
+    "tetouan_power_tetouan_power_0011952",
+    "tetouan_power_tetouan_power_0013392",
+    "tetouan_power_tetouan_power_0013824",
+    "tetouan_power_tetouan_power_0016272",
+    "tetouan_power_tetouan_power_0018288",
+    "tetouan_power_tetouan_power_0021024",
+    "tetouan_power_tetouan_power_0022320",
+    "tetouan_power_tetouan_power_0024192",
+    "tetouan_power_tetouan_power_0024336",
+    "tetouan_power_tetouan_power_0025056",
+    "tetouan_power_tetouan_power_0026640",
+    "tetouan_power_tetouan_power_0027648",
+    "tetouan_power_tetouan_power_0030384",
+    "tetouan_power_tetouan_power_0031536",
+    "tetouan_power_tetouan_power_0032256",
+    "tetouan_power_tetouan_power_0032400",
+    "tetouan_power_tetouan_power_0032832",
+    "tetouan_power_tetouan_power_0034992",
+    "tetouan_power_tetouan_power_0035136",
+    "tetouan_power_tetouan_power_0035280"
+  ],
+  "training_record_limit": null,
+  "training_records": 24,
+  "training_seconds": 99.0603266049875,
+  "training_source": {
+    "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+  }
+}

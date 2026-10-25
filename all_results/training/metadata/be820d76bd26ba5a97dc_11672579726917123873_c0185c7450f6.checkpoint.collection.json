@@ -1,0 +1,368 @@
+{
+  "capabilities": {
+    "budget_dependent": true,
+    "implementation_label": "reference-core direct-observation port",
+    "native_rounds": false,
+    "requires_training": true,
+    "supports_anytime": false,
+    "supports_external_observations": false,
+    "supports_heterogeneous_costs": false
+  },
+  "checkpoint_hash": "fd62e4f0a8df29aa2b00c51b3575319142e1e4291cf91df6d58585565c65e239",
+  "config": {
+    "depth": 12,
+    "flow_steps": 10,
+    "head_dim": 32,
+    "heads": 8,
+    "learning_rate": 0.0002,
+    "patch_size": [
+      3,
+      3
+    ],
+    "placement_epochs": 20,
+    "placement_lr": 0.0002,
+    "pretrain_epochs": 20,
+    "rate": 0.5,
+    "repulsion": 0,
+    "seed": 1800552225,
+    "tiles_per_record": 2,
+    "training_record_ids": {
+      "beijing_air": [
+        "beijing_air_all_stations_0018312",
+        "beijing_air_all_stations_0020160",
+        "beijing_air_all_stations_0022008",
+        "beijing_air_all_stations_0004704",
+        "beijing_air_all_stations_0019824",
+        "beijing_air_all_stations_0018480",
+        "beijing_air_all_stations_0007392",
+        "beijing_air_all_stations_0013944",
+        "beijing_air_all_stations_0011928",
+        "beijing_air_all_stations_0004872",
+        "beijing_air_all_stations_0017640",
+        "beijing_air_all_stations_0002352",
+        "beijing_air_all_stations_0002688",
+        "beijing_air_all_stations_0016296",
+        "beijing_air_all_stations_0020664",
+        "beijing_air_all_stations_0011256",
+        "beijing_air_all_stations_0020328",
+        "beijing_air_all_stations_0015288",
+        "beijing_air_all_stations_0010920",
+        "beijing_air_all_stations_0009912",
+        "beijing_air_all_stations_0009576",
+        "beijing_air_all_stations_0014448",
+        "beijing_air_all_stations_0003192",
+        "beijing_air_all_stations_0014616"
+      ],
+      "bsds500": [
+        "bsds500_147021",
+        "bsds500_65019",
+        "bsds500_187039",
+        "bsds500_183055",
+        "bsds500_198023",
+        "bsds500_163014",
+        "bsds500_225017",
+        "bsds500_188005",
+        "bsds500_163062",
+        "bsds500_140055",
+        "bsds500_249087",
+        "bsds500_277095",
+        "bsds500_35070",
+        "bsds500_66075",
+        "bsds500_25098",
+        "bsds500_65074",
+        "bsds500_16052",
+        "bsds500_227046",
+        "bsds500_59078",
+        "bsds500_254054",
+        "bsds500_105019",
+        "bsds500_56028",
+        "bsds500_28075",
+        "bsds500_189003"
+      ],
+      "har": [
+        "har_03141",
+        "har_00792",
+        "har_05087",
+        "har_00225",
+        "har_03514",
+        "har_03692",
+        "har_02259",
+        "har_04687",
+        "har_06153",
+        "har_01457",
+        "har_01663",
+        "har_04110",
+        "har_06334",
+        "har_01071",
+        "har_02087",
+        "har_07169",
+        "har_02603",
+        "har_03093",
+        "har_00737",
+        "har_05451",
+        "har_00325",
+        "har_03317",
+        "har_03837",
+        "har_02284"
+      ]
+    },
+    "width": 374
+  },
+  "data_hash": "b859c6936c58e4ad9609458b2c9261768202ac2da2d3d0895fc85ebb49d7f804",
+  "dataset": "har",
+  "fidelity": "baselines/physense/FIDELITY.md",
+  "field_visits": 960,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 1.9408098583420117,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 1,
+      "loss": 1.9067985316117604,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 2,
+      "loss": 1.7074884474277496,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 3,
+      "loss": 1.5112699170907338,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 4,
+      "loss": 1.4114771460493405,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 5,
+      "loss": 1.3258860434095066,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 6,
+      "loss": 1.2390856817364693,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 7,
+      "loss": 1.132828526198864,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 8,
+      "loss": 1.0676781833171844,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 9,
+      "loss": 0.9830798680583636,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 10,
+      "loss": 0.935728712628285,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 11,
+      "loss": 0.7920289176205794,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 12,
+      "loss": 0.7638407622774442,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 13,
+      "loss": 0.7334587971369425,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 14,
+      "loss": 0.6410566928486029,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 15,
+      "loss": 0.6193651258945465,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 16,
+      "loss": 0.6116417497396469,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 17,
+      "loss": 0.5936616087953249,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 18,
+      "loss": 0.5981552662948767,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 19,
+      "loss": 0.5596954139570395,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 0,
+      "loss": 0.5987093870838484,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 1,
+      "loss": 0.5657701138406992,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 2,
+      "loss": 0.5939800273627043,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 3,
+      "loss": 0.585606662556529,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 4,
+      "loss": 0.611358522127072,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 5,
+      "loss": 0.5863631870597601,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 6,
+      "loss": 0.5816978942602873,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 7,
+      "loss": 0.5586953305949768,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 8,
+      "loss": 0.5816694758832455,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 9,
+      "loss": 0.5898564911137024,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 10,
+      "loss": 0.6395520139485598,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 11,
+      "loss": 0.5962438235680262,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 12,
+      "loss": 0.6094462585945924,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 13,
+      "loss": 0.5982467389355103,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 14,
+      "loss": 0.5571791604161263,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 15,
+      "loss": 0.6113632253060738,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 16,
+      "loss": 0.581002394358317,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 17,
+      "loss": 0.5764869606743256,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 18,
+      "loss": 0.5575875050077835,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 19,
+      "loss": 0.5642024067540964,
+      "stage": "projected_flow_matching_placement"
+    }
+  ],
+  "layout": {
+    "dataset": "har",
+    "features": 6,
+    "geometry": "normalized_local_index_lattice",
+    "grid_shape": [
+      128,
+      1
+    ],
+    "grouped": true,
+    "observation_unit": "one timestamp, all six channels together"
+  },
+  "method": "physense",
+  "normalization_hash": "13cb770c9e54647269b9172b4c0b6d9d3ece5db7e50937f1f67acb47326a9360",
+  "split": "train",
+  "training_environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "training_field_limit": 48,
+  "training_fields_provided": 24,
+  "training_population_records": 24,
+  "training_record_ids": [
+    "har_00225",
+    "har_00325",
+    "har_00737",
+    "har_00792",
+    "har_01071",
+    "har_01457",
+    "har_01663",
+    "har_02087",
+    "har_02259",
+    "har_02284",
+    "har_02603",
+    "har_03093",
+    "har_03141",
+    "har_03317",
+    "har_03514",
+    "har_03692",
+    "har_03837",
+    "har_04110",
+    "har_04687",
+    "har_05087",
+    "har_05451",
+    "har_06153",
+    "har_06334",
+    "har_07169"
+  ],
+  "training_record_limit": null,
+  "training_records": 24,
+  "training_seconds": 52.765860468993196,
+  "training_source": {
+    "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+  }
+}

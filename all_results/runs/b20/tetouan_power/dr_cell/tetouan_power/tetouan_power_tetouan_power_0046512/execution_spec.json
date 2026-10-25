@@ -1,0 +1,300 @@
+{
+  "checkpoint": null,
+  "config": {
+    "budget_fraction": 0.2,
+    "budget_fractions": [
+      0.2
+    ],
+    "candidates": {
+      "count": 16,
+      "max_regenerations": 1,
+      "observation_tolerance": 3.0,
+      "reconstructor": "native"
+    },
+    "cost_model": "unit",
+    "cost_ratio": 1.0,
+    "data_layout": "current",
+    "data_release": "source-completion-20261020",
+    "data_root": "/data4/ltfeng/qmix-budget235-20261023/datasets",
+    "datasets": [
+      "tetouan_power"
+    ],
+    "device": "cuda",
+    "dr_cell_checkpoint": "/data4/ltfeng/qmix-budget235-20261023/drcell/models/tetouan_power/checkpoint.pt",
+    "dr_cell_protocol": "/data4/ltfeng/qmix-budget235-20261023/drcell/protocols/tetouan_power/protocol.json",
+    "dr_cell_recipe": {
+      "config": {
+        "batch_size": 32,
+        "class_boundaries": [
+          50,
+          100,
+          150,
+          200,
+          300
+        ],
+        "completion_steps": 100,
+        "completion_tolerance": 1e-05,
+        "cost": 1.0,
+        "device": "cuda",
+        "epochs": 200,
+        "error_bound": 0.3,
+        "exploration_end": 0.05,
+        "exploration_start": 1.0,
+        "exploration_steps": 20000,
+        "gamma": 0.9,
+        "gradient_clip": 10.0,
+        "hidden_size": 128,
+        "history": 10,
+        "inference_window": 24,
+        "layers": 1,
+        "learning_rate": 0.001,
+        "metric": "mae",
+        "min_quality_samples": 3,
+        "nuclear_penalty": 0.1,
+        "probability": 0.9,
+        "replay_capacity": 10000,
+        "seed": 419833349,
+        "success_reward": null,
+        "target_interval": 200,
+        "warmup": 128
+      },
+      "max_fields": 48,
+      "tiles_per_record": 2,
+      "training_record_ids": [
+        "tetouan_power_tetouan_power_0010512",
+        "tetouan_power_tetouan_power_0016272",
+        "tetouan_power_tetouan_power_0032832",
+        "tetouan_power_tetouan_power_0024336",
+        "tetouan_power_tetouan_power_0003600",
+        "tetouan_power_tetouan_power_0024192",
+        "tetouan_power_tetouan_power_0030384",
+        "tetouan_power_tetouan_power_0025056",
+        "tetouan_power_tetouan_power_0009504",
+        "tetouan_power_tetouan_power_0013392",
+        "tetouan_power_tetouan_power_0031536",
+        "tetouan_power_tetouan_power_0013824",
+        "tetouan_power_tetouan_power_0032400",
+        "tetouan_power_tetouan_power_0011952",
+        "tetouan_power_tetouan_power_0026640",
+        "tetouan_power_tetouan_power_0022320",
+        "tetouan_power_tetouan_power_0027648",
+        "tetouan_power_tetouan_power_0032256",
+        "tetouan_power_tetouan_power_0035280",
+        "tetouan_power_tetouan_power_0018288",
+        "tetouan_power_tetouan_power_0034992",
+        "tetouan_power_tetouan_power_0021024",
+        "tetouan_power_tetouan_power_0035136",
+        "tetouan_power_tetouan_power_0011232"
+      ]
+    },
+    "dr_cell_reference_protocol": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r13-budget-floor-complete/protocols/s0/tetouan_power/protocol.json",
+    "dr_cell_reference_sha256": "db29d40f8718e0e09b93b41671f0c24062eaa0452137444456f541e0aa1674c9",
+    "dr_cell_source": {
+      "code_hash": "50427c7c82765a75da9509671d00cfb89cc89a6b8d1fe8995bb853c712e87d48",
+      "dr_cell_code_hash": "37dc7328c1c7912aed4b8f4d9b3d701753fbbd0e21667d173996be70e949c9a6",
+      "shared_benchmark_source": {
+        "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+        "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+      },
+      "source_commit": "dr-cell-adapter-37dc7328c1c7912a"
+    },
+    "environment_paths": {
+      "dspo": "/data4/ltfeng/qmix/venv/bin/python",
+      "pga_dps": "/data4/ltfeng/qmix/venv/bin/python",
+      "physense": "/data4/ltfeng/qmix/venv/bin/python",
+      "sgp_aipp": "/data4/ltfeng/qmix/sgp-env/bin/python",
+      "shared": "/data4/ltfeng/qmix/venv/bin/python"
+    },
+    "evaluation_scope": "formal_seven_dr_cell_budget2345",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "execution": {
+      "memory_mb": 16384,
+      "preserve_failure_runs": true,
+      "prohibit_test_feedback": true,
+      "task_seconds": 180,
+      "training_seconds": null
+    },
+    "frozen_protocol_hash": "bafe396c5fc2045c45068c34287d83fc8acb9c5932a880fe787de228f5b53ad1",
+    "groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    },
+    "initial_fraction": 0.0,
+    "loss": "nmae",
+    "manifest_name": "run_manifest.json",
+    "master_seeds": [
+      0
+    ],
+    "measurement_kind": "measured",
+    "methods": [
+      "dr_cell"
+    ],
+    "minimum_threshold": "1e-06",
+    "mode": "fixed_budget",
+    "native_stages": [
+      0.2
+    ],
+    "output": "/data4/ltfeng/qmix-budget235-20261023/drcell/evaluation/b20/tetouan_power/isolated_records/tetouan_power_tetouan_power_0046512",
+    "policy": {
+      "action_limit": 4,
+      "batch_fraction": 0.1,
+      "batch_size": 4,
+      "lookahead_depth": 1,
+      "planner_seconds": 1.0
+    },
+    "protocol": "quality-acquisition-v1",
+    "quality_level": "medium",
+    "quality_levels": [
+      "medium"
+    ],
+    "queries": {
+      "tetouan_power": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ]
+    },
+    "reconstructor": "native",
+    "reconstructors": [
+      "native"
+    ],
+    "record_limit": null,
+    "resume": true,
+    "sample_manifest": "/data4/ltfeng/qmix-budget235-20261023/queue/panel.json",
+    "scope_revision": "seven-dr-cell-cuda-20261023",
+    "split": "test",
+    "strict": false,
+    "suite_path": "/data4/ltfeng/qmix-budget235-20261023/drcell/configs/b20_tetouan_power.json",
+    "threshold_reference": "interpolation",
+    "tolerance": 1.0,
+    "training_grid": [
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 8,
+        "time_bins": 64
+      },
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 16,
+        "time_bins": 64
+      }
+    ],
+    "tuning_records": 8,
+    "variant_id": "base",
+    "verifier": {
+      "allocation": "round_robin",
+      "alpha": 0.05,
+      "budget_share": 1.0,
+      "design": "sequential",
+      "enabled": true,
+      "max_draws": 512,
+      "on_unsupported_loss": "estimated_only"
+    }
+  },
+  "data_root": "/data4/ltfeng/qmix-budget235-20261023/datasets",
+  "dataset": "tetouan_power",
+  "device": "cuda",
+  "directory": "/data4/ltfeng/qmix-budget235-20261023/drcell/evaluation/b20/tetouan_power/isolated_records/tetouan_power_tetouan_power_0046512/runs/97b1397d2dc82e81af867884ef34b6898d3fc0fbecde320e0ce71344c4fb93e6",
+  "identity": {
+    "audit_seed": 8312353648281365934,
+    "candidate_count": null,
+    "candidate_generator": "native_decoder",
+    "candidate_seed": 14557530286529922130,
+    "checkpoint_hash": "9e74e382b2062eb5fc350b061fcf414eb10bfff3095d2df286f4c5a65e9305e1",
+    "code_hash": "50427c7c82765a75da9509671d00cfb89cc89a6b8d1fe8995bb853c712e87d48",
+    "config_hash": "531ecc28af72e394260087ec8a9b2e9549d0dfa9f76017d65c9f0ebf480275d7",
+    "data_hash": "53c4192d3e32b6a0531228fb6e42a7a977fe868b18110559e061bcc6ac0647d6",
+    "dr_cell_code_hash": "37dc7328c1c7912aed4b8f4d9b3d701753fbbd0e21667d173996be70e949c9a6",
+    "effective_task_seconds": 180,
+    "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "master_seed": 0,
+    "model_references": [
+      {
+        "checkpoint_hash": "c5187b73584f2cb77c53b93fc7e85aaff9828ef2ba9ac25a1e4182b1f319ac41",
+        "dataset": "tetouan_power",
+        "deterministic_training": false,
+        "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+        "kind": "dr_cell",
+        "train_seed": 419833349,
+        "training_seconds": 34567.08672940801
+      }
+    ],
+    "offline_training_seconds": 34567.08672940801,
+    "policy_seed": 18158693752064959438,
+    "run_id": "97b1397d2dc82e81af867884ef34b6898d3fc0fbecde320e0ce71344c4fb93e6",
+    "shared_benchmark_source": {
+      "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+      "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+    },
+    "source_commit": "dr-cell-adapter-37dc7328c1c7912a",
+    "train_seed": 419833349
+  },
+  "layout": "current",
+  "method": "dr_cell",
+  "native_checkpoints": {
+    "0.2": "/data4/ltfeng/qmix-budget235-20261023/drcell/models/tetouan_power/checkpoint.pt"
+  },
+  "queries": [
+    {
+      "column": 0,
+      "group": "global",
+      "op": "AVG"
+    },
+    {
+      "column": 0,
+      "group": "rows_0",
+      "op": "SUM"
+    },
+    {
+      "column": 0,
+      "group": "global",
+      "op": "COUNT",
+      "threshold": 0.0
+    }
+  ],
+  "sample_id": "tetouan_power_tetouan_power_0046512",
+  "split": "test",
+  "stopper_checkpoint": null,
+  "thresholds": {
+    "columns_0": 0.018158729933249955,
+    "columns_1": 0.01450304457795762,
+    "columns_2": 0.030289411372122044,
+    "columns_3": 0.022155311857103052,
+    "default": 0.02246619609381101,
+    "global": 0.02246619609381101,
+    "rows_0": 0.013844792426302734,
+    "rows_1": 0.018859412224640413,
+    "rows_2": 0.03226206786827713,
+    "rows_3": 0.02057162403762566
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "column_mae": {
+    "0": 261.4785784646151,
+    "1": 0.38795946987138774,
+    "2": 5.717388210274607,
+    "3": 0.35467368215299444,
+    "4": 161.9409477930191,
+    "5": 1.655927619389259,
+    "6": 0.038279665276122136,
+    "7": 0.7588719067987384,
+    "8": 0.025452580800398122
+  },
+  "first_true_quality_cost_offline_only": null,
+  "fixed_nmae": 0.24832433780482524,
+  "group_losses": {
+    "columns_0": 0.23764166674795456,
+    "columns_1": 0.296838682733573,
+    "columns_2": 0.08039650489489193,
+    "columns_3": 0.38376183237131667,
+    "global": 0.24832433780482524,
+    "rows_0": 0.4110583681444273,
+    "rows_1": 0.178448833578792,
+    "rows_2": 0.2161864212122666,
+    "rows_3": 0.18760372828381502
+  },
+  "independent_unit": "week_block_2544",
+  "mse": 27404.67094119003,
+  "prediction_hash": "2f819ca4b3df09d3021dfdb61e2bcbdd18292eda91cb3d2ccacaa1689161cfb0",
+  "queries": [
+    {
+      "error": 28.273049688947708,
+      "estimate": 724.5305217396237,
+      "query": {
+        "column": 0,
+        "group": "global",
+        "op": "AVG"
+      },
+      "status": "evaluated",
+      "target_entries": 168,
+      "truth": 752.8035714285714
+    },
+    {
+      "error": 5208.834713598873,
+      "estimate": 16075.834713598873,
+      "query": {
+        "column": 0,
+        "group": "rows_0",
+        "op": "SUM"
+      },
+      "status": "evaluated",
+      "target_entries": 42,
+      "truth": 10867.0
+    },
+    {
+      "error": 17,
+      "estimate": 154,
+      "query": {
+        "column": 0,
+        "group": "global",
+        "op": "COUNT",
+        "threshold": 0.0
+      },
+      "status": "evaluated",
+      "target_entries": 168,
+      "truth": 137
+    }
+  ],
+  "reference_hash": "c988091898deb423bd4e6bd0f851bd75938c8e073859bf289ecad357bb662ae8",
+  "remaining_mae": 96.07957319826615,
+  "remaining_nmae": 0.49664867560965037,
+  "rho": 9.892056051448419,
+  "target_hash": "c32878be558644263c487582aabec58563d91e69d30b5fc0ffc0375b263a429e",
+  "trajectory": [
+    {
+      "cost": 756.0,
+      "fixed_nmae": 0.24832433780482524,
+      "remaining_nmae": 0.49664867560965037,
+      "rho": 9.892056051448419,
+      "snapshot": "0000000.npz",
+      "true_quality_pass": false
+    },
+    {
+      "cost": 756.0,
+      "fixed_nmae": 0.24832433780482524,
+      "remaining_nmae": 0.49664867560965037,
+      "rho": 9.892056051448419,
+      "snapshot": "0000001.npz",
+      "true_quality_pass": false
+    }
+  ],
+  "true_quality_pass": false
+}

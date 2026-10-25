@@ -1,0 +1,212 @@
+{
+  "acquisition_rounds": 2,
+  "alpha": 0.05,
+  "artifact_hashes": {
+    "analysis.json": "9484c546dbdcb62f64ad8b8ebba780e4d2dea3d3bd3afa4c200075399d8e41f4",
+    "delivery.npz": "7af91ad5837eb48c4560a2dfdf7a622c2686e15ee927b63a234b16118f11aca8",
+    "ledger.json": "44bced684da7464374939a2d4199976234be1e86ee1d5a14b2487f1036081a2b",
+    "timings.jsonl": "ccb537354ebb8fae4d337e72d000d2eaac84cd93b6ece62a705a08617a59c38e"
+  },
+  "audit_cache_hit_rate": null,
+  "audit_cache_hits": 0,
+  "audit_draws": 0,
+  "audit_seconds": 0.0,
+  "audit_seconds_median": null,
+  "audit_seconds_p95": null,
+  "audit_seed": 2910417946923706475,
+  "budget_cap": 8.200000000000001,
+  "budget_fraction": 0.2,
+  "budget_fraction_actual": 0.20000000000000004,
+  "budget_remaining": 0.20000000000000107,
+  "candidate_count": 16,
+  "candidate_generator": "joint",
+  "candidate_seed": 13840955287351122767,
+  "certificate_version": null,
+  "checkpoint_hash": "e2eb9239bb917097a909c8cbc6c32189684f3de72ed41efb3b6b553fd984d2bf",
+  "code_hash": "4e39c09394f6a70dc3fc1cd6cb2d7929fee1c6ddea05ed75b3da0d32237eeaf0",
+  "config_hash": "1b77303b8c05bd609d35939610e8e6126e5e3537221a00fd25dc0334b8e0bcae",
+  "contract_scope": "grouped",
+  "cost_acquisition": 8.0,
+  "cost_audit": 0.0,
+  "cost_audit_share": 0.0,
+  "cost_full": 41.0,
+  "cost_initial": 0.0,
+  "cost_model": "unit",
+  "cost_total": 8.0,
+  "data_hash": "6df22e62dbe03386e066bcc4d43acfff91219e4e53bfc373a4defd6246f845f8",
+  "data_io_seconds": 0.005694225983461365,
+  "data_release": "source-completion-20261020",
+  "dataset": "movement_rss",
+  "end_to_end_seconds": 0.16950595795060508,
+  "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "error_log_path": null,
+  "failure_phase": null,
+  "group_hash": "c9a865ea458d493ca4ba905e6ecc78a7919ec447c84d01e85a2c4f1173b92b28",
+  "implementation_label": "joint_acquisition_reconstruction",
+  "independent_unit": "3",
+  "loss": "nmae",
+  "loss_assumptions": {
+    "candidate_model": "continuous_conditioned_heuristic",
+    "known_bounds": null,
+    "loss": "nmae"
+  },
+  "master_seed": 0,
+  "measurement_kind": "measured",
+  "memory_measurement": "sampled process-tree RSS; torch/TF allocated GPU peak, null if unavailable",
+  "method": "joint_acquisition",
+  "mode": "fixed_budget",
+  "model_load_seconds": 0.0002427319996058941,
+  "model_references": [
+    {
+      "checkpoint_hash": "9ffbbe5dad5956d401c69c8ad4ce973bc51fbf7faf02af989f096c1fd1eef142",
+      "dataset": "movement_rss",
+      "deterministic_training": false,
+      "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+      "kind": "joint",
+      "train_seed": 18174449551564679994,
+      "training_seconds": 71.66503503697459
+    }
+  ],
+  "model_version": 3,
+  "native_reconstruction_and_selection_seconds": 0.0,
+  "native_reconstruction_and_selection_seconds_median": null,
+  "native_reconstruction_and_selection_seconds_p95": null,
+  "normalization_hash": "b7bf088cec339ade83f657d03d4c513530600e7b2435da037b0b09d0ee7d2273",
+  "offline_training_seconds": 71.66503503697459,
+  "oom": false,
+  "peak_gpu_memory": 10152960,
+  "peak_memory": 1106788352,
+  "planner_seconds": 0.09708902900456451,
+  "planner_seconds_median": 0.013917762000346556,
+  "planner_seconds_p95": 0.07590629160986281,
+  "policy_seed": 12092817967152995736,
+  "prediction_hash": "1443fd846190e139b2076d468fed1f7e6bbf243bbe9dd62d02148f3f5421fabf",
+  "protocol_version": "quality-acquisition-v1",
+  "quality_level": "medium",
+  "reconstruction_seconds": 0.007849491987144575,
+  "reconstruction_seconds_median": 0.002275858976645395,
+  "reconstruction_seconds_p95": 0.0032244392205029726,
+  "reconstructor": "joint",
+  "returned_entries": 32,
+  "root_diagnostics": {
+    "batch_size": 5,
+    "estimated_group_losses": [
+      0.9238225300116666,
+      0.8478314933418272,
+      0.9377900716111824,
+      0.9369512850052597,
+      0.9727172700883968,
+      1.0459945185325301,
+      0.9925234942939989,
+      0.8597493514360645,
+      0.8085500079865814
+    ],
+    "expected_objective": 1.741505939850202,
+    "gamma": 14.026587235880896,
+    "lookahead_depth": 2,
+    "method": "joint_acquisition",
+    "model_evaluations": 42,
+    "outcome_samples": 2,
+    "planning_mode": "fixed_budget",
+    "root_choices": [
+      {
+        "cost": 5.0,
+        "expected_objective": 1.8176402149628095,
+        "next_units": [
+          [
+            25,
+            12,
+            32
+          ],
+          [
+            37,
+            13,
+            39
+          ]
+        ],
+        "units": [
+          3,
+          10,
+          4,
+          11,
+          2
+        ]
+      },
+      {
+        "cost": 5.0,
+        "expected_objective": 1.8093353269617585,
+        "next_units": [
+          [
+            34,
+            35,
+            36
+          ],
+          [
+            34,
+            35,
+            20
+          ]
+        ],
+        "units": [
+          9,
+          0,
+          6,
+          5,
+          1
+        ]
+      },
+      {
+        "cost": 5.0,
+        "expected_objective": 1.741505939850202,
+        "next_units": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "units": [
+          14,
+          23,
+          37,
+          29,
+          28
+        ]
+      }
+    ],
+    "simulated_observations_are_not_purchases": true,
+    "status": "learned_finite_horizon_heuristic",
+    "uncertainty_is_certificate": false
+  },
+  "run_id": "838eaed93adcccaae3996c8a59514a01ddedfcc684b5a4951e3d853cf5719ff3",
+  "runner_setup_seconds": 0.003878420975524932,
+  "schema": "collectbench-run-v1",
+  "solver_status": "learned_finite_horizon_heuristic",
+  "source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+  "stop_reason": "no_unpurchased_unit_fits_remaining_budget",
+  "stop_status": "budget_exhausted",
+  "target_entries": 164,
+  "target_hash": "7bf3d4e0265d8ac16e82131ebf6b92299bab57a0854b5c350699e32cb6c518e8",
+  "task_id": "movement_rss/movement_rss_306",
+  "thresholds": {
+    "columns_0": 0.1105861437931048,
+    "columns_1": 0.2557980064277961,
+    "columns_2": 0.24250109923575966,
+    "columns_3": 0.18713417022646833,
+    "global": 0.19858087561919757,
+    "rows_0": 0.15182779039961464,
+    "rows_1": 0.18211253815568418,
+    "rows_2": 0.19167555464049546,
+    "rows_3": 0.1778783361091592
+  },
+  "timeout": false,
+  "train_seed": 18174449551564679994,
+  "unique_units": 8,
+  "unit_map_hash": "d9db4c709abb43a8eee3c06cea80840b52645cd10c66008c96a7d1ad87a07cb1",
+  "variant_id": "44136fa355b3"
+}

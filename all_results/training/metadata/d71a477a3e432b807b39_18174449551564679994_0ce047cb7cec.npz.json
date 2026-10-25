@@ -1,0 +1,406 @@
+{
+  "acquisition_targets": "actual train-only before/after group loss, current decoder",
+  "checkpoint_hash": "9ffbbe5dad5956d401c69c8ad4ce973bc51fbf7faf02af989f096c1fd1eef142",
+  "cuda_peak_allocated_bytes": 19732480,
+  "data_hash": "6df22e62dbe03386e066bcc4d43acfff91219e4e53bfc373a4defd6246f845f8",
+  "dataset": "movement_rss",
+  "deterministic_training": false,
+  "features": [
+    "row",
+    "column",
+    "channel",
+    "observed",
+    "paid_value",
+    "prior_mean",
+    "prior_std",
+    "fine_residual",
+    "coarse_residual",
+    "global_residual",
+    "fine_coverage",
+    "coarse_coverage",
+    "global_coverage",
+    "unit_price",
+    "budget_remaining",
+    "unit_payload_fraction"
+  ],
+  "fit_split": "train",
+  "format_version": "jar-v1",
+  "history_records": 24,
+  "model_kind": "joint",
+  "network_seed": 72098436,
+  "neural_record_ids": [
+    "movement_rss_002",
+    "movement_rss_005",
+    "movement_rss_010",
+    "movement_rss_012",
+    "movement_rss_014",
+    "movement_rss_016",
+    "movement_rss_025",
+    "movement_rss_026",
+    "movement_rss_044",
+    "movement_rss_046",
+    "movement_rss_052",
+    "movement_rss_056",
+    "movement_rss_059",
+    "movement_rss_063",
+    "movement_rss_066",
+    "movement_rss_072",
+    "movement_rss_074",
+    "movement_rss_076",
+    "movement_rss_079",
+    "movement_rss_086",
+    "movement_rss_088",
+    "movement_rss_093",
+    "movement_rss_098",
+    "movement_rss_101"
+  ],
+  "normalization_hash": "b7bf088cec339ade83f657d03d4c513530600e7b2435da037b0b09d0ee7d2273",
+  "rank": 8,
+  "record_ids": [
+    "movement_rss_002",
+    "movement_rss_005",
+    "movement_rss_010",
+    "movement_rss_012",
+    "movement_rss_014",
+    "movement_rss_016",
+    "movement_rss_025",
+    "movement_rss_026",
+    "movement_rss_044",
+    "movement_rss_046",
+    "movement_rss_052",
+    "movement_rss_056",
+    "movement_rss_059",
+    "movement_rss_063",
+    "movement_rss_066",
+    "movement_rss_072",
+    "movement_rss_074",
+    "movement_rss_076",
+    "movement_rss_079",
+    "movement_rss_086",
+    "movement_rss_088",
+    "movement_rss_093",
+    "movement_rss_098",
+    "movement_rss_101"
+  ],
+  "source_index_hash": "86b6e634470f71b67226284d31018e48d8717ce98425c978194702ea35ba4d1a",
+  "torch_cuda_version": "12.4",
+  "torch_device": "cuda:0",
+  "training_config": {
+    "actions_per_state": 4,
+    "episodes_per_epoch": 64,
+    "epochs": 40,
+    "hidden": 64,
+    "history_fraction": 1.0,
+    "image_bins": 16,
+    "impact_weight": 1.0,
+    "kind": "joint",
+    "learning_rate": 0.001,
+    "loss": "nmae",
+    "max_history_records": 24,
+    "max_train_units": 256,
+    "minimum_noise": 0.05,
+    "on_policy_steps": 3,
+    "rank": 8,
+    "time_bins": 64,
+    "tolerance": 1.0,
+    "torch_threads": 1,
+    "training_cost_model": "independent",
+    "training_cost_ratio": 4.0,
+    "training_groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    }
+  },
+  "training_environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "training_history": [
+    {
+      "epoch": 0,
+      "impact_loss": 0.8877008760464378,
+      "loss": 1.3553616092540324,
+      "reconstruction_loss": 0.2503367114113644,
+      "states": 64
+    },
+    {
+      "epoch": 1,
+      "impact_loss": 1.1233925226551946,
+      "loss": 1.5929192256880924,
+      "reconstruction_loss": 0.2581699599395506,
+      "states": 64
+    },
+    {
+      "epoch": 2,
+      "impact_loss": 0.18583693278196733,
+      "loss": 0.5871880128979683,
+      "reconstruction_loss": 0.20546781038865447,
+      "states": 64
+    },
+    {
+      "epoch": 3,
+      "impact_loss": 0.615974232860026,
+      "loss": 1.0557369778398424,
+      "reconstruction_loss": 0.23292302698246203,
+      "states": 64
+    },
+    {
+      "epoch": 4,
+      "impact_loss": 0.5268634987587575,
+      "loss": 0.9659842543769628,
+      "reconstruction_loss": 0.23355382506269962,
+      "states": 64
+    },
+    {
+      "epoch": 5,
+      "impact_loss": 0.18117656886170153,
+      "loss": 0.559787995996885,
+      "reconstruction_loss": 0.19428841842454858,
+      "states": 64
+    },
+    {
+      "epoch": 6,
+      "impact_loss": 0.11195361029240303,
+      "loss": 0.47883971116971225,
+      "reconstruction_loss": 0.18655154545558617,
+      "states": 64
+    },
+    {
+      "epoch": 7,
+      "impact_loss": 0.3105671936064027,
+      "loss": 0.734596397029236,
+      "reconstruction_loss": 0.2225223780842498,
+      "states": 64
+    },
+    {
+      "epoch": 8,
+      "impact_loss": 0.11968956972123124,
+      "loss": 0.5209285265300423,
+      "reconstruction_loss": 0.20341774984262884,
+      "states": 64
+    },
+    {
+      "epoch": 9,
+      "impact_loss": 0.3991521273856051,
+      "loss": 0.8487503010546789,
+      "reconstruction_loss": 0.23298479424556717,
+      "states": 64
+    },
+    {
+      "epoch": 10,
+      "impact_loss": 0.2351513800531393,
+      "loss": 0.63066775794141,
+      "reconstruction_loss": 0.20350701734423637,
+      "states": 64
+    },
+    {
+      "epoch": 11,
+      "impact_loss": 0.30980205588275567,
+      "loss": 0.6867300471058115,
+      "reconstruction_loss": 0.196240289718844,
+      "states": 64
+    },
+    {
+      "epoch": 12,
+      "impact_loss": 0.11978639755398035,
+      "loss": 0.4970591876190156,
+      "reconstruction_loss": 0.19126972323283553,
+      "states": 64
+    },
+    {
+      "epoch": 13,
+      "impact_loss": 0.45271784585202113,
+      "loss": 0.9070218987762928,
+      "reconstruction_loss": 0.2397832329152152,
+      "states": 64
+    },
+    {
+      "epoch": 14,
+      "impact_loss": 0.10635644842113834,
+      "loss": 0.4678818725515157,
+      "reconstruction_loss": 0.1828516210662201,
+      "states": 64
+    },
+    {
+      "epoch": 15,
+      "impact_loss": 0.4228460713493405,
+      "loss": 0.84309565089643,
+      "reconstruction_loss": 0.224966524168849,
+      "states": 64
+    },
+    {
+      "epoch": 16,
+      "impact_loss": 0.48554676232743077,
+      "loss": 0.8947211916092783,
+      "reconstruction_loss": 0.221222074716934,
+      "states": 64
+    },
+    {
+      "epoch": 17,
+      "impact_loss": 0.32538939942605793,
+      "loss": 0.7233327451394871,
+      "reconstruction_loss": 0.20802984858164564,
+      "states": 64
+    },
+    {
+      "epoch": 18,
+      "impact_loss": 0.14744282854371704,
+      "loss": 0.5237557510845363,
+      "reconstruction_loss": 0.19339459954062477,
+      "states": 64
+    },
+    {
+      "epoch": 19,
+      "impact_loss": 0.1856951890513301,
+      "loss": 0.5686357701197267,
+      "reconstruction_loss": 0.1954743037931621,
+      "states": 64
+    },
+    {
+      "epoch": 20,
+      "impact_loss": 0.19001440810097847,
+      "loss": 0.5943014284130186,
+      "reconstruction_loss": 0.21005139491171576,
+      "states": 64
+    },
+    {
+      "epoch": 21,
+      "impact_loss": 0.5303133683191845,
+      "loss": 0.955088330199942,
+      "reconstruction_loss": 0.23136115761008114,
+      "states": 64
+    },
+    {
+      "epoch": 22,
+      "impact_loss": 0.4420483690191759,
+      "loss": 0.8577012255555019,
+      "reconstruction_loss": 0.2229411288863048,
+      "states": 64
+    },
+    {
+      "epoch": 23,
+      "impact_loss": 0.17518213896255475,
+      "loss": 0.5803779810667038,
+      "reconstruction_loss": 0.21289933461230248,
+      "states": 64
+    },
+    {
+      "epoch": 24,
+      "impact_loss": 0.17605134184123017,
+      "loss": 0.5312787906150334,
+      "reconstruction_loss": 0.18289234128315002,
+      "states": 64
+    },
+    {
+      "epoch": 25,
+      "impact_loss": 0.4967496377794305,
+      "loss": 0.9266449200222269,
+      "reconstruction_loss": 0.22794858439010568,
+      "states": 64
+    },
+    {
+      "epoch": 26,
+      "impact_loss": 0.2865312433859799,
+      "loss": 0.7443505581468344,
+      "reconstruction_loss": 0.2375838384614326,
+      "states": 64
+    },
+    {
+      "epoch": 27,
+      "impact_loss": 0.16003231298964238,
+      "loss": 0.5707748932763934,
+      "reconstruction_loss": 0.2094389114063233,
+      "states": 64
+    },
+    {
+      "epoch": 28,
+      "impact_loss": 0.4391122290981002,
+      "loss": 0.8528116485103965,
+      "reconstruction_loss": 0.22196212637936696,
+      "states": 64
+    },
+    {
+      "epoch": 29,
+      "impact_loss": 0.11423449660651386,
+      "loss": 0.46610549045726657,
+      "reconstruction_loss": 0.17875424871454015,
+      "states": 64
+    },
+    {
+      "epoch": 30,
+      "impact_loss": 0.20895458081213292,
+      "loss": 0.5708389920182526,
+      "reconstruction_loss": 0.1895140410051681,
+      "states": 64
+    },
+    {
+      "epoch": 31,
+      "impact_loss": 0.23297478230961133,
+      "loss": 0.6138095501810312,
+      "reconstruction_loss": 0.19575608521699905,
+      "states": 64
+    },
+    {
+      "epoch": 32,
+      "impact_loss": 0.12107453327917028,
+      "loss": 0.5185832179849967,
+      "reconstruction_loss": 0.20116511432570405,
+      "states": 64
+    },
+    {
+      "epoch": 33,
+      "impact_loss": 0.2532800359404064,
+      "loss": 0.6561720473691821,
+      "reconstruction_loss": 0.2088454463519156,
+      "states": 64
+    },
+    {
+      "epoch": 34,
+      "impact_loss": 0.3279458366741892,
+      "loss": 0.7486412180587649,
+      "reconstruction_loss": 0.22149704117327929,
+      "states": 64
+    },
+    {
+      "epoch": 35,
+      "impact_loss": 0.48878721975779627,
+      "loss": 0.9286079155281186,
+      "reconstruction_loss": 0.23381307034287602,
+      "states": 64
+    },
+    {
+      "epoch": 36,
+      "impact_loss": 0.17892543674679473,
+      "loss": 0.5795817521866411,
+      "reconstruction_loss": 0.20619814086239785,
+      "states": 64
+    },
+    {
+      "epoch": 37,
+      "impact_loss": 0.40200126729905605,
+      "loss": 0.8409509141929448,
+      "reconstruction_loss": 0.22851892886683345,
+      "states": 64
+    },
+    {
+      "epoch": 38,
+      "impact_loss": 0.48622679931577295,
+      "loss": 0.9139081279281527,
+      "reconstruction_loss": 0.22643811407033354,
+      "states": 64
+    },
+    {
+      "epoch": 39,
+      "impact_loss": 0.3804126821924001,
+      "loss": 0.781525184866041,
+      "reconstruction_loss": 0.209225595172029,
+      "states": 64
+    }
+  ],
+  "training_seconds": 71.66503503697459,
+  "training_source": {
+    "code_hash": "4e39c09394f6a70dc3fc1cd6cb2d7929fee1c6ddea05ed75b3da0d32237eeaf0",
+    "source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f"
+  },
+  "training_subsampling": "whole units; native values",
+  "uncertainty": "learned Gaussian planning approximation; not a confidence bound"
+}
