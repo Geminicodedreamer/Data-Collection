@@ -1,0 +1,218 @@
+{
+  "checkpoint": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/metro_traffic/models/metro_traffic/joint/14614236273598859540_0ce047cb7cec.npz",
+  "config": {
+    "budget_fraction": 0.4,
+    "budget_fractions": [
+      0.4
+    ],
+    "candidates": {
+      "count": 16,
+      "max_regenerations": 1,
+      "observation_tolerance": 3.0,
+      "reconstructor": "joint"
+    },
+    "cost_model": "unit",
+    "cost_ratio": 1.0,
+    "data_layout": "current",
+    "data_release": "source-completion-20261020",
+    "data_root": "/data4/ltfeng/collection-20261021/datasets",
+    "datasets": [
+      "metro_traffic"
+    ],
+    "device": "cpu",
+    "environment_paths": {
+      "shared": "/data4/ltfeng/qmix/venv/bin/python"
+    },
+    "evaluation_scope": "formal_jar_seven40",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "execution": {
+      "memory_mb": 16384,
+      "preserve_failure_runs": true,
+      "prohibit_test_feedback": true,
+      "task_seconds": 180,
+      "training_seconds": 3600
+    },
+    "frozen_protocol_hash": "0bd6bb5d99749c409cb2986d1cba6524ac57b8b1a914a4ae935b0b46e465bf03",
+    "grid_assignments": {},
+    "groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    },
+    "initial_fraction": 0.0,
+    "loss": "nmae",
+    "manifest_name": "run_manifest.json",
+    "master_seeds": [
+      0
+    ],
+    "measurement_kind": "measured",
+    "methods": [
+      "joint_acquisition"
+    ],
+    "minimum_threshold": "1e-06",
+    "mode": "fixed_budget",
+    "native_stages": [
+      0.4
+    ],
+    "native_training_rates": [
+      0.4
+    ],
+    "output": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/metro_traffic",
+    "policy": {
+      "action_limit": 3,
+      "batch_fraction": 0.1,
+      "batch_size": 4,
+      "cost_weight": 1.0,
+      "exploration_slot": true,
+      "impact_chunk_size": 512,
+      "lookahead_depth": 2,
+      "max_plan_evaluations": 4096,
+      "outcome_samples": 2
+    },
+    "protocol": "quality-acquisition-v1",
+    "quality_level": "medium",
+    "quality_levels": [
+      "medium"
+    ],
+    "queries": {
+      "metro_traffic": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ]
+    },
+    "reconstructor": "joint",
+    "reconstructors": [
+      "joint"
+    ],
+    "record_limit": null,
+    "resume": true,
+    "sample_manifest": "/data4/ltfeng/collection-single-20261021-r1/queue/versions/jar-seven40-20261022-r1/panel.json",
+    "scope_revision": "fastcore40-seven-s0-r11",
+    "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+    "split": "test",
+    "strict": false,
+    "suite_path": "/data4/ltfeng/collection-single-20261021-r1/queue/configs/jar-seven40-20261022-r1/metro_traffic.json",
+    "threshold_reference": "interpolation",
+    "tolerance": 1.0,
+    "training_grid": [
+      {
+        "actions_per_state": 4,
+        "episodes_per_epoch": 64,
+        "epochs": 40,
+        "hidden": 64,
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "impact_weight": 1.0,
+        "learning_rate": 0.001,
+        "max_history_records": 24,
+        "max_train_units": 256,
+        "minimum_noise": 0.05,
+        "on_policy_steps": 3,
+        "rank": 8,
+        "time_bins": 64,
+        "torch_threads": 1,
+        "training_cost_model": "independent",
+        "training_cost_ratio": 4.0
+      }
+    ],
+    "tuning_records": 8,
+    "variant_id": "44136fa355b3",
+    "verifier": {
+      "allocation": "round_robin",
+      "alpha": 0.05,
+      "budget_share": 1.0,
+      "design": "sequential",
+      "enabled": true,
+      "max_draws": 512,
+      "on_unsupported_loss": "estimated_only"
+    }
+  },
+  "data_root": "/data4/ltfeng/collection-20261021/datasets",
+  "dataset": "metro_traffic",
+  "device": "cpu",
+  "directory": "/data4/ltfeng/collection-single-20261021-r1/artifacts/jar-seven40-20261022-r1/metro_traffic/runs/45c9a02d546924d1a32d75e00ddf922351cad6947d873081d4d5ea168410f2c6",
+  "identity": {
+    "audit_seed": 6894504990586879755,
+    "candidate_count": 16,
+    "candidate_generator": "joint",
+    "candidate_seed": 13653939683857363120,
+    "checkpoint_hash": "26850a0b8a3c292db32dd83ecf217a47c3abf5d9f28eb09e55ffa4229e0459a1",
+    "code_hash": "78487c8013528cfd9088965aaedc182532d6e433fcdd025326fc895f852ae01b",
+    "config_hash": "ea4a3b017d397f8b7f264a46cbef2a246ec16ea78b8fc84f3f7db56d0b1586c9",
+    "data_hash": "4e27539ca2c29f87b19a7533053bfad4a7a6e966a513ca7307bc983b79966a78",
+    "environment_id": "fa18271bb8161823713ab136552096b63a157237208f7242a09d29e74a22d0e8",
+    "master_seed": 0,
+    "model_references": [
+      {
+        "checkpoint_hash": "42345d69ab6ab0524950363d0e96ec69b2e5fa8ea42e0f298b87f47c1ef0d346",
+        "dataset": "metro_traffic",
+        "deterministic_training": false,
+        "environment_id": "fa18271bb8161823713ab136552096b63a157237208f7242a09d29e74a22d0e8",
+        "kind": "joint",
+        "train_seed": 14614236273598859540,
+        "training_seconds": 57.345739830998355
+      }
+    ],
+    "offline_training_seconds": 57.345739830998355,
+    "policy_seed": 10594193174759548472,
+    "run_id": "45c9a02d546924d1a32d75e00ddf922351cad6947d873081d4d5ea168410f2c6",
+    "source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+    "train_seed": 14614236273598859540
+  },
+  "layout": "current",
+  "method": "joint_acquisition",
+  "native_checkpoints": null,
+  "queries": [
+    {
+      "column": 0,
+      "group": "global",
+      "op": "AVG"
+    },
+    {
+      "column": 0,
+      "group": "rows_0",
+      "op": "SUM"
+    },
+    {
+      "column": 0,
+      "group": "global",
+      "op": "COUNT",
+      "threshold": 0.0
+    }
+  ],
+  "sample_id": "metro_traffic_metro_traffic_0045864",
+  "split": "test",
+  "stopper_checkpoint": null,
+  "thresholds": {
+    "columns_0": 0.018817289528318952,
+    "columns_1": 1e-06,
+    "columns_2": 0.25176049813467344,
+    "columns_3": 0.19870838498915278,
+    "default": 0.10072684951554446,
+    "global": 0.10072684951554446,
+    "rows_0": 0.08758173059637042,
+    "rows_1": 0.09795838624909786,
+    "rows_2": 0.07432983116045427,
+    "rows_3": 0.11153192075084148
+  }
+}

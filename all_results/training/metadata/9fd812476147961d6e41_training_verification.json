@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "checkpoint_hash": "d77afdd9277e6bd1d52049c3ecb1a27c389806d8a6da1877743151b05db4c0b7",
+    "completion_device": "cuda:0",
+    "cuda_peak_allocated_bytes": 34491904,
+    "dataset": "movement_rss",
+    "epochs": 200,
+    "fingerprint": "0952aa67692a684ce99843d7b27cf6ba3ada3122617103dbe47801a5cdb352c5",
+    "layout": {
+      "dataset": "movement_rss",
+      "features": 4,
+      "geometry": "normalized_local_index_lattice",
+      "grid_shape": [
+        128,
+        1
+      ],
+      "grouped": true,
+      "observation_unit": "one 8 Hz timestamp, all four anchor RSS channels together"
+    },
+    "method": "dr_cell",
+    "normalization_hash": "b7bf088cec339ade83f657d03d4c513530600e7b2435da037b0b09d0ee7d2273",
+    "optimizer_updates": 74643,
+    "recipe_hash": "3a13a152a41a3e6ce135244eb942a6934aeac6cd996ce93b48c6c78e48bb5b5a",
+    "reward_contract": "training-only oracle normalized MAE; no validation/test feedback",
+    "source": {
+      "code_hash": "50427c7c82765a75da9509671d00cfb89cc89a6b8d1fe8995bb853c712e87d48",
+      "dr_cell_code_hash": "37dc7328c1c7912aed4b8f4d9b3d701753fbbd0e21667d173996be70e949c9a6",
+      "shared_benchmark_source": {
+        "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+        "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+      },
+      "source_commit": "dr-cell-adapter-37dc7328c1c7912a"
+    },
+    "split": "train",
+    "torch_device": "cuda",
+    "training_fields": 24,
+    "training_record_ids": [
+      "movement_rss_005",
+      "movement_rss_007",
+      "movement_rss_009",
+      "movement_rss_011",
+      "movement_rss_018",
+      "movement_rss_025",
+      "movement_rss_031",
+      "movement_rss_033",
+      "movement_rss_034",
+      "movement_rss_039",
+      "movement_rss_040",
+      "movement_rss_045",
+      "movement_rss_049",
+      "movement_rss_050",
+      "movement_rss_062",
+      "movement_rss_066",
+      "movement_rss_067",
+      "movement_rss_081",
+      "movement_rss_083",
+      "movement_rss_084",
+      "movement_rss_086",
+      "movement_rss_089",
+      "movement_rss_091",
+      "movement_rss_102"
+    ],
+    "training_seconds": 538.3517517680011,
+    "training_sequence": "common tiles ordered within record; reset history at record boundary"
+  },
+  "protocol": "/data4/ltfeng/qmix-budget235-20261023/drcell/protocols/movement_rss/protocol.json",
+  "verified": true
+}

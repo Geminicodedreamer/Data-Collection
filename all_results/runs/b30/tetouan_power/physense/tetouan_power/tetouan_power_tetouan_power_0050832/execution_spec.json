@@ -1,0 +1,222 @@
+{
+  "checkpoint": null,
+  "config": {
+    "budget_fraction": 0.3,
+    "budget_fractions": [
+      0.3
+    ],
+    "candidates": {
+      "count": 16,
+      "max_regenerations": 1,
+      "observation_tolerance": 3.0,
+      "reconstructor": "native"
+    },
+    "cost_model": "unit",
+    "cost_ratio": 1.0,
+    "data_layout": "current",
+    "data_release": "source-completion-20261020",
+    "data_root": "/data4/ltfeng/qmix-budget235-20261023/datasets",
+    "datasets": [
+      "tetouan_power"
+    ],
+    "device": "cuda",
+    "environment_paths": {
+      "dspo": "/data4/ltfeng/qmix/venv/bin/python",
+      "pga_dps": "/data4/ltfeng/qmix/venv/bin/python",
+      "physense": "/data4/ltfeng/qmix/venv/bin/python",
+      "sgp_aipp": "/data4/ltfeng/qmix/sgp-env/bin/python",
+      "shared": "/data4/ltfeng/qmix/venv/bin/python"
+    },
+    "evaluation_scope": "formal_seven_budget235",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "execution": {
+      "memory_mb": 16384,
+      "preserve_failure_runs": true,
+      "prohibit_test_feedback": true,
+      "task_seconds": 180,
+      "training_seconds": 3600
+    },
+    "frozen_protocol_hash": "82db594bf4d14b260567131bba0a441c50a42c981d4ed6b8853dc122335ab92f",
+    "grid_assignments": {},
+    "groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    },
+    "initial_fraction": 0.0,
+    "loss": "nmae",
+    "manifest_name": "run_manifest.json",
+    "master_seeds": [
+      0
+    ],
+    "measurement_kind": "measured",
+    "methods": [
+      "physense"
+    ],
+    "minimum_threshold": "1e-06",
+    "mode": "fixed_budget",
+    "native_stages": [
+      0.3
+    ],
+    "native_training_rates": [
+      0.3
+    ],
+    "output": "/data4/ltfeng/qmix-budget235-20261023/evaluation/b30/tetouan_power/baseline",
+    "policy": {
+      "action_limit": 4,
+      "batch_fraction": 0.1,
+      "batch_size": 4,
+      "lookahead_depth": 1,
+      "planner_seconds": 1.0
+    },
+    "protocol": "quality-acquisition-v1",
+    "quality_level": "medium",
+    "quality_levels": [
+      "medium"
+    ],
+    "queries": {
+      "tetouan_power": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ]
+    },
+    "reconstructor": "native",
+    "reconstructors": [
+      "native"
+    ],
+    "record_limit": null,
+    "resume": true,
+    "sample_manifest": "/data4/ltfeng/qmix-budget235-20261023/queue/panel.json",
+    "scope_revision": "seven-budget235-gpu-20261023",
+    "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+    "split": "test",
+    "strict": false,
+    "suite_path": "/data4/ltfeng/qmix-budget235-20261023/queue/configs/b30_tetouan_power_baseline_evaluate.json",
+    "threshold_reference": "interpolation",
+    "tolerance": 1.0,
+    "training_grid": [
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 8,
+        "time_bins": 64
+      },
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 16,
+        "time_bins": 64
+      }
+    ],
+    "tuning_records": 8,
+    "variant_id": "44136fa355b3",
+    "verifier": {
+      "allocation": "round_robin",
+      "alpha": 0.05,
+      "budget_share": 1.0,
+      "design": "sequential",
+      "enabled": true,
+      "max_draws": 512,
+      "on_unsupported_loss": "estimated_only"
+    }
+  },
+  "data_root": "/data4/ltfeng/collection-20261021/datasets",
+  "dataset": "tetouan_power",
+  "device": "cuda",
+  "directory": "/data4/ltfeng/qmix-budget235-20261023/evaluation/b30/tetouan_power/baseline/runs/e8750e034dae019defeae6e98650ef3798fb64798df3eaf2a06a576e55bda468",
+  "identity": {
+    "audit_seed": 9339169173326422216,
+    "candidate_count": null,
+    "candidate_generator": "native_decoder",
+    "candidate_seed": 11186036519915493423,
+    "checkpoint_hash": "c7b564aca375f0e71249245612b06fd9663c51e533b957bdd4c17dc7655c3a6c",
+    "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+    "config_hash": "d6ad3466711f4dd0dbc1c3aafb8d6490c199c6dd43e1d96de6e440db35a52342",
+    "data_hash": "53c4192d3e32b6a0531228fb6e42a7a977fe868b18110559e061bcc6ac0647d6",
+    "effective_task_seconds": 180,
+    "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "master_seed": 0,
+    "model_references": [
+      {
+        "checkpoint_hash": "20536a655ea13a259e05bedb343be2e97c22328b42ae406d0a3fb45328a26f50",
+        "dataset": "tetouan_power",
+        "deterministic_training": false,
+        "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+        "kind": "physense",
+        "train_seed": 11872766451764790747,
+        "training_seconds": 108.39270212102565
+      }
+    ],
+    "offline_training_seconds": 108.39270212102565,
+    "policy_seed": 12287418081855152465,
+    "run_id": "e8750e034dae019defeae6e98650ef3798fb64798df3eaf2a06a576e55bda468",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33",
+    "train_seed": 11872766451764790747
+  },
+  "layout": "current",
+  "method": "physense",
+  "native_checkpoints": {
+    "0.3": "/data4/ltfeng/qmix-budget235-20261023/models/native/b30/tetouan_power/physense/models/tetouan_power/physense/11872766451764790747_a23d2d28b753.checkpoint"
+  },
+  "queries": [
+    {
+      "column": 0,
+      "group": "global",
+      "op": "AVG"
+    },
+    {
+      "column": 0,
+      "group": "rows_0",
+      "op": "SUM"
+    },
+    {
+      "column": 0,
+      "group": "global",
+      "op": "COUNT",
+      "threshold": 0.0
+    }
+  ],
+  "sample_id": "tetouan_power_tetouan_power_0050832",
+  "split": "test",
+  "stopper_checkpoint": null,
+  "thresholds": {
+    "columns_0": 0.018158729933249955,
+    "columns_1": 0.01450304457795762,
+    "columns_2": 0.030289411372122044,
+    "columns_3": 0.022155311857103052,
+    "default": 0.02246619609381101,
+    "global": 0.02246619609381101,
+    "rows_0": 0.013844792426302734,
+    "rows_1": 0.018859412224640413,
+    "rows_2": 0.03226206786827713,
+    "rows_3": 0.02057162403762566
+  }
+}

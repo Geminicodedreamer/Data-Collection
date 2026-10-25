@@ -1,0 +1,91 @@
+{
+  "column_mae": {
+    "0": 4.901082308922889,
+    "1": 7.66093054223275,
+    "2": 1.050969295900117,
+    "3": 114.3146231376731,
+    "4": 49.277725106959835,
+    "5": 4428.631055400521,
+    "6": 3258.9101847114543,
+    "7": 5499.589356997214
+  },
+  "first_true_quality_cost_offline_only": null,
+  "fixed_nmae": 0.5725053559761215,
+  "group_losses": {
+    "columns_0": 0.634407174767548,
+    "columns_1": 0.42286440984891027,
+    "columns_2": 0.48605788261393446,
+    "columns_3": 0.7466919566740935,
+    "global": 0.5725053559761215,
+    "rows_0": 0.6734226964474674,
+    "rows_1": 0.5639835663513975,
+    "rows_2": 0.5015607210936095,
+    "rows_3": 0.5510544400120119
+  },
+  "independent_unit": "week_block_2503",
+  "mse": 15405472.887859754,
+  "prediction_hash": "5788b6d52bf17d4f083ba3af2ca42325c95028c2b2dc37fa97f5ef6aef11697b",
+  "queries": [
+    {
+      "error": 4.901082308922891,
+      "estimate": 16.52292258670067,
+      "query": {
+        "column": 0,
+        "group": "global",
+        "op": "AVG"
+      },
+      "status": "evaluated",
+      "target_entries": 144,
+      "truth": 11.621840277777778
+    },
+    {
+      "error": 287.2147354578948,
+      "estimate": 571.5447354578948,
+      "query": {
+        "column": 0,
+        "group": "rows_0",
+        "op": "SUM"
+      },
+      "status": "evaluated",
+      "target_entries": 36,
+      "truth": 284.33000000000004
+    },
+    {
+      "error": 0,
+      "estimate": 144,
+      "query": {
+        "column": 0,
+        "group": "global",
+        "op": "COUNT",
+        "threshold": 0.0
+      },
+      "status": "evaluated",
+      "target_entries": 144,
+      "truth": 144
+    }
+  ],
+  "reference_hash": "7e92cc3f326b1403ebf73b6c0a49d0e98bca56379dda6a07028b5b4129d6b8be",
+  "remaining_mae": 2781.0178808672354,
+  "remaining_nmae": 0.9530725001220983,
+  "rho": 48.64086623415745,
+  "target_hash": "6a02adce35f4490914aafa27578219088dbfcf341e5396ebea0a23d7c7d3e547",
+  "trajectory": [
+    {
+      "cost": 460.0,
+      "fixed_nmae": 0.5725053559761215,
+      "remaining_nmae": 0.9530725001220983,
+      "rho": 48.64086623415745,
+      "snapshot": "0000000.npz",
+      "true_quality_pass": false
+    },
+    {
+      "cost": 460.0,
+      "fixed_nmae": 0.5725053559761215,
+      "remaining_nmae": 0.9530725001220983,
+      "rho": 48.64086623415745,
+      "snapshot": "0000001.npz",
+      "true_quality_pass": false
+    }
+  ],
+  "true_quality_pass": false
+}

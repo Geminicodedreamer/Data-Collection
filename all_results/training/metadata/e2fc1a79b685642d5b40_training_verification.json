@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "checkpoint_hash": "d96b4f85faf76afdf88a33714d7f6f7c2d7147704504f5cb7c00a6a8abe6bcf9",
+    "completion_device": "cuda:0",
+    "cuda_peak_allocated_bytes": 34496000,
+    "dataset": "har",
+    "epochs": 200,
+    "fingerprint": "66c7e154a62aa0bd58f60630986bdcd0b383bf0a359b5bf02c118acb8bfdc6c2",
+    "layout": {
+      "dataset": "har",
+      "features": 6,
+      "geometry": "normalized_local_index_lattice",
+      "grid_shape": [
+        128,
+        1
+      ],
+      "grouped": true,
+      "observation_unit": "one timestamp, all six channels together"
+    },
+    "method": "dr_cell",
+    "normalization_hash": "13cb770c9e54647269b9172b4c0b6d9d3ece5db7e50937f1f67acb47326a9360",
+    "optimizer_updates": 293457,
+    "recipe_hash": "284c86d390192eb577d795392594804bed685295e4336056a46977a11ced7fd2",
+    "reward_contract": "training-only oracle normalized MAE; no validation/test feedback",
+    "source": {
+      "code_hash": "50427c7c82765a75da9509671d00cfb89cc89a6b8d1fe8995bb853c712e87d48",
+      "dr_cell_code_hash": "37dc7328c1c7912aed4b8f4d9b3d701753fbbd0e21667d173996be70e949c9a6",
+      "shared_benchmark_source": {
+        "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+        "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+      },
+      "source_commit": "dr-cell-adapter-37dc7328c1c7912a"
+    },
+    "split": "train",
+    "torch_device": "cuda",
+    "training_fields": 24,
+    "training_record_ids": [
+      "har_00225",
+      "har_00325",
+      "har_00737",
+      "har_00792",
+      "har_01071",
+      "har_01457",
+      "har_01663",
+      "har_02087",
+      "har_02259",
+      "har_02284",
+      "har_02603",
+      "har_03093",
+      "har_03141",
+      "har_03317",
+      "har_03514",
+      "har_03692",
+      "har_03837",
+      "har_04110",
+      "har_04687",
+      "har_05087",
+      "har_05451",
+      "har_06153",
+      "har_06334",
+      "har_07169"
+    ],
+    "training_seconds": 2010.997381891997,
+    "training_sequence": "common tiles ordered within record; reset history at record boundary"
+  },
+  "protocol": "/data4/ltfeng/qmix-budget235-20261023/drcell/protocols/har/protocol.json",
+  "verified": true
+}

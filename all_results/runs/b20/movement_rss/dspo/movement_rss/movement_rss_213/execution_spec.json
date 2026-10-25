@@ -1,0 +1,222 @@
+{
+  "checkpoint": null,
+  "config": {
+    "budget_fraction": 0.2,
+    "budget_fractions": [
+      0.2
+    ],
+    "candidates": {
+      "count": 16,
+      "max_regenerations": 1,
+      "observation_tolerance": 3.0,
+      "reconstructor": "native"
+    },
+    "cost_model": "unit",
+    "cost_ratio": 1.0,
+    "data_layout": "current",
+    "data_release": "source-completion-20261020",
+    "data_root": "/data4/ltfeng/qmix-budget235-20261023/datasets",
+    "datasets": [
+      "movement_rss"
+    ],
+    "device": "cuda",
+    "environment_paths": {
+      "dspo": "/data4/ltfeng/qmix/venv/bin/python",
+      "pga_dps": "/data4/ltfeng/qmix/venv/bin/python",
+      "physense": "/data4/ltfeng/qmix/venv/bin/python",
+      "sgp_aipp": "/data4/ltfeng/qmix/sgp-env/bin/python",
+      "shared": "/data4/ltfeng/qmix/venv/bin/python"
+    },
+    "evaluation_scope": "formal_seven_budget235",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "execution": {
+      "memory_mb": 16384,
+      "preserve_failure_runs": true,
+      "prohibit_test_feedback": true,
+      "task_seconds": 180,
+      "training_seconds": 3600
+    },
+    "frozen_protocol_hash": "8893c7ab775be19ed5509185e8ef47cfff715ebeaa28406280887bbdea915cd7",
+    "grid_assignments": {},
+    "groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    },
+    "initial_fraction": 0.0,
+    "loss": "nmae",
+    "manifest_name": "run_manifest.json",
+    "master_seeds": [
+      0
+    ],
+    "measurement_kind": "measured",
+    "methods": [
+      "dspo"
+    ],
+    "minimum_threshold": "1e-06",
+    "mode": "fixed_budget",
+    "native_stages": [
+      0.2
+    ],
+    "native_training_rates": [
+      0.2
+    ],
+    "output": "/data4/ltfeng/qmix-budget235-20261023/evaluation/b20/movement_rss/baseline",
+    "policy": {
+      "action_limit": 4,
+      "batch_fraction": 0.1,
+      "batch_size": 4,
+      "lookahead_depth": 1,
+      "planner_seconds": 1.0
+    },
+    "protocol": "quality-acquisition-v1",
+    "quality_level": "medium",
+    "quality_levels": [
+      "medium"
+    ],
+    "queries": {
+      "movement_rss": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ]
+    },
+    "reconstructor": "native",
+    "reconstructors": [
+      "native"
+    ],
+    "record_limit": null,
+    "resume": true,
+    "sample_manifest": "/data4/ltfeng/qmix-budget235-20261023/queue/panel.json",
+    "scope_revision": "seven-budget235-gpu-20261023",
+    "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+    "split": "test",
+    "strict": false,
+    "suite_path": "/data4/ltfeng/qmix-budget235-20261023/queue/configs/b20_movement_rss_baseline_evaluate.json",
+    "threshold_reference": "interpolation",
+    "tolerance": 1.0,
+    "training_grid": [
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 8,
+        "time_bins": 64
+      },
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 16,
+        "time_bins": 64
+      }
+    ],
+    "tuning_records": 8,
+    "variant_id": "44136fa355b3",
+    "verifier": {
+      "allocation": "round_robin",
+      "alpha": 0.05,
+      "budget_share": 1.0,
+      "design": "sequential",
+      "enabled": true,
+      "max_draws": 512,
+      "on_unsupported_loss": "estimated_only"
+    }
+  },
+  "data_root": "/data4/ltfeng/collection-20261021/datasets",
+  "dataset": "movement_rss",
+  "device": "cuda",
+  "directory": "/data4/ltfeng/qmix-budget235-20261023/evaluation/b20/movement_rss/baseline/runs/d59eea09bfea451861c4e113ce5c6015942cf2da44ab7d2a75cb4c0af4329aef",
+  "identity": {
+    "audit_seed": 18421396904607210252,
+    "candidate_count": null,
+    "candidate_generator": "native_decoder",
+    "candidate_seed": 3426271830528528584,
+    "checkpoint_hash": "71803d65d08d5f67241bdb03a5f74988e7174d486d813929b2b205a5bc01f1fb",
+    "code_hash": "ba5f9744383340916f22030f8a714af94ac848b417d5ab745155f982eb9cc7cc",
+    "config_hash": "ed6af25baaaed139a665017519c5675ad6cc845aaabc4fbb21cc39a4c648b1f2",
+    "data_hash": "6df22e62dbe03386e066bcc4d43acfff91219e4e53bfc373a4defd6246f845f8",
+    "effective_task_seconds": 180,
+    "environment_id": "22d7024a1ad8de3ec9b91a9ff280f3386670e0cdf88d1f3156172bfe0d45d3cd",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "master_seed": 0,
+    "model_references": [
+      {
+        "checkpoint_hash": "62ec22e672243f40b18e9e9a4eb192c66a8ed36a14486d6fe5f3c70a86ce1bd6",
+        "dataset": "movement_rss",
+        "deterministic_training": false,
+        "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+        "kind": "dspo",
+        "train_seed": 4424498306577383065,
+        "training_seconds": 10.434222148003755
+      }
+    ],
+    "offline_training_seconds": 10.434222148003755,
+    "policy_seed": 16660988596107268806,
+    "run_id": "d59eea09bfea451861c4e113ce5c6015942cf2da44ab7d2a75cb4c0af4329aef",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33",
+    "train_seed": 4424498306577383065
+  },
+  "layout": "current",
+  "method": "dspo",
+  "native_checkpoints": {
+    "0.2": "/data4/ltfeng/qmix-budget235-20261023/models/native/b20/movement_rss/dspo/models/movement_rss/dspo/4424498306577383065_02ab73a6781c.checkpoint"
+  },
+  "queries": [
+    {
+      "column": 0,
+      "group": "global",
+      "op": "AVG"
+    },
+    {
+      "column": 0,
+      "group": "rows_0",
+      "op": "SUM"
+    },
+    {
+      "column": 0,
+      "group": "global",
+      "op": "COUNT",
+      "threshold": 0.0
+    }
+  ],
+  "sample_id": "movement_rss_213",
+  "split": "test",
+  "stopper_checkpoint": null,
+  "thresholds": {
+    "columns_0": 0.1105861437931048,
+    "columns_1": 0.2557980064277961,
+    "columns_2": 0.24250109923575966,
+    "columns_3": 0.18713417022646833,
+    "default": 0.19858087561919757,
+    "global": 0.19858087561919757,
+    "rows_0": 0.15182779039961464,
+    "rows_1": 0.18211253815568418,
+    "rows_2": 0.19167555464049546,
+    "rows_3": 0.1778783361091592
+  }
+}

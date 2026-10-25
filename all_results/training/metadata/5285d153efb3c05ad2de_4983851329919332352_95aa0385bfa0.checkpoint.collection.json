@@ -1,0 +1,316 @@
+{
+  "capabilities": {
+    "budget_dependent": true,
+    "implementation_label": "reference-core direct-observation port",
+    "native_rounds": false,
+    "requires_training": true,
+    "supports_anytime": false,
+    "supports_external_observations": false,
+    "supports_heterogeneous_costs": false
+  },
+  "checkpoint_hash": "4701ef2cec75fb31dc93ce9dcfec204a04e258e0604ce002b7a31e36ade88a59",
+  "config": {
+    "depth": 12,
+    "flow_steps": 10,
+    "head_dim": 32,
+    "heads": 8,
+    "learning_rate": 0.0002,
+    "patch_size": [
+      3,
+      3
+    ],
+    "placement_epochs": 20,
+    "placement_lr": 0.0002,
+    "pretrain_epochs": 20,
+    "rate": 0.4,
+    "repulsion": 0,
+    "seed": 87240704,
+    "tiles_per_record": 2,
+    "training_record_ids": {
+      "room_occupancy": [
+        "room_occupancy_0001104",
+        "room_occupancy_0006445",
+        "room_occupancy_0004581",
+        "room_occupancy_0004035",
+        "room_occupancy_0007053",
+        "room_occupancy_0001031",
+        "room_occupancy_0005621",
+        "room_occupancy_0005094",
+        "room_occupancy_0002593",
+        "room_occupancy_0007021",
+        "room_occupancy_0000798",
+        "room_occupancy_0005917",
+        "room_occupancy_0004970",
+        "room_occupancy_0003946",
+        "room_occupancy_0000325",
+        "room_occupancy_0005577",
+        "room_occupancy_0004273",
+        "room_occupancy_0002169",
+        "room_occupancy_0001292",
+        "room_occupancy_0006983",
+        "room_occupancy_0004820",
+        "room_occupancy_0002934",
+        "room_occupancy_0000758",
+        "room_occupancy_0005401"
+      ]
+    },
+    "width": 374
+  },
+  "data_hash": "68a7c5d4558e28b0b6e79e2b645712182fa5fc1cc565bc0d17819d2d1961647c",
+  "dataset": "room_occupancy",
+  "fidelity": "baselines/physense/FIDELITY.md",
+  "field_visits": 1920,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 1.9336045781771343,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 1,
+      "loss": 1.9349223958949249,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 2,
+      "loss": 1.70007253314058,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 3,
+      "loss": 1.4419619925320148,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 4,
+      "loss": 1.2451039322962363,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 5,
+      "loss": 1.1329892681290705,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 6,
+      "loss": 1.0111044856409233,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 7,
+      "loss": 0.7840455329666535,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 8,
+      "loss": 0.7572312615811825,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 9,
+      "loss": 0.788429256528616,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 10,
+      "loss": 0.7059409093732635,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 11,
+      "loss": 0.62876539491117,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 12,
+      "loss": 0.6162065044045448,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 13,
+      "loss": 0.5964592855113248,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 14,
+      "loss": 0.5330859588769575,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 15,
+      "loss": 0.5112920443837842,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 16,
+      "loss": 0.5387154931668192,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 17,
+      "loss": 0.48377442561710876,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 18,
+      "loss": 0.5227041803300381,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 19,
+      "loss": 0.5002171581145376,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 0,
+      "loss": 0.6088465618280073,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 1,
+      "loss": 0.695565470882381,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 2,
+      "loss": 0.6550080433177451,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 3,
+      "loss": 0.639285827986896,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 4,
+      "loss": 0.618935119593516,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 5,
+      "loss": 0.6263493228082856,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 6,
+      "loss": 0.577275816972057,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 7,
+      "loss": 0.6366685371225079,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 8,
+      "loss": 0.6357900860408942,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 9,
+      "loss": 0.6324045177704344,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 10,
+      "loss": 0.6112133082157621,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 11,
+      "loss": 0.651419645252948,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 12,
+      "loss": 0.6610788758844137,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 13,
+      "loss": 0.6056048358635356,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 14,
+      "loss": 0.640264273310701,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 15,
+      "loss": 0.633717123263826,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 16,
+      "loss": 0.6636079281258086,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 17,
+      "loss": 0.6682398195844144,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 18,
+      "loss": 0.6638710643164814,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 19,
+      "loss": 0.5974491705807546,
+      "stage": "projected_flow_matching_placement"
+    }
+  ],
+  "layout": {
+    "dataset": "room_occupancy",
+    "features": 1,
+    "geometry": "normalized_local_index_lattice",
+    "grid_shape": [
+      32,
+      8
+    ],
+    "grouped": false,
+    "observation_unit": "one channel reading at one timestamp"
+  },
+  "method": "physense",
+  "normalization_hash": "6ea3a66c5ddb3e4d628cf8dc6d12368f3125a27eedeac9be9f4e31b5edc1e47a",
+  "split": "train",
+  "training_environment_id": "22d7024a1ad8de3ec9b91a9ff280f3386670e0cdf88d1f3156172bfe0d45d3cd",
+  "training_field_limit": 48,
+  "training_fields_provided": 48,
+  "training_population_records": 24,
+  "training_record_ids": [
+    "room_occupancy_0000325",
+    "room_occupancy_0000758",
+    "room_occupancy_0000798",
+    "room_occupancy_0001031",
+    "room_occupancy_0001104",
+    "room_occupancy_0001292",
+    "room_occupancy_0002169",
+    "room_occupancy_0002593",
+    "room_occupancy_0002934",
+    "room_occupancy_0003946",
+    "room_occupancy_0004035",
+    "room_occupancy_0004273",
+    "room_occupancy_0004581",
+    "room_occupancy_0004820",
+    "room_occupancy_0004970",
+    "room_occupancy_0005094",
+    "room_occupancy_0005401",
+    "room_occupancy_0005577",
+    "room_occupancy_0005621",
+    "room_occupancy_0005917",
+    "room_occupancy_0006445",
+    "room_occupancy_0006983",
+    "room_occupancy_0007021",
+    "room_occupancy_0007053"
+  ],
+  "training_record_limit": null,
+  "training_records": 24,
+  "training_seconds": 109.37852669499989,
+  "training_source": {
+    "code_hash": "d1c3c0d51ad4f8adbaa1a1aa11ef6bb88e28c1f964185f2e09cf5d4fc352febc",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+  }
+}

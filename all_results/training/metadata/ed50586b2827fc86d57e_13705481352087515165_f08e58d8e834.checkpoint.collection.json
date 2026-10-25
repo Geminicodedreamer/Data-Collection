@@ -1,0 +1,152 @@
+{
+  "capabilities": {
+    "budget_dependent": true,
+    "implementation_label": "reference-core direct-observation port",
+    "native_rounds": true,
+    "requires_training": true,
+    "supports_anytime": false,
+    "supports_external_observations": false,
+    "supports_heterogeneous_costs": false
+  },
+  "checkpoint_hash": "aa17e538971bad123d074387d9ba2929161ef249f2928ded66f35be0f20282f5",
+  "config": {
+    "epochs": 8,
+    "group_fraction": 0.3,
+    "learning_rate": 0.0002,
+    "logit_learning_rate": 0.002,
+    "prior_fraction": 0.3,
+    "rate": 0.5,
+    "seed": 1256894493,
+    "temperature": 2,
+    "tiles_per_record": 2,
+    "training_record_ids": {
+      "tetouan_power": [
+        "tetouan_power_tetouan_power_0010512",
+        "tetouan_power_tetouan_power_0016272",
+        "tetouan_power_tetouan_power_0032832",
+        "tetouan_power_tetouan_power_0024336",
+        "tetouan_power_tetouan_power_0003600",
+        "tetouan_power_tetouan_power_0024192",
+        "tetouan_power_tetouan_power_0030384",
+        "tetouan_power_tetouan_power_0025056",
+        "tetouan_power_tetouan_power_0009504",
+        "tetouan_power_tetouan_power_0013392",
+        "tetouan_power_tetouan_power_0031536",
+        "tetouan_power_tetouan_power_0013824",
+        "tetouan_power_tetouan_power_0032400",
+        "tetouan_power_tetouan_power_0011952",
+        "tetouan_power_tetouan_power_0026640",
+        "tetouan_power_tetouan_power_0022320",
+        "tetouan_power_tetouan_power_0027648",
+        "tetouan_power_tetouan_power_0032256",
+        "tetouan_power_tetouan_power_0035280",
+        "tetouan_power_tetouan_power_0018288",
+        "tetouan_power_tetouan_power_0034992",
+        "tetouan_power_tetouan_power_0021024",
+        "tetouan_power_tetouan_power_0035136",
+        "tetouan_power_tetouan_power_0011232"
+      ]
+    },
+    "weight_disc": 5e-06,
+    "weight_disc_features": 1e-07,
+    "weight_mse": 1,
+    "width": 64
+  },
+  "data_hash": "53c4192d3e32b6a0531228fb6e42a7a977fe868b18110559e061bcc6ac0647d6",
+  "dataset": "tetouan_power",
+  "fidelity": "baselines/pga_dps/FIDELITY.md",
+  "field_visits": 384,
+  "history": [
+    {
+      "discriminator": 0.6706881361703078,
+      "epoch": 0,
+      "reconstruction": 0.9717545981208483
+    },
+    {
+      "discriminator": 0.45821085510154563,
+      "epoch": 1,
+      "reconstruction": 0.884530504544576
+    },
+    {
+      "discriminator": 0.35564374551177025,
+      "epoch": 2,
+      "reconstruction": 0.7103182962164283
+    },
+    {
+      "discriminator": 0.377382838477691,
+      "epoch": 3,
+      "reconstruction": 0.6072879775116841
+    },
+    {
+      "discriminator": 0.4094559758280714,
+      "epoch": 4,
+      "reconstruction": 0.5304223646720251
+    },
+    {
+      "discriminator": 0.48844771304478246,
+      "epoch": 5,
+      "reconstruction": 0.41560302923123044
+    },
+    {
+      "discriminator": 0.49619406399627525,
+      "epoch": 6,
+      "reconstruction": 0.36520203792800504
+    },
+    {
+      "discriminator": 0.5106959637875358,
+      "epoch": 7,
+      "reconstruction": 0.33313614083454013
+    }
+  ],
+  "layout": {
+    "dataset": "tetouan_power",
+    "features": 1,
+    "geometry": "normalized_local_index_lattice",
+    "grid_shape": [
+      32,
+      8
+    ],
+    "grouped": false,
+    "observation_unit": "one channel reading at one timestamp"
+  },
+  "method": "pga_dps",
+  "normalization_hash": "30e74907ad05ddf2d473acf43e8557b5d779471ff170e9c29e823e17313ec87a",
+  "split": "train",
+  "training_environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "training_field_limit": 48,
+  "training_fields_provided": 48,
+  "training_population_records": 24,
+  "training_record_ids": [
+    "tetouan_power_tetouan_power_0003600",
+    "tetouan_power_tetouan_power_0009504",
+    "tetouan_power_tetouan_power_0010512",
+    "tetouan_power_tetouan_power_0011232",
+    "tetouan_power_tetouan_power_0011952",
+    "tetouan_power_tetouan_power_0013392",
+    "tetouan_power_tetouan_power_0013824",
+    "tetouan_power_tetouan_power_0016272",
+    "tetouan_power_tetouan_power_0018288",
+    "tetouan_power_tetouan_power_0021024",
+    "tetouan_power_tetouan_power_0022320",
+    "tetouan_power_tetouan_power_0024192",
+    "tetouan_power_tetouan_power_0024336",
+    "tetouan_power_tetouan_power_0025056",
+    "tetouan_power_tetouan_power_0026640",
+    "tetouan_power_tetouan_power_0027648",
+    "tetouan_power_tetouan_power_0030384",
+    "tetouan_power_tetouan_power_0031536",
+    "tetouan_power_tetouan_power_0032256",
+    "tetouan_power_tetouan_power_0032400",
+    "tetouan_power_tetouan_power_0032832",
+    "tetouan_power_tetouan_power_0034992",
+    "tetouan_power_tetouan_power_0035136",
+    "tetouan_power_tetouan_power_0035280"
+  ],
+  "training_record_limit": null,
+  "training_records": 24,
+  "training_seconds": 26.1902911090001,
+  "training_source": {
+    "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+  }
+}

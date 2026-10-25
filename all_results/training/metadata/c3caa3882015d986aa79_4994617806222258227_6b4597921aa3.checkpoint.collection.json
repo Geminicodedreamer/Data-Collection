@@ -1,0 +1,316 @@
+{
+  "capabilities": {
+    "budget_dependent": true,
+    "implementation_label": "reference-core direct-observation port",
+    "native_rounds": false,
+    "requires_training": true,
+    "supports_anytime": false,
+    "supports_external_observations": false,
+    "supports_heterogeneous_costs": false
+  },
+  "checkpoint_hash": "5cdb6537d7a122663deef941eff6367921b66c071421451a2dfcf85d4661a387",
+  "config": {
+    "depth": 12,
+    "flow_steps": 10,
+    "head_dim": 32,
+    "heads": 8,
+    "learning_rate": 0.0002,
+    "patch_size": [
+      3,
+      3
+    ],
+    "placement_epochs": 20,
+    "placement_lr": 0.0002,
+    "pretrain_epochs": 20,
+    "rate": 0.3,
+    "repulsion": 0,
+    "seed": 548925491,
+    "tiles_per_record": 2,
+    "training_record_ids": {
+      "movement_rss": [
+        "movement_rss_089",
+        "movement_rss_040",
+        "movement_rss_102",
+        "movement_rss_025",
+        "movement_rss_033",
+        "movement_rss_081",
+        "movement_rss_009",
+        "movement_rss_018",
+        "movement_rss_067",
+        "movement_rss_007",
+        "movement_rss_050",
+        "movement_rss_062",
+        "movement_rss_049",
+        "movement_rss_005",
+        "movement_rss_084",
+        "movement_rss_086",
+        "movement_rss_034",
+        "movement_rss_039",
+        "movement_rss_083",
+        "movement_rss_031",
+        "movement_rss_045",
+        "movement_rss_011",
+        "movement_rss_091",
+        "movement_rss_066"
+      ]
+    },
+    "width": 374
+  },
+  "data_hash": "6df22e62dbe03386e066bcc4d43acfff91219e4e53bfc373a4defd6246f845f8",
+  "dataset": "movement_rss",
+  "fidelity": "baselines/physense/FIDELITY.md",
+  "field_visits": 960,
+  "history": [
+    {
+      "epoch": 0,
+      "loss": 2.1448261191447577,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 1,
+      "loss": 2.2536724656820297,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 2,
+      "loss": 2.224442020058632,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 3,
+      "loss": 2.0948554476102195,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 4,
+      "loss": 1.9634826978047688,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 5,
+      "loss": 1.8426283150911331,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 6,
+      "loss": 1.446580578883489,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 7,
+      "loss": 1.3797980795303981,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 8,
+      "loss": 1.354612613717715,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 9,
+      "loss": 1.323113923271497,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 10,
+      "loss": 1.3041033546129863,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 11,
+      "loss": 1.285395972430706,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 12,
+      "loss": 1.3717111597458522,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 13,
+      "loss": 1.2769378075997035,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 14,
+      "loss": 1.2942668894926708,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 15,
+      "loss": 1.3032949442664783,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 16,
+      "loss": 1.2888095701734226,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 17,
+      "loss": 1.3511747643351555,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 18,
+      "loss": 1.2926896636684735,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 19,
+      "loss": 1.2777007321516674,
+      "stage": "reference_flow_matching"
+    },
+    {
+      "epoch": 0,
+      "loss": 1.5701111803452175,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 1,
+      "loss": 1.555071582396825,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 2,
+      "loss": 1.6026725520690281,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 3,
+      "loss": 1.5827006846666336,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 4,
+      "loss": 1.529620240132014,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 5,
+      "loss": 1.5159213244915009,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 6,
+      "loss": 1.584686701496442,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 7,
+      "loss": 1.5210437898834546,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 8,
+      "loss": 1.5564478784799576,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 9,
+      "loss": 1.535436789194743,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 10,
+      "loss": 1.6312949806451797,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 11,
+      "loss": 1.5960574100414913,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 12,
+      "loss": 1.6061854461828868,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 13,
+      "loss": 1.5089823380112648,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 14,
+      "loss": 1.5873522013425827,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 15,
+      "loss": 1.5758479783932369,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 16,
+      "loss": 1.5897505184014638,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 17,
+      "loss": 1.5336155792077382,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 18,
+      "loss": 1.583997371296088,
+      "stage": "projected_flow_matching_placement"
+    },
+    {
+      "epoch": 19,
+      "loss": 1.6748859137296677,
+      "stage": "projected_flow_matching_placement"
+    }
+  ],
+  "layout": {
+    "dataset": "movement_rss",
+    "features": 4,
+    "geometry": "normalized_local_index_lattice",
+    "grid_shape": [
+      128,
+      1
+    ],
+    "grouped": true,
+    "observation_unit": "one 8 Hz timestamp, all four anchor RSS channels together"
+  },
+  "method": "physense",
+  "normalization_hash": "b7bf088cec339ade83f657d03d4c513530600e7b2435da037b0b09d0ee7d2273",
+  "split": "train",
+  "training_environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "training_field_limit": 48,
+  "training_fields_provided": 24,
+  "training_population_records": 24,
+  "training_record_ids": [
+    "movement_rss_005",
+    "movement_rss_007",
+    "movement_rss_009",
+    "movement_rss_011",
+    "movement_rss_018",
+    "movement_rss_025",
+    "movement_rss_031",
+    "movement_rss_033",
+    "movement_rss_034",
+    "movement_rss_039",
+    "movement_rss_040",
+    "movement_rss_045",
+    "movement_rss_049",
+    "movement_rss_050",
+    "movement_rss_062",
+    "movement_rss_066",
+    "movement_rss_067",
+    "movement_rss_081",
+    "movement_rss_083",
+    "movement_rss_084",
+    "movement_rss_086",
+    "movement_rss_089",
+    "movement_rss_091",
+    "movement_rss_102"
+  ],
+  "training_record_limit": null,
+  "training_records": 24,
+  "training_seconds": 53.76536500500515,
+  "training_source": {
+    "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+  }
+}

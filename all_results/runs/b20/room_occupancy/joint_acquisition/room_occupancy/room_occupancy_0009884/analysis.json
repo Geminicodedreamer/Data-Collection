@@ -1,0 +1,114 @@
+{
+  "column_mae": {
+    "0": 0.16941869551029742,
+    "1": 0.1708373754416137,
+    "10": 0.014671912626297688,
+    "11": 0.014409161393599972,
+    "12": 0.0,
+    "13": 0.014727606191358197,
+    "14": 0.004915906555368495,
+    "2": 0.21140268811333673,
+    "3": 0.4527586914933829,
+    "4": 0.12942369756825456,
+    "5": 0.4178329139210395,
+    "6": 0.5778417025894496,
+    "7": 2.2154556226440416,
+    "8": 0.013027852019490143,
+    "9": 0.009716483599728733
+  },
+  "first_true_quality_cost_offline_only": null,
+  "fixed_nmae": 0.19781548679743646,
+  "group_losses": {
+    "columns_0": 0.6454268283093898,
+    "columns_1": 0.029771399385983506,
+    "columns_2": 0.05014484992192586,
+    "columns_3": 0.021953330497450203,
+    "global": 0.19781548679743646,
+    "rows_0": 0.19709221492758147,
+    "rows_1": 0.20199389265858697,
+    "rows_2": 0.19332727304052574,
+    "rows_3": 0.19884856656305167
+  },
+  "independent_unit": "week_block_2506",
+  "mse": 0.4595120282253848,
+  "prediction_hash": "5b1122766f09e679959e2be0e9aabbf9301b7b01ea92989c1afca11cade829e9",
+  "queries": [
+    {
+      "error": 0.16941869551029853,
+      "estimate": 25.238168695510296,
+      "query": {
+        "column": 0,
+        "group": "global",
+        "op": "AVG"
+      },
+      "status": "evaluated",
+      "target_entries": 32,
+      "truth": 25.068749999999998
+    },
+    {
+      "error": 1.304634683253198,
+      "estimate": 201.9246346832532,
+      "query": {
+        "column": 0,
+        "group": "rows_0",
+        "op": "SUM"
+      },
+      "status": "evaluated",
+      "target_entries": 8,
+      "truth": 200.62
+    },
+    {
+      "error": 0,
+      "estimate": 32,
+      "query": {
+        "column": 0,
+        "group": "global",
+        "op": "COUNT",
+        "threshold": 0.0
+      },
+      "status": "evaluated",
+      "target_entries": 32,
+      "truth": 32
+    }
+  ],
+  "reference_hash": "790348b5a3ed983e9332f540fb20a82a6d90db72cdbf335d5fa3f264f513cc6f",
+  "remaining_mae": 0.36803669247227155,
+  "remaining_nmae": 0.24726935849679557,
+  "rho": 29771.399385983506,
+  "target_hash": "0358ae1450bbd3db6198f07bd8d43b98fe68a4836cac075a1a031271be2f30b3",
+  "trajectory": [
+    {
+      "cost": 0.0,
+      "fixed_nmae": 0.8290360205654963,
+      "remaining_nmae": 0.8290360205654963,
+      "rho": 676932.7889400744,
+      "snapshot": "0000000.npz",
+      "true_quality_pass": false
+    },
+    {
+      "cost": 48.0,
+      "fixed_nmae": 0.24693387991309187,
+      "remaining_nmae": 0.27437097768121316,
+      "rho": 134966.41147362298,
+      "snapshot": "0000001.npz",
+      "true_quality_pass": false
+    },
+    {
+      "cost": 96.0,
+      "fixed_nmae": 0.19781548679743646,
+      "remaining_nmae": 0.24726935849679557,
+      "rho": 29771.399385983506,
+      "snapshot": "0000002.npz",
+      "true_quality_pass": false
+    },
+    {
+      "cost": 96.0,
+      "fixed_nmae": 0.19781548679743646,
+      "remaining_nmae": 0.24726935849679557,
+      "rho": 29771.399385983506,
+      "snapshot": "0000003.npz",
+      "true_quality_pass": false
+    }
+  ],
+  "true_quality_pass": false
+}

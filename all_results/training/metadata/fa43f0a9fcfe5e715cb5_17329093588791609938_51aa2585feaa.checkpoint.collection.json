@@ -1,0 +1,152 @@
+{
+  "capabilities": {
+    "budget_dependent": true,
+    "implementation_label": "reference-core direct-observation port",
+    "native_rounds": true,
+    "requires_training": true,
+    "supports_anytime": false,
+    "supports_external_observations": false,
+    "supports_heterogeneous_costs": false
+  },
+  "checkpoint_hash": "f844c0fa23bffb7a64ecc65d70a043dfda6b8603055e59fb4943e5b9cc56e9f2",
+  "config": {
+    "epochs": 8,
+    "group_fraction": 0.3,
+    "learning_rate": 0.0002,
+    "logit_learning_rate": 0.002,
+    "prior_fraction": 0.3,
+    "rate": 0.3,
+    "seed": 929843794,
+    "temperature": 2,
+    "tiles_per_record": 2,
+    "training_record_ids": {
+      "movement_rss": [
+        "movement_rss_089",
+        "movement_rss_040",
+        "movement_rss_102",
+        "movement_rss_025",
+        "movement_rss_033",
+        "movement_rss_081",
+        "movement_rss_009",
+        "movement_rss_018",
+        "movement_rss_067",
+        "movement_rss_007",
+        "movement_rss_050",
+        "movement_rss_062",
+        "movement_rss_049",
+        "movement_rss_005",
+        "movement_rss_084",
+        "movement_rss_086",
+        "movement_rss_034",
+        "movement_rss_039",
+        "movement_rss_083",
+        "movement_rss_031",
+        "movement_rss_045",
+        "movement_rss_011",
+        "movement_rss_091",
+        "movement_rss_066"
+      ]
+    },
+    "weight_disc": 5e-06,
+    "weight_disc_features": 1e-07,
+    "weight_mse": 1,
+    "width": 64
+  },
+  "data_hash": "6df22e62dbe03386e066bcc4d43acfff91219e4e53bfc373a4defd6246f845f8",
+  "dataset": "movement_rss",
+  "fidelity": "baselines/pga_dps/FIDELITY.md",
+  "field_visits": 192,
+  "history": [
+    {
+      "discriminator": 0.6935348163048426,
+      "epoch": 0,
+      "reconstruction": 1.043853974590699
+    },
+    {
+      "discriminator": 0.687770480910937,
+      "epoch": 1,
+      "reconstruction": 1.0409747175872326
+    },
+    {
+      "discriminator": 0.6764769876996676,
+      "epoch": 2,
+      "reconstruction": 1.0403420800964038
+    },
+    {
+      "discriminator": 0.650496798257033,
+      "epoch": 3,
+      "reconstruction": 1.039510735621055
+    },
+    {
+      "discriminator": 0.5900112241506577,
+      "epoch": 4,
+      "reconstruction": 1.038334211955468
+    },
+    {
+      "discriminator": 0.503878753632307,
+      "epoch": 5,
+      "reconstruction": 1.0358608240882556
+    },
+    {
+      "discriminator": 0.3927333826820056,
+      "epoch": 6,
+      "reconstruction": 1.0311672327419121
+    },
+    {
+      "discriminator": 0.2794653872648875,
+      "epoch": 7,
+      "reconstruction": 1.0229172259569168
+    }
+  ],
+  "layout": {
+    "dataset": "movement_rss",
+    "features": 4,
+    "geometry": "normalized_local_index_lattice",
+    "grid_shape": [
+      128,
+      1
+    ],
+    "grouped": true,
+    "observation_unit": "one 8 Hz timestamp, all four anchor RSS channels together"
+  },
+  "method": "pga_dps",
+  "normalization_hash": "b7bf088cec339ade83f657d03d4c513530600e7b2435da037b0b09d0ee7d2273",
+  "split": "train",
+  "training_environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "training_field_limit": 48,
+  "training_fields_provided": 24,
+  "training_population_records": 24,
+  "training_record_ids": [
+    "movement_rss_005",
+    "movement_rss_007",
+    "movement_rss_009",
+    "movement_rss_011",
+    "movement_rss_018",
+    "movement_rss_025",
+    "movement_rss_031",
+    "movement_rss_033",
+    "movement_rss_034",
+    "movement_rss_039",
+    "movement_rss_040",
+    "movement_rss_045",
+    "movement_rss_049",
+    "movement_rss_050",
+    "movement_rss_062",
+    "movement_rss_066",
+    "movement_rss_067",
+    "movement_rss_081",
+    "movement_rss_083",
+    "movement_rss_084",
+    "movement_rss_086",
+    "movement_rss_089",
+    "movement_rss_091",
+    "movement_rss_102"
+  ],
+  "training_record_limit": null,
+  "training_records": 24,
+  "training_seconds": 13.840302405005787,
+  "training_source": {
+    "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+  }
+}

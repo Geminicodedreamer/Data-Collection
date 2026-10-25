@@ -1,0 +1,222 @@
+{
+  "checkpoint": null,
+  "config": {
+    "budget_fraction": 0.3,
+    "budget_fractions": [
+      0.3
+    ],
+    "candidates": {
+      "count": 16,
+      "max_regenerations": 1,
+      "observation_tolerance": 3.0,
+      "reconstructor": "native"
+    },
+    "cost_model": "unit",
+    "cost_ratio": 1.0,
+    "data_layout": "current",
+    "data_release": "source-completion-20261020",
+    "data_root": "/data4/ltfeng/qmix-budget235-20261023/datasets",
+    "datasets": [
+      "seoul_bike"
+    ],
+    "device": "cuda",
+    "environment_paths": {
+      "dspo": "/data4/ltfeng/qmix/venv/bin/python",
+      "pga_dps": "/data4/ltfeng/qmix/venv/bin/python",
+      "physense": "/data4/ltfeng/qmix/venv/bin/python",
+      "sgp_aipp": "/data4/ltfeng/qmix/sgp-env/bin/python",
+      "shared": "/data4/ltfeng/qmix/venv/bin/python"
+    },
+    "evaluation_scope": "formal_seven_budget235",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "execution": {
+      "memory_mb": 16384,
+      "preserve_failure_runs": true,
+      "prohibit_test_feedback": true,
+      "task_seconds": null,
+      "training_seconds": 3600
+    },
+    "frozen_protocol_hash": "cc9e627b91245a9ce35fbb91bdac19f11f28cf9ee76c897f72f71700a109445e",
+    "grid_assignments": {},
+    "groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    },
+    "initial_fraction": 0.0,
+    "loss": "nmae",
+    "manifest_name": "run_manifest.json",
+    "master_seeds": [
+      0
+    ],
+    "measurement_kind": "measured",
+    "methods": [
+      "sgp_aipp"
+    ],
+    "minimum_threshold": "1e-06",
+    "mode": "fixed_budget",
+    "native_stages": [
+      0.3
+    ],
+    "native_training_rates": [
+      0.3
+    ],
+    "output": "/data4/ltfeng/qmix-budget235-20261023/evaluation/b30/seoul_bike/baseline",
+    "policy": {
+      "action_limit": 4,
+      "batch_fraction": 0.1,
+      "batch_size": 4,
+      "lookahead_depth": 1,
+      "planner_seconds": 1.0
+    },
+    "protocol": "quality-acquisition-v1",
+    "quality_level": "medium",
+    "quality_levels": [
+      "medium"
+    ],
+    "queries": {
+      "seoul_bike": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ]
+    },
+    "reconstructor": "native",
+    "reconstructors": [
+      "native"
+    ],
+    "record_limit": null,
+    "resume": true,
+    "sample_manifest": "/data4/ltfeng/qmix-budget235-20261023/queue/panel.json",
+    "scope_revision": "seven-budget235-gpu-20261023",
+    "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+    "split": "test",
+    "strict": false,
+    "suite_path": "/data4/ltfeng/qmix-budget235-20261023/queue/configs/b30_seoul_bike_baseline_evaluate.json",
+    "threshold_reference": "interpolation",
+    "tolerance": 1.0,
+    "training_grid": [
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 8,
+        "time_bins": 64
+      },
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 16,
+        "time_bins": 64
+      }
+    ],
+    "tuning_records": 8,
+    "variant_id": "44136fa355b3",
+    "verifier": {
+      "allocation": "round_robin",
+      "alpha": 0.05,
+      "budget_share": 1.0,
+      "design": "sequential",
+      "enabled": true,
+      "max_draws": 512,
+      "on_unsupported_loss": "estimated_only"
+    }
+  },
+  "data_root": "/data4/ltfeng/collection-20261021/datasets",
+  "dataset": "seoul_bike",
+  "device": "cuda",
+  "directory": "/data4/ltfeng/qmix-budget235-20261023/evaluation/b30/seoul_bike/baseline/runs/11ea2c49243551d50b1cd278ad79c92784d22817dedea971cd5d36cacdf2eaba",
+  "identity": {
+    "audit_seed": 8909229775682856627,
+    "candidate_count": null,
+    "candidate_generator": "native_decoder",
+    "candidate_seed": 318364593459895504,
+    "checkpoint_hash": "1ca5a57eeea4c30df483d34ac1e10483c4648858cf5eab7cf998f8aabe966de8",
+    "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+    "config_hash": "d5bf26031d49050b1394d5eaff9427036b72c3cd074482dd63d7b90cfc59f225",
+    "data_hash": "d41bedc738be2bf522e8d3698b9563d39a59edd54d13c1a16901eacd9022e55d",
+    "effective_task_seconds": null,
+    "environment_id": "cb17867f0087f60354b1262b11660a45199b76d9a81b811670fc6134afb38837",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "master_seed": 0,
+    "model_references": [
+      {
+        "checkpoint_hash": "7abd1b21d84b0b19c922a198788c7f0e20f1e35a7c3c0f762c08a9e493b4d5e7",
+        "dataset": "seoul_bike",
+        "deterministic_training": false,
+        "environment_id": "8cd7d5bf2431e9ad22544bdf20531672c8bc28c3bf2e55b6fe5ecc60ae919401",
+        "kind": "sgp_aipp",
+        "train_seed": 14659175243530913760,
+        "training_seconds": 55.04599339401466
+      }
+    ],
+    "offline_training_seconds": 55.04599339401466,
+    "policy_seed": 9922818549961548192,
+    "run_id": "11ea2c49243551d50b1cd278ad79c92784d22817dedea971cd5d36cacdf2eaba",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33",
+    "train_seed": 14659175243530913760
+  },
+  "layout": "current",
+  "method": "sgp_aipp",
+  "native_checkpoints": {
+    "0.3": "/data4/ltfeng/qmix-budget235-20261023/models/native/b30/seoul_bike/sgp_aipp/models/seoul_bike/sgp_aipp/14659175243530913760_fb0342f898e6.checkpoint"
+  },
+  "queries": [
+    {
+      "column": 0,
+      "group": "global",
+      "op": "AVG"
+    },
+    {
+      "column": 0,
+      "group": "rows_0",
+      "op": "SUM"
+    },
+    {
+      "column": 0,
+      "group": "global",
+      "op": "COUNT",
+      "threshold": 0.0
+    }
+  ],
+  "sample_id": "seoul_bike_0007560",
+  "split": "test",
+  "stopper_checkpoint": null,
+  "thresholds": {
+    "columns_0": 0.13892204198011043,
+    "columns_1": 0.18706258388376634,
+    "columns_2": 0.08188025941271393,
+    "columns_3": 0.038794951259412375,
+    "default": 0.11923115019800712,
+    "global": 0.11923115019800712,
+    "rows_0": 0.10429252278069738,
+    "rows_1": 0.09231661745688209,
+    "rows_2": 0.11676046340124213,
+    "rows_3": 0.14234244957842074
+  }
+}

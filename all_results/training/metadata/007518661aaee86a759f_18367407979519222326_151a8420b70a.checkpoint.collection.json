@@ -1,0 +1,152 @@
+{
+  "capabilities": {
+    "budget_dependent": true,
+    "implementation_label": "reference-core direct-observation port",
+    "native_rounds": true,
+    "requires_training": true,
+    "supports_anytime": false,
+    "supports_external_observations": false,
+    "supports_heterogeneous_costs": false
+  },
+  "checkpoint_hash": "eec889d3b40d31ecf25cab5ba9865eebd7c70662ee1a23c09fbd2c1ea6b6f908",
+  "config": {
+    "epochs": 8,
+    "group_fraction": 0.3,
+    "learning_rate": 0.0002,
+    "logit_learning_rate": 0.002,
+    "prior_fraction": 0.3,
+    "rate": 0.5,
+    "seed": 535503414,
+    "temperature": 2,
+    "tiles_per_record": 2,
+    "training_record_ids": {
+      "seoul_bike": [
+        "seoul_bike_0004032",
+        "seoul_bike_0000504",
+        "seoul_bike_0000840",
+        "seoul_bike_0003696",
+        "seoul_bike_0001848",
+        "seoul_bike_0004704",
+        "seoul_bike_0002184",
+        "seoul_bike_0003360",
+        "seoul_bike_0000336",
+        "seoul_bike_0002016",
+        "seoul_bike_0003864",
+        "seoul_bike_0002688",
+        "seoul_bike_0003024",
+        "seoul_bike_0000000",
+        "seoul_bike_0001008",
+        "seoul_bike_0004368",
+        "seoul_bike_0004200",
+        "seoul_bike_0005376",
+        "seoul_bike_0005040",
+        "seoul_bike_0001344",
+        "seoul_bike_0002352",
+        "seoul_bike_0000672",
+        "seoul_bike_0001680",
+        "seoul_bike_0000168"
+      ]
+    },
+    "weight_disc": 5e-06,
+    "weight_disc_features": 1e-07,
+    "weight_mse": 1,
+    "width": 64
+  },
+  "data_hash": "d41bedc738be2bf522e8d3698b9563d39a59edd54d13c1a16901eacd9022e55d",
+  "dataset": "seoul_bike",
+  "fidelity": "baselines/pga_dps/FIDELITY.md",
+  "field_visits": 384,
+  "history": [
+    {
+      "discriminator": 0.6791927727560202,
+      "epoch": 0,
+      "reconstruction": 1.796615282422863
+    },
+    {
+      "discriminator": 0.5925471180429062,
+      "epoch": 1,
+      "reconstruction": 1.767695753602311
+    },
+    {
+      "discriminator": 0.4967331603790323,
+      "epoch": 2,
+      "reconstruction": 1.7186946452517684
+    },
+    {
+      "discriminator": 0.47143251169472933,
+      "epoch": 3,
+      "reconstruction": 1.5934239854104817
+    },
+    {
+      "discriminator": 0.5257929367944598,
+      "epoch": 4,
+      "reconstruction": 1.392274209453414
+    },
+    {
+      "discriminator": 0.5242169750854373,
+      "epoch": 5,
+      "reconstruction": 1.1768828905187547
+    },
+    {
+      "discriminator": 0.5263387405623993,
+      "epoch": 6,
+      "reconstruction": 0.8138307470750684
+    },
+    {
+      "discriminator": 0.49318449137111503,
+      "epoch": 7,
+      "reconstruction": 0.7993006881636878
+    }
+  ],
+  "layout": {
+    "dataset": "seoul_bike",
+    "features": 1,
+    "geometry": "normalized_local_index_lattice",
+    "grid_shape": [
+      32,
+      8
+    ],
+    "grouped": false,
+    "observation_unit": "one channel reading at one timestamp"
+  },
+  "method": "pga_dps",
+  "normalization_hash": "b2253659142a1644cf874c6650fcaabbcd417cff8abe1a328dea9566083f8b92",
+  "split": "train",
+  "training_environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+  "training_field_limit": 48,
+  "training_fields_provided": 48,
+  "training_population_records": 24,
+  "training_record_ids": [
+    "seoul_bike_0000000",
+    "seoul_bike_0000168",
+    "seoul_bike_0000336",
+    "seoul_bike_0000504",
+    "seoul_bike_0000672",
+    "seoul_bike_0000840",
+    "seoul_bike_0001008",
+    "seoul_bike_0001344",
+    "seoul_bike_0001680",
+    "seoul_bike_0001848",
+    "seoul_bike_0002016",
+    "seoul_bike_0002184",
+    "seoul_bike_0002352",
+    "seoul_bike_0002688",
+    "seoul_bike_0003024",
+    "seoul_bike_0003360",
+    "seoul_bike_0003696",
+    "seoul_bike_0003864",
+    "seoul_bike_0004032",
+    "seoul_bike_0004200",
+    "seoul_bike_0004368",
+    "seoul_bike_0004704",
+    "seoul_bike_0005040",
+    "seoul_bike_0005376"
+  ],
+  "training_record_limit": null,
+  "training_records": 24,
+  "training_seconds": 26.015518776985118,
+  "training_source": {
+    "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+    "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+  }
+}

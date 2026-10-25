@@ -1,0 +1,300 @@
+{
+  "checkpoint": null,
+  "config": {
+    "budget_fraction": 0.3,
+    "budget_fractions": [
+      0.3
+    ],
+    "candidates": {
+      "count": 16,
+      "max_regenerations": 1,
+      "observation_tolerance": 3.0,
+      "reconstructor": "native"
+    },
+    "cost_model": "unit",
+    "cost_ratio": 1.0,
+    "data_layout": "current",
+    "data_release": "source-completion-20261020",
+    "data_root": "/data4/ltfeng/qmix-budget235-20261023/datasets",
+    "datasets": [
+      "occupancy_detection"
+    ],
+    "device": "cuda",
+    "dr_cell_checkpoint": "/data4/ltfeng/qmix-budget235-20261023/drcell/models/occupancy_detection/checkpoint.pt",
+    "dr_cell_protocol": "/data4/ltfeng/qmix-budget235-20261023/drcell/protocols/occupancy_detection/protocol.json",
+    "dr_cell_recipe": {
+      "config": {
+        "batch_size": 32,
+        "class_boundaries": [
+          50,
+          100,
+          150,
+          200,
+          300
+        ],
+        "completion_steps": 100,
+        "completion_tolerance": 1e-05,
+        "cost": 1.0,
+        "device": "cuda",
+        "epochs": 200,
+        "error_bound": 0.3,
+        "exploration_end": 0.05,
+        "exploration_start": 1.0,
+        "exploration_steps": 20000,
+        "gamma": 0.9,
+        "gradient_clip": 10.0,
+        "hidden_size": 128,
+        "history": 10,
+        "inference_window": 24,
+        "layers": 1,
+        "learning_rate": 0.001,
+        "metric": "mae",
+        "min_quality_samples": 3,
+        "nuclear_penalty": 0.1,
+        "probability": 0.9,
+        "replay_capacity": 10000,
+        "seed": 1056479735,
+        "success_reward": null,
+        "target_interval": 200,
+        "warmup": 128
+      },
+      "max_fields": 48,
+      "tiles_per_record": 2,
+      "training_record_ids": [
+        "occupancy_detection_0011064",
+        "occupancy_detection_0004585",
+        "occupancy_detection_0000128",
+        "occupancy_detection_0009065",
+        "occupancy_detection_0000896",
+        "occupancy_detection_0008169",
+        "occupancy_detection_0010601",
+        "occupancy_detection_0002304",
+        "occupancy_detection_0003689",
+        "occupancy_detection_0005993",
+        "occupancy_detection_0011320",
+        "occupancy_detection_0005097",
+        "occupancy_detection_0000384",
+        "occupancy_detection_0009321",
+        "occupancy_detection_0001664",
+        "occupancy_detection_0008297",
+        "occupancy_detection_0010729",
+        "occupancy_detection_0002432",
+        "occupancy_detection_0004457",
+        "occupancy_detection_0003049",
+        "occupancy_detection_0004841",
+        "occupancy_detection_0009705",
+        "occupancy_detection_0008425",
+        "occupancy_detection_0010473"
+      ]
+    },
+    "dr_cell_reference_protocol": "/data4/ltfeng/collection-single-20261021-r1/artifacts/revisions/r13-budget-floor-complete/protocols/s0/occupancy_detection/protocol.json",
+    "dr_cell_reference_sha256": "09bd2b4b44d76293775ee3323ea0234d945702ef4b39832389f896d008c227f3",
+    "dr_cell_source": {
+      "code_hash": "50427c7c82765a75da9509671d00cfb89cc89a6b8d1fe8995bb853c712e87d48",
+      "dr_cell_code_hash": "37dc7328c1c7912aed4b8f4d9b3d701753fbbd0e21667d173996be70e949c9a6",
+      "shared_benchmark_source": {
+        "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+        "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+      },
+      "source_commit": "dr-cell-adapter-37dc7328c1c7912a"
+    },
+    "environment_paths": {
+      "dspo": "/data4/ltfeng/qmix/venv/bin/python",
+      "pga_dps": "/data4/ltfeng/qmix/venv/bin/python",
+      "physense": "/data4/ltfeng/qmix/venv/bin/python",
+      "sgp_aipp": "/data4/ltfeng/qmix/sgp-env/bin/python",
+      "shared": "/data4/ltfeng/qmix/venv/bin/python"
+    },
+    "evaluation_scope": "formal_seven_dr_cell_budget2345",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "execution": {
+      "memory_mb": 16384,
+      "preserve_failure_runs": true,
+      "prohibit_test_feedback": true,
+      "task_seconds": 180,
+      "training_seconds": null
+    },
+    "frozen_protocol_hash": "fec30b4b8d4e8eeaab3b905042d9a2630c15414c38aee5a339180666509b6c8e",
+    "groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    },
+    "initial_fraction": 0.0,
+    "loss": "nmae",
+    "manifest_name": "run_manifest.json",
+    "master_seeds": [
+      0
+    ],
+    "measurement_kind": "measured",
+    "methods": [
+      "dr_cell"
+    ],
+    "minimum_threshold": "1e-06",
+    "mode": "fixed_budget",
+    "native_stages": [
+      0.3
+    ],
+    "output": "/data4/ltfeng/qmix-budget235-20261023/drcell/evaluation/b30/occupancy_detection/isolated_records/occupancy_detection_0016384",
+    "policy": {
+      "action_limit": 4,
+      "batch_fraction": 0.1,
+      "batch_size": 4,
+      "lookahead_depth": 1,
+      "planner_seconds": 1.0
+    },
+    "protocol": "quality-acquisition-v1",
+    "quality_level": "medium",
+    "quality_levels": [
+      "medium"
+    ],
+    "queries": {
+      "occupancy_detection": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ]
+    },
+    "reconstructor": "native",
+    "reconstructors": [
+      "native"
+    ],
+    "record_limit": null,
+    "resume": true,
+    "sample_manifest": "/data4/ltfeng/qmix-budget235-20261023/queue/panel.json",
+    "scope_revision": "seven-dr-cell-cuda-20261023",
+    "split": "test",
+    "strict": false,
+    "suite_path": "/data4/ltfeng/qmix-budget235-20261023/drcell/configs/b30_occupancy_detection.json",
+    "threshold_reference": "interpolation",
+    "tolerance": 1.0,
+    "training_grid": [
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 8,
+        "time_bins": 64
+      },
+      {
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "minimum_noise": 0.02,
+        "rank": 16,
+        "time_bins": 64
+      }
+    ],
+    "tuning_records": 8,
+    "variant_id": "base",
+    "verifier": {
+      "allocation": "round_robin",
+      "alpha": 0.05,
+      "budget_share": 1.0,
+      "design": "sequential",
+      "enabled": true,
+      "max_draws": 512,
+      "on_unsupported_loss": "estimated_only"
+    }
+  },
+  "data_root": "/data4/ltfeng/qmix-budget235-20261023/datasets",
+  "dataset": "occupancy_detection",
+  "device": "cuda",
+  "directory": "/data4/ltfeng/qmix-budget235-20261023/drcell/evaluation/b30/occupancy_detection/isolated_records/occupancy_detection_0016384/runs/0b0d897cff80e22bbfe3ee99e7f11ccab9eecf6aaeae0188a5d653231df27b0d",
+  "identity": {
+    "audit_seed": 12860782173308662909,
+    "candidate_count": null,
+    "candidate_generator": "native_decoder",
+    "candidate_seed": 8184026676157503743,
+    "checkpoint_hash": "7ee291ac3fdc1336a6070fecb08328f7f4e2c6134dfcc8042cd673c67cdc3cb2",
+    "code_hash": "50427c7c82765a75da9509671d00cfb89cc89a6b8d1fe8995bb853c712e87d48",
+    "config_hash": "1e27891924a47ca01fc3ec6ea287b0f7e228ee2db12a29cc34d68d4e6e985907",
+    "data_hash": "be5f5e2abb3e9bbf182e77482e23df871ad437107498106f8a9270e12c5b9218",
+    "dr_cell_code_hash": "37dc7328c1c7912aed4b8f4d9b3d701753fbbd0e21667d173996be70e949c9a6",
+    "effective_task_seconds": 180,
+    "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "master_seed": 0,
+    "model_references": [
+      {
+        "checkpoint_hash": "83e17a78c909de8f8df8963e0409c470db47642e29add3fa4cc4e4b8c98435cd",
+        "dataset": "occupancy_detection",
+        "deterministic_training": false,
+        "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+        "kind": "dr_cell",
+        "train_seed": 1056479735,
+        "training_seconds": 15460.258287951001
+      }
+    ],
+    "offline_training_seconds": 15460.258287951001,
+    "policy_seed": 13513542949609492986,
+    "run_id": "0b0d897cff80e22bbfe3ee99e7f11ccab9eecf6aaeae0188a5d653231df27b0d",
+    "shared_benchmark_source": {
+      "code_hash": "feca89fc585cbd8c3ceaa2d9ea894e457e965dce66b3f12d061a5ff0ec97682c",
+      "source_commit": "1ad948ba0e303aaf940aa5aff88d83cbedbe8c33"
+    },
+    "source_commit": "dr-cell-adapter-37dc7328c1c7912a",
+    "train_seed": 1056479735
+  },
+  "layout": "current",
+  "method": "dr_cell",
+  "native_checkpoints": {
+    "0.3": "/data4/ltfeng/qmix-budget235-20261023/drcell/models/occupancy_detection/checkpoint.pt"
+  },
+  "queries": [
+    {
+      "column": 0,
+      "group": "global",
+      "op": "AVG"
+    },
+    {
+      "column": 0,
+      "group": "rows_0",
+      "op": "SUM"
+    },
+    {
+      "column": 0,
+      "group": "global",
+      "op": "COUNT",
+      "threshold": 0.0
+    }
+  ],
+  "sample_id": "occupancy_detection_0016384",
+  "split": "test",
+  "stopper_checkpoint": null,
+  "thresholds": {
+    "columns_0": 0.009903951478468431,
+    "columns_1": 0.007217745698338645,
+    "columns_2": 0.025345115285961874,
+    "columns_3": 0.012364647170928101,
+    "default": 0.015214051746244312,
+    "global": 0.015214051746244312,
+    "rows_0": 0.011951199251445213,
+    "rows_1": 0.00878513369129176,
+    "rows_2": 0.016521599997403696,
+    "rows_3": 0.015417457492963742
+  }
+}

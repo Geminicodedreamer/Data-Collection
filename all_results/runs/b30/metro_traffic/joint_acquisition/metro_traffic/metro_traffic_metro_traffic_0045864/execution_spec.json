@@ -1,0 +1,218 @@
+{
+  "checkpoint": "/data4/ltfeng/qmix-budget235-20261023/models/jar/metro_traffic/models/metro_traffic/joint/14614236273598859540_0ce047cb7cec.npz",
+  "config": {
+    "budget_fraction": 0.3,
+    "budget_fractions": [
+      0.3
+    ],
+    "candidates": {
+      "count": 16,
+      "max_regenerations": 1,
+      "observation_tolerance": 3.0,
+      "reconstructor": "joint"
+    },
+    "cost_model": "unit",
+    "cost_ratio": 1.0,
+    "data_layout": "current",
+    "data_release": "source-completion-20261020",
+    "data_root": "/data4/ltfeng/qmix-budget235-20261023/datasets",
+    "datasets": [
+      "metro_traffic"
+    ],
+    "device": "cuda",
+    "environment_paths": {
+      "shared": "/data4/ltfeng/qmix/venv/bin/python"
+    },
+    "evaluation_scope": "formal_seven_budget235",
+    "evaluation_time_policy": {
+      "schema": "collectbench-evaluation-time-policy-v1",
+      "task_seconds_by_method": {
+        "sgp_aipp": null
+      }
+    },
+    "execution": {
+      "memory_mb": 16384,
+      "preserve_failure_runs": true,
+      "prohibit_test_feedback": true,
+      "task_seconds": 180,
+      "training_seconds": 3600
+    },
+    "frozen_protocol_hash": "4f2f3d6d8903b1e51f9405f2c1d238fd54e9f6bd9fca3d0937179a7221d2ba17",
+    "grid_assignments": {},
+    "groups": {
+      "column_groups": 4,
+      "columns": true,
+      "minimum_size": 1,
+      "time_segments": 4
+    },
+    "initial_fraction": 0.0,
+    "loss": "nmae",
+    "manifest_name": "run_manifest.json",
+    "master_seeds": [
+      0
+    ],
+    "measurement_kind": "measured",
+    "methods": [
+      "joint_acquisition"
+    ],
+    "minimum_threshold": "1e-06",
+    "mode": "fixed_budget",
+    "native_stages": [
+      0.3
+    ],
+    "native_training_rates": [
+      0.3
+    ],
+    "output": "/data4/ltfeng/qmix-budget235-20261023/evaluation/b30/metro_traffic/jar",
+    "policy": {
+      "action_limit": 3,
+      "batch_fraction": 0.1,
+      "batch_size": 4,
+      "cost_weight": 1.0,
+      "exploration_slot": true,
+      "impact_chunk_size": 512,
+      "lookahead_depth": 2,
+      "max_plan_evaluations": 4096,
+      "outcome_samples": 2
+    },
+    "protocol": "quality-acquisition-v1",
+    "quality_level": "medium",
+    "quality_levels": [
+      "medium"
+    ],
+    "queries": {
+      "metro_traffic": [
+        {
+          "column": 0,
+          "group": "global",
+          "op": "AVG"
+        },
+        {
+          "column": 0,
+          "group": "rows_0",
+          "op": "SUM"
+        },
+        {
+          "column": 0,
+          "group": "global",
+          "op": "COUNT",
+          "threshold": 0.0
+        }
+      ]
+    },
+    "reconstructor": "joint",
+    "reconstructors": [
+      "joint"
+    ],
+    "record_limit": null,
+    "resume": true,
+    "sample_manifest": "/data4/ltfeng/qmix-budget235-20261023/queue/panel.json",
+    "scope_revision": "seven-budget235-gpu-20261023",
+    "source_commit": "33e14a2114efd361763ba7a388d8a54f2d05438c",
+    "split": "test",
+    "strict": false,
+    "suite_path": "/data4/ltfeng/qmix-budget235-20261023/queue/configs/b30_metro_traffic_jar_evaluate.json",
+    "threshold_reference": "interpolation",
+    "tolerance": 1.0,
+    "training_grid": [
+      {
+        "actions_per_state": 4,
+        "episodes_per_epoch": 64,
+        "epochs": 40,
+        "hidden": 64,
+        "history_fraction": 1.0,
+        "image_bins": 16,
+        "impact_weight": 1.0,
+        "learning_rate": 0.001,
+        "max_history_records": 24,
+        "max_train_units": 256,
+        "minimum_noise": 0.05,
+        "on_policy_steps": 3,
+        "rank": 8,
+        "time_bins": 64,
+        "torch_threads": 1,
+        "training_cost_model": "independent",
+        "training_cost_ratio": 4.0
+      }
+    ],
+    "tuning_records": 8,
+    "variant_id": "44136fa355b3",
+    "verifier": {
+      "allocation": "round_robin",
+      "alpha": 0.05,
+      "budget_share": 1.0,
+      "design": "sequential",
+      "enabled": true,
+      "max_draws": 512,
+      "on_unsupported_loss": "estimated_only"
+    }
+  },
+  "data_root": "/data4/ltfeng/collection-20261021/datasets",
+  "dataset": "metro_traffic",
+  "device": "cuda",
+  "directory": "/data4/ltfeng/qmix-budget235-20261023/evaluation/b30/metro_traffic/jar/runs/74174a2433027495b3b3156b81c889e8077a5397ee12fbdb67c87157c6386226",
+  "identity": {
+    "audit_seed": 6894504990586879755,
+    "candidate_count": 16,
+    "candidate_generator": "joint",
+    "candidate_seed": 13653939683857363120,
+    "checkpoint_hash": "893de817a0e79027fe942fcacc46ff9853ba3086f4cca93720cd6a13de80a820",
+    "code_hash": "4e39c09394f6a70dc3fc1cd6cb2d7929fee1c6ddea05ed75b3da0d32237eeaf0",
+    "config_hash": "10ddb0918111f6eb0d275c16bdddf0b60ec56e1ae71235ebbeee109f124e2b42",
+    "data_hash": "4e27539ca2c29f87b19a7533053bfad4a7a6e966a513ca7307bc983b79966a78",
+    "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+    "master_seed": 0,
+    "model_references": [
+      {
+        "checkpoint_hash": "a3fb32194fcfe5b63e3e2e3456cac5fc56bb32f2851e839c575703f867011600",
+        "dataset": "metro_traffic",
+        "deterministic_training": false,
+        "environment_id": "3fe7059c5850397a59e3fdbd84e0dc5a66268b108aa5af0d71bb2fecfd1a16c4",
+        "kind": "joint",
+        "train_seed": 14614236273598859540,
+        "training_seconds": 118.94977219199063
+      }
+    ],
+    "offline_training_seconds": 118.94977219199063,
+    "policy_seed": 10594193174759548472,
+    "run_id": "74174a2433027495b3b3156b81c889e8077a5397ee12fbdb67c87157c6386226",
+    "source_commit": "9e1afebc60e2ee3c5deee31e5a1953d729cc834f",
+    "train_seed": 14614236273598859540
+  },
+  "layout": "current",
+  "method": "joint_acquisition",
+  "native_checkpoints": null,
+  "queries": [
+    {
+      "column": 0,
+      "group": "global",
+      "op": "AVG"
+    },
+    {
+      "column": 0,
+      "group": "rows_0",
+      "op": "SUM"
+    },
+    {
+      "column": 0,
+      "group": "global",
+      "op": "COUNT",
+      "threshold": 0.0
+    }
+  ],
+  "sample_id": "metro_traffic_metro_traffic_0045864",
+  "split": "test",
+  "stopper_checkpoint": null,
+  "thresholds": {
+    "columns_0": 0.018817289528318952,
+    "columns_1": 1e-06,
+    "columns_2": 0.25176049813467344,
+    "columns_3": 0.19870838498915278,
+    "default": 0.10072684951554446,
+    "global": 0.10072684951554446,
+    "rows_0": 0.08758173059637042,
+    "rows_1": 0.09795838624909786,
+    "rows_2": 0.07432983116045427,
+    "rows_3": 0.11153192075084148
+  }
+}
