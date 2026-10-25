@@ -1,0 +1,135 @@
+[
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/data4/ybwang/Data-Collection-jar-review-20261025",
+    "elapsed_seconds": 0.003049132996238768,
+    "exit_code": 0,
+    "finished_utc": "2026-10-25T01:44:08.663356+00:00",
+    "label": "code-commit",
+    "shell_command": "git rev-parse HEAD",
+    "started_utc": "2026-10-25T01:44:08.660300+00:00"
+  },
+  {
+    "argv": [
+      "nvidia-smi"
+    ],
+    "cwd": "/data4/ybwang/Data-Collection-jar-review-20261025",
+    "elapsed_seconds": 0.8262001560069621,
+    "exit_code": 0,
+    "finished_utc": "2026-10-25T01:44:09.489713+00:00",
+    "label": "nvidia-smi",
+    "shell_command": "nvidia-smi",
+    "started_utc": "2026-10-25T01:44:08.663532+00:00"
+  },
+  {
+    "argv": [
+      "nvidia-smi",
+      "--query-gpu=index,name,uuid,memory.total,memory.used,driver_version,utilization.gpu",
+      "--format=csv"
+    ],
+    "cwd": "/data4/ybwang/Data-Collection-jar-review-20261025",
+    "elapsed_seconds": 0.03273886500392109,
+    "exit_code": 0,
+    "finished_utc": "2026-10-25T01:44:09.522800+00:00",
+    "label": "gpu-identity",
+    "shell_command": "nvidia-smi --query-gpu=index,name,uuid,memory.total,memory.used,driver_version,utilization.gpu --format=csv",
+    "started_utc": "2026-10-25T01:44:09.490050+00:00"
+  },
+  {
+    "argv": [
+      "/data4/ltfeng/qmix/venv/bin/python",
+      "-c",
+      "import sys,torch; print(sys.version); print(torch.__version__,torch.version.cuda,torch.cuda.is_available()); print(torch.cuda.get_device_name(0)); print(torch.ones(1,device=\"cuda:0\"))"
+    ],
+    "cwd": "/data4/ybwang/Data-Collection-jar-review-20261025",
+    "elapsed_seconds": 2.0208423429867253,
+    "exit_code": 0,
+    "finished_utc": "2026-10-25T01:44:11.543825+00:00",
+    "label": "python-before",
+    "shell_command": "/data4/ltfeng/qmix/venv/bin/python -c 'import sys,torch; print(sys.version); print(torch.__version__,torch.version.cuda,torch.cuda.is_available()); print(torch.cuda.get_device_name(0)); print(torch.ones(1,device=\"cuda:0\"))'",
+    "started_utc": "2026-10-25T01:44:09.523009+00:00"
+  },
+  {
+    "argv": [
+      "/data4/ltfeng/qmix/venv/bin/python",
+      "-m",
+      "pip",
+      "freeze"
+    ],
+    "cwd": "/data4/ybwang/Data-Collection-jar-review-20261025",
+    "elapsed_seconds": 0.626695827988442,
+    "exit_code": 0,
+    "finished_utc": "2026-10-25T01:44:12.171600+00:00",
+    "label": "pip-before",
+    "shell_command": "/data4/ltfeng/qmix/venv/bin/python -m pip freeze",
+    "started_utc": "2026-10-25T01:44:11.544913+00:00"
+  },
+  {
+    "argv": [
+      "git",
+      "show",
+      "241cdbb1eb019e088c23f6a1ba1e3e7dbabeb8fa:results/asts-jar-synergy-20261024/publication/archive_manifest.json"
+    ],
+    "cwd": "/data4/ybwang/Data-Collection-jar-review-20261025",
+    "elapsed_seconds": 0.014841587981209159,
+    "exit_code": 0,
+    "finished_utc": "2026-10-25T01:44:12.187154+00:00",
+    "label": "archive-manifest",
+    "shell_command": "git show 241cdbb1eb019e088c23f6a1ba1e3e7dbabeb8fa:results/asts-jar-synergy-20261024/publication/archive_manifest.json",
+    "started_utc": "2026-10-25T01:44:12.172313+00:00"
+  },
+  {
+    "argv": [
+      "/data4/ltfeng/qmix/venv/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "-r",
+      "requirements-review.txt",
+      "--target",
+      "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/runtime/python-deps",
+      "-c",
+      "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/runtime/constraints.txt"
+    ],
+    "cwd": "/data4/ybwang/Data-Collection-jar-review-20261025",
+    "elapsed_seconds": 26.284672511043027,
+    "exit_code": 0,
+    "finished_utc": "2026-10-25T01:44:41.664635+00:00",
+    "label": "install-review",
+    "shell_command": "/data4/ltfeng/qmix/venv/bin/python -m pip install -r requirements-review.txt --target /data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/runtime/python-deps -c /data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/runtime/constraints.txt",
+    "started_utc": "2026-10-25T01:44:15.379985+00:00"
+  },
+  {
+    "argv": [
+      "/data4/ltfeng/qmix/venv/bin/python",
+      "-m",
+      "pip",
+      "freeze"
+    ],
+    "cwd": "/data4/ybwang/Data-Collection-jar-review-20261025",
+    "elapsed_seconds": 0.6390764220268466,
+    "exit_code": 0,
+    "finished_utc": "2026-10-25T01:44:42.304307+00:00",
+    "label": "pip-after",
+    "shell_command": "/data4/ltfeng/qmix/venv/bin/python -m pip freeze",
+    "started_utc": "2026-10-25T01:44:41.665251+00:00"
+  },
+  {
+    "argv": [
+      "/data4/ltfeng/qmix/venv/bin/python",
+      "-c",
+      "import sys,torch,numpy,sklearn; print(sys.version); print(torch.__version__,torch.version.cuda,torch.cuda.is_available()); print(numpy.__version__,sklearn.__version__); print(torch.cuda.get_device_name(0)); assert torch.__version__==\"2.6.0+cu124\" and torch.cuda.is_available()"
+    ],
+    "cwd": "/data4/ybwang/Data-Collection-jar-review-20261025",
+    "elapsed_seconds": 4.624209837988019,
+    "exit_code": 0,
+    "finished_utc": "2026-10-25T01:44:46.928933+00:00",
+    "label": "python-after",
+    "shell_command": "/data4/ltfeng/qmix/venv/bin/python -c 'import sys,torch,numpy,sklearn; print(sys.version); print(torch.__version__,torch.version.cuda,torch.cuda.is_available()); print(numpy.__version__,sklearn.__version__); print(torch.cuda.get_device_name(0)); assert torch.__version__==\"2.6.0+cu124\" and torch.cuda.is_available()'",
+    "started_utc": "2026-10-25T01:44:42.304749+00:00"
+  }
+]

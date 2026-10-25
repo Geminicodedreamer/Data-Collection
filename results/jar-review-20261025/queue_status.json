@@ -1,0 +1,402 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_statistics",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/statistics"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T01:45:00.071451+00:00",
+      "label": "statistics",
+      "seconds": 12.756431774003431,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/statistics.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/statistics.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-c",
+        "import sys,torch; assert torch.cuda.is_available(); print(torch.__version__,torch.version.cuda,torch.cuda.get_device_name(0)); print(torch.ones(1,device=sys.argv[1]))",
+        "cuda:0"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T01:45:02.171381+00:00",
+      "label": "cuda-check",
+      "seconds": 2.0950834829709493,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/cuda-check.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/cuda-check.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/collection/test_review_decoders.py",
+        "tests/collection/test_review_deep_decoders.py",
+        "tests/collection/test_review_statistics.py",
+        "tests/collection/test_review_selection.py",
+        "tests/collection/test_review_pipeline.py",
+        "-q"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T01:45:16.114808+00:00",
+      "label": "tests",
+      "seconds": 13.938590761041269,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/tests.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/tests.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_external_decoders",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--data-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024/inputs/datasets",
+        "--device",
+        "cuda:0",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/external-smoke",
+        "--profile",
+        "smoke"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T01:46:23.174247+00:00",
+      "label": "external-smoke",
+      "seconds": 67.031373232021,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/external-smoke.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/external-smoke.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_external_decoders",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/external-smoke",
+        "--verify-only"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T01:46:28.299969+00:00",
+      "label": "external-smoke-verify",
+      "seconds": 5.0588412650395185,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/external-smoke-verify.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/external-smoke-verify.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_selection",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--data-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024/inputs/datasets",
+        "--device",
+        "cuda:0",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/selection-smoke",
+        "--profile",
+        "smoke"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T01:46:34.933648+00:00",
+      "label": "selection-smoke",
+      "seconds": 6.613194181991275,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/selection-smoke.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/selection-smoke.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_selection",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/selection-smoke",
+        "--verify-only"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T01:46:37.324172+00:00",
+      "label": "selection-smoke-verify",
+      "seconds": 2.3798515520174988,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/selection-smoke-verify.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/selection-smoke-verify.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_external_decoders",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--data-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024/inputs/datasets",
+        "--device",
+        "cuda:0",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/deep-smoke",
+        "--profile",
+        "smoke",
+        "--methods",
+        "gain",
+        "brits"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T01:46:59.957682+00:00",
+      "label": "deep-smoke",
+      "seconds": 22.621988147031516,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-smoke.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-smoke.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_external_decoders",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/deep-smoke",
+        "--verify-only"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T01:47:03.098937+00:00",
+      "label": "deep-smoke-verify",
+      "seconds": 3.0853352369740605,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-smoke-verify.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-smoke-verify.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_external_decoders",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--data-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024/inputs/datasets",
+        "--device",
+        "cuda:0",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/external-full",
+        "--profile",
+        "full"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T02:13:14.420544+00:00",
+      "label": "external-full",
+      "seconds": 1571.306248746987,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/external-full.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/external-full.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_external_decoders",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/external-full",
+        "--verify-only"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T02:13:55.140750+00:00",
+      "label": "external-full-verify",
+      "seconds": 40.70777228602674,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/external-full-verify.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/external-full-verify.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_selection",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--data-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024/inputs/datasets",
+        "--device",
+        "cuda:0",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/selection-full",
+        "--profile",
+        "full"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T02:15:47.809315+00:00",
+      "label": "selection-full",
+      "seconds": 112.65895739902044,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/selection-full.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/selection-full.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_selection",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/selection-full",
+        "--verify-only"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T02:16:13.733263+00:00",
+      "label": "selection-full-verify",
+      "seconds": 25.914452807977796,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/selection-full-verify.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/selection-full-verify.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_external_decoders",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--data-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024/inputs/datasets",
+        "--device",
+        "cuda:0",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/deep-full-s0",
+        "--profile",
+        "full",
+        "--methods",
+        "gain",
+        "brits",
+        "--fit-seed",
+        "0"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T02:28:54.295999+00:00",
+      "label": "deep-full-s0",
+      "seconds": 760.5373334439937,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-full-s0.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-full-s0.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_external_decoders",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/deep-full-s0",
+        "--verify-only"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T02:29:11.359266+00:00",
+      "label": "deep-full-s0-verify",
+      "seconds": 17.05222897802014,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-full-s0-verify.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-full-s0-verify.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_external_decoders",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--data-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024/inputs/datasets",
+        "--device",
+        "cuda:0",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/deep-full-s1",
+        "--profile",
+        "full",
+        "--methods",
+        "gain",
+        "brits",
+        "--fit-seed",
+        "1"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T02:41:45.009791+00:00",
+      "label": "deep-full-s1",
+      "seconds": 753.6368151869974,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-full-s1.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-full-s1.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_external_decoders",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/deep-full-s1",
+        "--verify-only"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T02:42:02.109846+00:00",
+      "label": "deep-full-s1-verify",
+      "seconds": 17.083401306008454,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-full-s1-verify.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-full-s1-verify.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_external_decoders",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--data-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024/inputs/datasets",
+        "--device",
+        "cuda:0",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/deep-full-s2",
+        "--profile",
+        "full",
+        "--methods",
+        "gain",
+        "brits",
+        "--fit-seed",
+        "2"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T02:54:35.675368+00:00",
+      "label": "deep-full-s2",
+      "seconds": 753.5294171689893,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-full-s2.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-full-s2.000.stdout.log"
+    },
+    {
+      "argv": [
+        "/data4/ltfeng/qmix/venv/bin/python",
+        "-m",
+        "server.review_external_decoders",
+        "--study-root",
+        "/data4/ybwang/asts-jar-synergy-restored-20261024",
+        "--output",
+        "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/deep-full-s2",
+        "--verify-only"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-10-25T02:54:52.891122+00:00",
+      "label": "deep-full-s2-verify",
+      "seconds": 17.184959422971588,
+      "stderr": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-full-s2-verify.000.stderr.log",
+      "stdout": "/data4/ybwang/Data-Collection-jar-review-20261025/artifacts/jar-review-20261025/logs/deep-full-s2-verify.000.stdout.log"
+    }
+  ],
+  "deep_omitted": false,
+  "status": "completed"
+}

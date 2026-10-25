@@ -1,0 +1,243 @@
+{
+  "schema": "jar-review-statistics-v1",
+  "interpretation": "Post-selection descriptive analysis of the development panel used to choose the method. P-values and percentile bootstrap intervals are not independent confirmatory evidence. Adaptation seeds continue one pretrained checkpoint; they are not independent original training runs.",
+  "contrast": {
+    "treatment": "asts_jar",
+    "control": "random",
+    "decoder_condition": "random_control",
+    "direction": "negative NMAE delta favors treatment"
+  },
+  "completeness": {
+    "trajectories": 1568,
+    "records": 14,
+    "datasets": 7,
+    "natural_source_units": 10,
+    "selection_repeats": 2,
+    "selectors": 8,
+    "decoder_instances_per_dataset": 7,
+    "decoder_instances": [
+      [
+        "frozen",
+        "0"
+      ],
+      [
+        "random_control",
+        "0"
+      ],
+      [
+        "random_control",
+        "1"
+      ],
+      [
+        "random_control",
+        "2"
+      ],
+      [
+        "mask_mixture",
+        "0"
+      ],
+      [
+        "mask_mixture",
+        "1"
+      ],
+      [
+        "mask_mixture",
+        "2"
+      ]
+    ],
+    "adaptation_seeds": [
+      "0",
+      "1",
+      "2"
+    ],
+    "factorization": "14 records x 2 selection repeats x 8 selectors x 7 decoder instances",
+    "scope": "Final trajectory records, not seven evaluation checkpoints or independent samples."
+  },
+  "matched_final_cost_count": {
+    "pairs": 84,
+    "equal_paid_units": true,
+    "equal_paid_entries": true,
+    "equal_cost_total": true
+  },
+  "record_level": {
+    "n": 14,
+    "wins": 12,
+    "ties": 0,
+    "losses": 2,
+    "mean_delta": -0.0033330130878924122,
+    "median_delta": -0.006585303693140948,
+    "bootstrap_mean_ci95": [
+      -0.016188770896999164,
+      0.015130714657286923
+    ],
+    "bootstrap_draws": 20000,
+    "signed_rank": {
+      "n": 14,
+      "nonzero": 14,
+      "zeros": 0,
+      "statistic": 17.0,
+      "p_two_sided": 0.0245361328125,
+      "rank_biserial_improvement": 0.6761904761904762,
+      "w_positive": 17.0,
+      "w_negative": 88.0,
+      "assumptions": "Conditional sign symmetry; dependence and post-selection invalidate confirmatory interpretation."
+    }
+  },
+  "source_cluster_sensitivity": {
+    "n": 10,
+    "wins": 8,
+    "ties": 0,
+    "losses": 2,
+    "mean_delta": -0.007666982354152951,
+    "median_delta": -0.008379203982389387,
+    "bootstrap_mean_ci95": [
+      -0.019348075487474577,
+      0.005786448456670071
+    ],
+    "bootstrap_draws": 20000,
+    "signed_rank": {
+      "n": 10,
+      "nonzero": 10,
+      "zeros": 0,
+      "statistic": 11.0,
+      "p_two_sided": 0.10546875,
+      "rank_biserial_improvement": 0.6,
+      "w_positive": 11.0,
+      "w_negative": 44.0,
+      "assumptions": "Conditional sign symmetry; dependence and post-selection invalidate confirmatory interpretation."
+    }
+  },
+  "dataset_macro_delta": {
+    "estimate": -0.0033330130878924122,
+    "ci95": [
+      -0.017988645676834357,
+      0.020492911337614238
+    ],
+    "draws": 20000,
+    "hierarchy": "dataset/source-unit/record",
+    "clusters_by_dataset": {
+      "har": 2,
+      "metro_traffic": 2,
+      "movement_rss": 1,
+      "occupancy_detection": 1,
+      "room_occupancy": 1,
+      "seoul_bike": 2,
+      "tetouan_power": 1
+    },
+    "caveat": "Only 1-2 source units per dataset here; no population coverage claim. Seeds already averaged."
+  },
+  "dataset_macro_normalized_delta": {
+    "estimate": -0.059892232276966446,
+    "ci95": [
+      -0.15326834159600444,
+      0.051088421760178
+    ],
+    "draws": 20000,
+    "hierarchy": "dataset/source-unit/record",
+    "clusters_by_dataset": {
+      "har": 2,
+      "metro_traffic": 2,
+      "movement_rss": 1,
+      "occupancy_detection": 1,
+      "room_occupancy": 1,
+      "seoul_bike": 2,
+      "tetouan_power": 1
+    },
+    "caveat": "Only 1-2 source units per dataset here; no population coverage claim. Seeds already averaged."
+  },
+  "fixed_dataset_normalized_delta": {
+    "estimate": -0.059892232276966446,
+    "ci95": [
+      -0.11246414179347945,
+      -0.007290697703828684
+    ],
+    "draws": 20000,
+    "hierarchy": "fixed-dataset/source-unit/record",
+    "clusters_by_dataset": {
+      "har": 2,
+      "metro_traffic": 2,
+      "movement_rss": 1,
+      "occupancy_detection": 1,
+      "room_occupancy": 1,
+      "seoul_bike": 2,
+      "tetouan_power": 1
+    },
+    "caveat": "Only 1-2 source units per dataset here; no population coverage claim. Seeds already averaged."
+  },
+  "normalization": "Each dataset divided by its original frozen Random mean; same denominator for both arms. Equal dataset weighting.",
+  "adaptation_seed_summary": {
+    "n": 3,
+    "interpretation": "Adaptation replicates only; original pretrained checkpoint shared.",
+    "macro_treatment_score": {
+      "mean": 0.9229820108039618,
+      "sample_sd": 0.0029236670547951025
+    },
+    "macro_control_score": {
+      "mean": 0.9828742430809281,
+      "sample_sd": 0.004652572619353861
+    },
+    "macro_delta_nmae": {
+      "mean": -0.0033330130878924114,
+      "sample_sd": 0.0002014906038935659
+    }
+  },
+  "bootstrap_seed": 20261025,
+  "relative_macro_score_reduction": 0.06093580404470411,
+  "limitations": [
+    "Candidate selected on this same development panel across 24 combinations.",
+    "Four datasets each contribute two records from one natural source unit.",
+    "Only one pretrained parent per dataset; three continuations do not measure full training variability.",
+    "Existing primary trajectories cover 40% budget only."
+  ],
+  "matched_state": {
+    "status": "complete_exported_summary",
+    "source_rows": 126,
+    "record_state_means": 42,
+    "max_decomposition_residual": 1.1102230246251565e-16,
+    "strata": [
+      {
+        "state_origin": "common_initial",
+        "requested_fraction": 0.0,
+        "records": 14,
+        "mean_delta_nmae": 0.13289131894264739,
+        "wins": 2,
+        "mean_delta_direct_removal": 0.0010864886781499163,
+        "mean_delta_remaining_change": -0.13397780762079728
+      },
+      {
+        "state_origin": "random",
+        "requested_fraction": 0.2,
+        "records": 14,
+        "mean_delta_nmae": 0.01042948904062332,
+        "wins": 3,
+        "mean_delta_direct_removal": 0.0021386711530346943,
+        "mean_delta_remaining_change": -0.012568160193658012
+      },
+      {
+        "state_origin": "jar_full",
+        "requested_fraction": 0.2,
+        "records": 14,
+        "mean_delta_nmae": 0.036300890032330294,
+        "wins": 1,
+        "mean_delta_direct_removal": -0.002386921762226134,
+        "mean_delta_remaining_change": -0.033913968270104164
+      }
+    ],
+    "interpretation": "Positive direct/remaining deltas mean greater improvement; their sum is minus final NMAE delta.",
+    "equality_evidence": "Export contains treatment root_cost but no random root cost/count or state/mask hashes. Equal cost/count and identical paid state cannot be independently certified from this CSV; restore raw matched-state evidence to verify them. Four random probes are locally averaged."
+  },
+  "input_files": [
+    {
+      "path": "/data4/ybwang/asts-jar-synergy-restored-20261024/registration.json",
+      "sha256": "a98804eaec6c3db4bd184f4231b30e609167a57f3dd9a05899493da1a75ee6ae"
+    },
+    {
+      "path": "/data4/ybwang/asts-jar-synergy-restored-20261024/analysis/records.csv",
+      "sha256": "2a6a0dd23a82eaad86211311b83d3d303b53b1d2140224ea71b67aec5a0a9815"
+    },
+    {
+      "path": "/data4/ybwang/asts-jar-synergy-restored-20261024/analysis/matched_state_source_rows.csv",
+      "sha256": "65c38313a2398fe8129fbd88280e3bd39b802f155772515f3f7aa46bcd86772f"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "complete": {
+    "trajectories": 1568,
+    "records": 14,
+    "datasets": 7,
+    "natural_source_units": 10,
+    "selection_repeats": 2,
+    "selectors": 8,
+    "decoder_instances_per_dataset": 7,
+    "decoder_instances": [
+      [
+        "frozen",
+        "0"
+      ],
+      [
+        "random_control",
+        "0"
+      ],
+      [
+        "random_control",
+        "1"
+      ],
+      [
+        "random_control",
+        "2"
+      ],
+      [
+        "mask_mixture",
+        "0"
+      ],
+      [
+        "mask_mixture",
+        "1"
+      ],
+      [
+        "mask_mixture",
+        "2"
+      ]
+    ],
+    "adaptation_seeds": [
+      "0",
+      "1",
+      "2"
+    ],
+    "factorization": "14 records x 2 selection repeats x 8 selectors x 7 decoder instances",
+    "scope": "Final trajectory records, not seven evaluation checkpoints or independent samples."
+  },
+  "record_level": {
+    "n": 14,
+    "wins": 12,
+    "ties": 0,
+    "losses": 2,
+    "mean_delta": -0.0033330130878924122,
+    "median_delta": -0.006585303693140948,
+    "bootstrap_mean_ci95": [
+      -0.016188770896999164,
+      0.015130714657286923
+    ],
+    "bootstrap_draws": 20000,
+    "signed_rank": {
+      "n": 14,
+      "nonzero": 14,
+      "zeros": 0,
+      "statistic": 17.0,
+      "p_two_sided": 0.0245361328125,
+      "rank_biserial_improvement": 0.6761904761904762,
+      "w_positive": 17.0,
+      "w_negative": 88.0,
+      "assumptions": "Conditional sign symmetry; dependence and post-selection invalidate confirmatory interpretation."
+    }
+  },
+  "source_cluster_sensitivity": {
+    "n": 10,
+    "wins": 8,
+    "ties": 0,
+    "losses": 2,
+    "mean_delta": -0.007666982354152951,
+    "median_delta": -0.008379203982389387,
+    "bootstrap_mean_ci95": [
+      -0.019348075487474577,
+      0.005786448456670071
+    ],
+    "bootstrap_draws": 20000,
+    "signed_rank": {
+      "n": 10,
+      "nonzero": 10,
+      "zeros": 0,
+      "statistic": 11.0,
+      "p_two_sided": 0.10546875,
+      "rank_biserial_improvement": 0.6,
+      "w_positive": 11.0,
+      "w_negative": 44.0,
+      "assumptions": "Conditional sign symmetry; dependence and post-selection invalidate confirmatory interpretation."
+    }
+  },
+  "interpretation": "Post-selection descriptive analysis of the development panel used to choose the method. P-values and percentile bootstrap intervals are not independent confirmatory evidence. Adaptation seeds continue one pretrained checkpoint; they are not independent original training runs."
+}
